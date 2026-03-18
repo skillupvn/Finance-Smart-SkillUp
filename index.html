@@ -1019,6 +1019,172 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 /* ============================================================
+   COHORT ANALYSIS (T02)
+   ============================================================ */
+.cohort-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.cohort-kpi {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+.cohort-kpi .ck-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 6px 0;
+}
+.cohort-kpi .ck-label {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 500;
+}
+.cohort-kpi .ck-sub {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 4px;
+}
+.cohort-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+.cohort-table th {
+    background: var(--gray-50);
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--gray-700);
+    border-bottom: 2px solid var(--gray-200);
+    white-space: nowrap;
+    text-align: center;
+}
+.cohort-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--gray-100);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.cohort-table td:first-child,
+.cohort-table th:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+.cohort-cell {
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 600;
+    font-size: 12px;
+}
+.retention-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--gray-200);
+    overflow: hidden;
+    margin-top: 4px;
+}
+.retention-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+.cohort-legend {
+    display: flex;
+    gap: 16px;
+    margin: 12px 0;
+    font-size: 11px;
+    color: var(--gray-500);
+    flex-wrap: wrap;
+}
+.cohort-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.cohort-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+/* Scenario saved cards (T03) */
+.scenario-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.scenario-saved-card {
+    background: white;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+.scenario-saved-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+.scenario-saved-card.sc-selected {
+    border-color: var(--primary);
+    background: var(--primary-lighter);
+    box-shadow: 0 0 0 2px rgba(26,86,219,0.15);
+}
+
+/* Backup cards (T06) */
+.backup-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+.backup-item:hover {
+    border-color: var(--primary);
+}
+.backup-item .bi-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+.backup-item .bi-info {
+    flex: 1;
+    min-width: 0;
+}
+.backup-item .bi-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+.backup-item .bi-meta {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+    .cohort-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .scenario-saved-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
    MISC
    ============================================================ */
 .badge {
@@ -1355,6 +1521,11 @@ input[type="range"]::-webkit-slider-thumb {
       <div class="nav-item" onclick="navigate('scenario')">
         <i class="fas fa-sliders-h"></i>
         <span>Kế hoạch & Giả định</span>
+      </div>
+
+      <div class="nav-item" onclick="navigate('cohort')">
+          <i class="fas fa-user-friends"></i>
+          <span>Cohort Analysis</span>
       </div>
 
       <div class="nav-section-title">Hệ thống</div>
@@ -1837,6 +2008,24 @@ input[type="range"]::-webkit-slider-thumb {
         </div>
 
         <!-- Tuition Optimizer -->
+
+            <!-- T03: KỊCH BẢN ĐÃ LƯU -->
+            <div class="card" style="margin-top:16px;">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-bookmark" style="color:#7c3aed"></i> Kịch bản Đã lưu</div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary btn-sm" onclick="saveCurrentScenario()">
+                            <i class="fas fa-save"></i> Lưu kịch bản hiện tại
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="compareSelectedScenarios()">
+                            <i class="fas fa-columns"></i> So sánh đã chọn
+                        </button>
+                    </div>
+                </div>
+                <div id="savedScenariosList"></div>
+                <div id="scenarioCompareResult" style="margin-top:12px;"></div>
+            </div>
+
         <div class="card mt-4" style="margin-top:16px;">
           <div class="card-header">
             <div class="card-title"><i class="fas fa-calculator" style="color:var(--success)"></i> Máy tính Học phí Tối ưu</div>
@@ -1867,7 +2056,35 @@ input[type="range"]::-webkit-slider-thumb {
       <!-- ============================================================
            PAGE: SETTINGS
            ============================================================ -->
+                  <div id="page-cohort" class="page">
+                <div class="section-title">👥 Cohort Analysis — Phân tích Giữ chân Học sinh</div>
+                <div class="section-subtitle">Theo dõi tỉ lệ giữ chân (retention), churn và tăng trưởng học sinh theo từng tháng & từng môn</div>
+
+                <!-- Tabs -->
+                <div class="tabs" id="cohortTabs">
+                    <button class="tab-btn active" onclick="switchCohortTab('cohort-overview')"><i class="fas fa-chart-area"></i> Tổng quan</button>
+                    <button class="tab-btn" onclick="switchCohortTab('cohort-subject')"><i class="fas fa-th"></i> Theo từng môn</button>
+                    <button class="tab-btn" onclick="switchCohortTab('cohort-matrix')"><i class="fas fa-border-all"></i> Cohort Matrix</button>
+                </div>
+
+                <!-- TAB: TỔNG QUAN -->
+                <div id="cohort-overview" class="tab-content active">
+                    <div id="cohortOverviewContent"></div>
+                </div>
+
+                <!-- TAB: THEO TỪNG MÔN -->
+                <div id="cohort-subject" class="tab-content">
+                    <div id="cohortSubjectContent"></div>
+                </div>
+
+                <!-- TAB: COHORT MATRIX -->
+                <div id="cohort-matrix" class="tab-content">
+                    <div id="cohortMatrixContent"></div>
+                </div>
+            </div>
+
       <div id="page-settings" class="page">
+       
         <div class="section-title">⚙️ Cài đặt Hệ thống & API</div>
         <div class="section-subtitle">Cấu hình API Key và Model AI để sử dụng tính năng phân tích chuyên sâu</div>
 
@@ -1970,6 +2187,23 @@ input[type="range"]::-webkit-slider-thumb {
         </div>
 
         <!-- TEMPERATURE -->
+            <!-- BACKUP & RESTORE (T06) -->
+            <div class="settings-section" style="margin-top:16px;">
+                <h3><i class="fas fa-database"></i> Backup & Khôi phục Dữ liệu</h3>
+                <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="manualBackup()">
+                        <i class="fas fa-save"></i> Backup thủ công ngay
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="clearAllBackups()">
+                        <i class="fas fa-trash"></i> Xóa tất cả backup
+                    </button>
+                    <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;">
+                        <i class="fas fa-info-circle"></i> Tự động backup mỗi 5 phút · Tối đa 10 bản
+                    </span>
+                </div>
+                <div id="backupListContainer"></div>
+            </div>
+
         <div class="settings-section" style="margin-top:16px;">
           <h3><i class="fas fa-thermometer-half"></i> Tham số AI</h3>
           <div class="form-grid-3">
@@ -2874,6 +3108,10 @@ let appState = {
   },
   // Lịch sử phân tích AI
   aiHistory: [],
+  
+  // Kịch bản đã lưu (T03)
+   savedScenarios: [],
+
 };
 
 // ============================================================
@@ -3195,6 +3433,7 @@ const PAGE_TITLES = {
   ai:        ['AI Phân tích Chuyên sâu', '6 Mũ Tư duy — Gemini & Mistral'],
   scenario:  ['Kế hoạch & Giả định', 'Scenario Planning • Tuition Optimizer'],
   settings:  ['Cài đặt & API Key', 'Cấu hình AI Provider'],
+  cohort: ['Cohort Analysis', 'Phân tích Giữ chân & Churn Học sinh'],
 };
 
 function navigate(page) {
@@ -3223,6 +3462,8 @@ function navigate(page) {
   if (page === 'scenario')  renderScenario();
   if (page === 'ai')        renderAIPage();
   if (page === 'input')     renderInputForms();
+  if (page === 'settings') renderBackupList();  // T06
+  if (page === 'cohort') renderCohortPage();
 }
 
 // ============================================================
@@ -4200,6 +4441,9 @@ function saveData() {
     }));
     saveSubjects();  // T01: Lưu danh sách môn học
     showToast('✅ Đã lưu dữ liệu thành công!', 'success');
+
+    // T06: Auto backup khi user lưu thủ công
+    saveBackup('manual');
 }
 
 function loadData() {
@@ -4244,7 +4488,10 @@ function importJSON(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-            const data = JSON.parse(e.target.result);
+       // T06: Backup trước khi import
+       saveBackup('before_import');
+
+          const data = JSON.parse(e.target.result);
 
             // T01: Import subjects nếu file có
             if (data.subjects && Array.isArray(data.subjects) && data.subjects.length > 0) {
@@ -4270,6 +4517,8 @@ function importJSON(event) {
 
 function confirmReset() {
     if (confirm('⚠️ Xóa toàn bộ dữ liệu? Hành động này không thể hoàn tác!')) {
+        // T06: Backup trước khi reset
+        saveBackup('before_reset');
         localStorage.removeItem('skillup_data');
         localStorage.removeItem('skillup_subjects');  // T01: Reset cả subjects
         appState.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
@@ -4518,6 +4767,373 @@ async function fetchMistralModels() {
 // ============================================================
 // SCENARIO PLANNING
 // ============================================================
+// ============================================================
+// COHORT ANALYSIS — T02
+// ============================================================
+
+/**
+ * Tính cohort data: retention, churn, new, growth cho từng tháng
+ */
+function calcCohortData() {
+    const n = appState.revenue.length;
+    if (n === 0) return { months: [], subjects: [] };
+
+    const months = [];
+
+    for (let i = 0; i < n; i++) {
+        const rev = appState.revenue[i];
+        const current = {};
+        let totalCurrent = 0;
+
+        SUBJECTS.forEach(s => {
+            current[s.id] = rev[s.id]?.students || 0;
+            totalCurrent += current[s.id];
+        });
+
+        if (i === 0) {
+            months.push({
+                month: rev.month,
+                label: fmtMonth(rev.month),
+                totalStudents: totalCurrent,
+                retained: totalCurrent,
+                churned: 0,
+                newStudents: totalCurrent,
+                retentionRate: 100,
+                churnRate: 0,
+                growthRate: 0,
+                netChange: 0,
+                bySubject: SUBJECTS.map(s => ({
+                    id: s.id,
+                    students: current[s.id],
+                    retained: current[s.id],
+                    churned: 0,
+                    newStudents: current[s.id],
+                    retentionRate: 100,
+                    churnRate: 0,
+                })),
+            });
+            continue;
+        }
+
+        const prevRev = appState.revenue[i - 1];
+        let totalPrev = 0;
+        const prev = {};
+        SUBJECTS.forEach(s => {
+            prev[s.id] = prevRev[s.id]?.students || 0;
+            totalPrev += prev[s.id];
+        });
+
+        // Tính retention/churn theo từng môn
+        const bySubject = SUBJECTS.map(s => {
+            const p = prev[s.id];
+            const c = current[s.id];
+
+            // Ước tính: retained = min(current, prev), churned = max(prev - current, 0)
+            // newStudents = max(current - prev, 0)
+            const retained = Math.min(c, p);
+            const churned = Math.max(p - c, 0);
+            const newStudents = Math.max(c - p, 0);
+            const retentionRate = p > 0 ? (retained / p) * 100 : (c > 0 ? 100 : 0);
+            const churnRate = p > 0 ? (churned / p) * 100 : 0;
+
+            return {
+                id: s.id,
+                students: c,
+                prevStudents: p,
+                retained,
+                churned,
+                newStudents,
+                retentionRate,
+                churnRate,
+            };
+        });
+
+        const totalRetained = bySubject.reduce((s, x) => s + x.retained, 0);
+        const totalChurned = bySubject.reduce((s, x) => s + x.churned, 0);
+        const totalNew = bySubject.reduce((s, x) => s + x.newStudents, 0);
+        const retentionRate = totalPrev > 0 ? (totalRetained / totalPrev) * 100 : 0;
+        const churnRate = totalPrev > 0 ? (totalChurned / totalPrev) * 100 : 0;
+        const growthRate = totalPrev > 0 ? ((totalCurrent - totalPrev) / totalPrev) * 100 : 0;
+
+        months.push({
+            month: rev.month,
+            label: fmtMonth(rev.month),
+            totalStudents: totalCurrent,
+            prevStudents: totalPrev,
+            retained: totalRetained,
+            churned: totalChurned,
+            newStudents: totalNew,
+            retentionRate,
+            churnRate,
+            growthRate,
+            netChange: totalCurrent - totalPrev,
+            bySubject,
+        });
+    }
+
+    return { months };
+}
+
+/**
+ * Render Cohort Overview tab
+ */
+function renderCohortOverview() {
+    const container = document.getElementById('cohortOverviewContent');
+    if (!container) return;
+
+    const cohort = calcCohortData();
+    if (cohort.months.length === 0) {
+        container.innerHTML = '<div class="info-box">📊 Chưa có dữ liệu. Vào tab Nhập liệu thêm ít nhất 2 tháng.</div>';
+        return;
+    }
+
+    const last = cohort.months[cohort.months.length - 1];
+    const avgRetention = cohort.months.length > 1
+        ? cohort.months.slice(1).reduce((s, m) => s + m.retentionRate, 0) / (cohort.months.length - 1)
+        : 100;
+    const avgChurn = cohort.months.length > 1
+        ? cohort.months.slice(1).reduce((s, m) => s + m.churnRate, 0) / (cohort.months.length - 1)
+        : 0;
+    const avgGrowth = cohort.months.length > 1
+        ? cohort.months.slice(1).reduce((s, m) => s + m.growthRate, 0) / (cohort.months.length - 1)
+        : 0;
+
+    function retColor(val) { return val >= 85 ? 'var(--success)' : val >= 70 ? 'var(--warning)' : 'var(--danger)'; }
+    function churnColor(val) { return val <= 10 ? 'var(--success)' : val <= 25 ? 'var(--warning)' : 'var(--danger)'; }
+    function growthColor(val) { return val > 0 ? 'var(--success)' : val === 0 ? 'var(--gray-500)' : 'var(--danger)'; }
+
+    let html = `
+    <!-- KPI Row -->
+    <div class="cohort-kpi-row">
+        <div class="cohort-kpi">
+            <div class="ck-label">Học sinh hiện tại</div>
+            <div class="ck-value" style="color:var(--primary);">${last.totalStudents}</div>
+            <div class="ck-sub">${last.netChange >= 0 ? '↑' : '↓'} ${Math.abs(last.netChange)} so tháng trước</div>
+        </div>
+        <div class="cohort-kpi">
+            <div class="ck-label">Retention TB</div>
+            <div class="ck-value" style="color:${retColor(avgRetention)};">${fmtPct(avgRetention)}</div>
+            <div class="ck-sub">${avgRetention >= 85 ? '✅ Tốt' : avgRetention >= 70 ? '⚠️ Cần cải thiện' : '🔴 Cảnh báo'}</div>
+        </div>
+        <div class="cohort-kpi">
+            <div class="ck-label">Churn TB</div>
+            <div class="ck-value" style="color:${churnColor(avgChurn)};">${fmtPct(avgChurn)}</div>
+            <div class="ck-sub">${avgChurn <= 10 ? '✅ Thấp' : avgChurn <= 25 ? '⚠️ Trung bình' : '🔴 Cao'}</div>
+        </div>
+        <div class="cohort-kpi">
+            <div class="ck-label">Tăng trưởng TB</div>
+            <div class="ck-value" style="color:${growthColor(avgGrowth)};">${avgGrowth >= 0 ? '+' : ''}${fmtPct(avgGrowth)}</div>
+            <div class="ck-sub">/tháng</div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="cohort-legend">
+        <div class="cohort-legend-item"><div class="cohort-legend-dot" style="background:var(--success);"></div> Giữ chân (Retained)</div>
+        <div class="cohort-legend-item"><div class="cohort-legend-dot" style="background:var(--primary);"></div> Mới (New)</div>
+        <div class="cohort-legend-item"><div class="cohort-legend-dot" style="background:var(--danger);"></div> Rời đi (Churned)</div>
+    </div>
+
+    <!-- Monthly Detail Table -->
+    <div class="card" style="overflow:hidden;">
+        <div class="table-wrapper">
+            <table class="cohort-table">
+                <thead>
+                    <tr>
+                        <th>Tháng</th>
+                        <th>Tổng HS</th>
+                        <th>Giữ chân</th>
+                        <th>Mới</th>
+                        <th>Rời đi</th>
+                        <th>Retention %</th>
+                        <th>Churn %</th>
+                        <th>Tăng trưởng</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+    cohort.months.forEach((m, i) => {
+        const isFirst = i === 0;
+        html += `
+                    <tr>
+                        <td><strong>${m.label}</strong></td>
+                        <td><strong>${m.totalStudents}</strong></td>
+                        <td style="color:var(--success);">${isFirst ? '—' : m.retained}</td>
+                        <td style="color:var(--primary);">+${m.newStudents}</td>
+                        <td style="color:var(--danger);">${isFirst ? '—' : '-' + m.churned}</td>
+                        <td>
+                            <span class="cohort-cell" style="background:${retColor(m.retentionRate)}20;color:${retColor(m.retentionRate)};">
+                                ${isFirst ? '—' : fmtPct(m.retentionRate)}
+                            </span>
+                            ${!isFirst ? `<div class="retention-bar"><div class="retention-bar-fill" style="width:${m.retentionRate}%;background:${retColor(m.retentionRate)};"></div></div>` : ''}
+                        </td>
+                        <td>
+                            <span class="cohort-cell" style="background:${churnColor(m.churnRate)}20;color:${churnColor(m.churnRate)};">
+                                ${isFirst ? '—' : fmtPct(m.churnRate)}
+                            </span>
+                        </td>
+                        <td>
+                            <span style="color:${growthColor(m.growthRate)};font-weight:600;">
+                                ${isFirst ? '—' : (m.growthRate >= 0 ? '+' : '') + fmtPct(m.growthRate)}
+                            </span>
+                            ${!isFirst ? `<span style="font-size:11px;color:var(--gray-400);"> (${m.netChange >= 0 ? '+' : ''}${m.netChange})</span>` : ''}
+                        </td>
+                    </tr>`;
+    });
+
+    html += `</tbody></table></div></div>`;
+    container.innerHTML = html;
+}
+
+/**
+ * Render Cohort theo từng môn
+ */
+function renderCohortBySubject() {
+    const container = document.getElementById('cohortSubjectContent');
+    if (!container) return;
+
+    const cohort = calcCohortData();
+    if (cohort.months.length < 2) {
+        container.innerHTML = '<div class="info-box">📊 Cần ít nhất 2 tháng dữ liệu để phân tích theo môn.</div>';
+        return;
+    }
+
+    let html = '';
+    SUBJECTS.forEach(s => {
+        html += `<div class="card" style="margin-bottom:14px;">
+            <div class="card-title" style="margin-bottom:10px;">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span style="width:28px;height:28px;border-radius:6px;background:${s.color}18;border:2px solid ${s.color};
+                                 display:inline-flex;align-items:center;justify-content:center;font-size:14px;">${s.icon}</span>
+                    ${s.name}
+                </span>
+            </div>
+            <div class="table-wrapper">
+                <table class="cohort-table">
+                    <thead>
+                        <tr>
+                            <th>Tháng</th>
+                            <th>Số HS</th>
+                            <th>Giữ chân</th>
+                            <th>Mới</th>
+                            <th>Rời đi</th>
+                            <th>Retention</th>
+                            <th>Churn</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+        cohort.months.forEach((m, i) => {
+            const sub = m.bySubject.find(x => x.id === s.id);
+            if (!sub) return;
+            const isFirst = i === 0;
+
+            html += `<tr>
+                <td><strong>${m.label}</strong></td>
+                <td><strong>${sub.students}</strong></td>
+                <td style="color:var(--success);">${isFirst ? '—' : sub.retained}</td>
+                <td style="color:var(--primary);">+${sub.newStudents}</td>
+                <td style="color:var(--danger);">${isFirst ? '—' : '-' + sub.churned}</td>
+                <td><span class="cohort-cell" style="background:${sub.retentionRate >= 85 ? 'var(--success)' : sub.retentionRate >= 70 ? 'var(--warning)' : 'var(--danger)'}20;color:${sub.retentionRate >= 85 ? 'var(--success)' : sub.retentionRate >= 70 ? 'var(--warning)' : 'var(--danger)'};">${isFirst ? '—' : fmtPct(sub.retentionRate)}</span></td>
+                <td><span class="cohort-cell" style="background:${sub.churnRate <= 10 ? 'var(--success)' : sub.churnRate <= 25 ? 'var(--warning)' : 'var(--danger)'}20;color:${sub.churnRate <= 10 ? 'var(--success)' : sub.churnRate <= 25 ? 'var(--warning)' : 'var(--danger)'};">${isFirst ? '—' : fmtPct(sub.churnRate)}</span></td>
+            </tr>`;
+        });
+
+        html += '</tbody></table></div></div>';
+    });
+
+    container.innerHTML = html;
+}
+
+/**
+ * Render Cohort Matrix — Heatmap retention
+ */
+function renderCohortMatrix() {
+    const container = document.getElementById('cohortMatrixContent');
+    if (!container) return;
+
+    const n = appState.revenue.length;
+    if (n < 2) {
+        container.innerHTML = '<div class="info-box">📊 Cần ít nhất 2 tháng dữ liệu để hiển thị Cohort Matrix.</div>';
+        return;
+    }
+
+    // Build matrix: mỗi hàng = tháng bắt đầu, mỗi cột = tháng sau đó
+    // Giá trị = % học sinh còn lại so với tháng bắt đầu
+    const matrix = [];
+    for (let start = 0; start < n; start++) {
+        const startStudents = calcTotalStudents(appState.revenue[start]);
+        const row = { month: fmtMonth(appState.revenue[start].month), startStudents, cells: [] };
+
+        for (let offset = 0; offset < n - start; offset++) {
+            const currentStudents = calcTotalStudents(appState.revenue[start + offset]);
+            const pct = startStudents > 0 ? (Math.min(currentStudents, startStudents) / startStudents) * 100 : 0;
+            row.cells.push({ offset, pct, students: currentStudents });
+        }
+        matrix.push(row);
+    }
+
+    function heatColor(pct) {
+        if (pct >= 90) return { bg: '#d1fae5', text: '#065f46' };
+        if (pct >= 75) return { bg: '#fef3c7', text: '#92400e' };
+        if (pct >= 50) return { bg: '#fed7aa', text: '#9a3412' };
+        return { bg: '#fee2e2', text: '#991b1b' };
+    }
+
+    let html = `<div class="card" style="overflow:hidden;">
+        <div style="padding:14px 18px;font-size:13px;color:var(--gray-600);background:var(--gray-50);border-bottom:1px solid var(--gray-200);">
+            <strong>Cohort Retention Matrix</strong> — Mỗi hàng = tháng nhập học, mỗi cột = tháng thứ N sau đó. Giá trị = % học sinh còn lại.
+        </div>
+        <div class="table-wrapper">
+            <table class="cohort-table">
+                <thead><tr><th>Tháng bắt đầu</th><th>Ban đầu</th>`;
+
+    const maxOffset = Math.min(n, 12);
+    for (let o = 0; o < maxOffset; o++) {
+        html += `<th>+${o} tháng</th>`;
+    }
+    html += '</tr></thead><tbody>';
+
+    matrix.forEach(row => {
+        html += `<tr><td><strong>${row.month}</strong></td><td><strong>${row.startStudents}</strong></td>`;
+        for (let o = 0; o < maxOffset; o++) {
+            if (o < row.cells.length) {
+                const cell = row.cells[o];
+                const color = heatColor(cell.pct);
+                html += `<td><span class="cohort-cell" style="background:${color.bg};color:${color.text};">${fmtPct(cell.pct, 0)}</span></td>`;
+            } else {
+                html += '<td style="color:var(--gray-300);">—</td>';
+            }
+        }
+        html += '</tr>';
+    });
+
+    html += '</tbody></table></div></div>';
+    container.innerHTML = html;
+}
+
+/**
+ * Switch cohort tabs
+ */
+function switchCohortTab(tabId) {
+    document.querySelectorAll('#page-cohort .tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('#cohortTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId)?.classList.add('active');
+    const idx = ['cohort-overview', 'cohort-subject', 'cohort-matrix'].indexOf(tabId);
+    document.querySelectorAll('#cohortTabs .tab-btn')[idx]?.classList.add('active');
+
+    if (tabId === 'cohort-overview') renderCohortOverview();
+    if (tabId === 'cohort-subject') renderCohortBySubject();
+    if (tabId === 'cohort-matrix') renderCohortMatrix();
+}
+
+/**
+ * Render trang Cohort
+ */
+function renderCohortPage() {
+    renderCohortOverview();
+}
+
 function updateScenario() {
   const feeChange     = parseFloat(document.getElementById('feeSlider')?.value) || 0;
   const studentChange = parseFloat(document.getElementById('studentSlider')?.value) || 0;
@@ -4646,6 +5262,408 @@ function calcOptimalFee() {
     `Chi phí cố định: ${fmtVND(fixedTotal)} | Chi phí biến đổi TB: ${fmtVND(avgVariable)} 
      → Doanh thu cần đạt: ${fmtVND(requiredRevenue)} với ${targetStudents} học sinh 
      → Học phí TB cần: <strong>${fmtVNDFull(optimalFee)}/em/tháng</strong>`;
+}
+
+// ============================================================
+// KỊCH BẢN TÙY CHỈNH LƯU ĐƯỢC — T03
+// ============================================================
+
+/**
+ * Lưu kịch bản hiện tại
+ */
+function saveCurrentScenario() {
+    if (appState.revenue.length === 0) {
+        showToast('❌ Chưa có dữ liệu!', 'warning');
+        return;
+    }
+
+    const feeChange = parseFloat(document.getElementById('feeSlider')?.value) || 0;
+    const studentChange = parseFloat(document.getElementById('studentSlider')?.value) || 0;
+    const costChange = parseFloat(document.getElementById('fixedCostSlider')?.value) || 0;
+
+    const defaultName = `Kịch bản ${feeChange >= 0 ? '+' : ''}${feeChange}% HP, ${studentChange >= 0 ? '+' : ''}${studentChange}% HS`;
+    const name = prompt('Đặt tên kịch bản:', defaultName);
+    if (!name) return;
+
+    const kpi = calcCurrentKPIs();
+    if (!kpi) return;
+
+    const adjRevenue = kpi.revenue * (1 + feeChange / 100) * (1 + studentChange / 100);
+    const adjFixed = kpi.fixedCost * (1 + costChange / 100);
+    const adjCost = adjFixed + kpi.variableCost + kpi.depreciation;
+    const adjProfit = adjRevenue - adjCost;
+    const adjMargin = adjRevenue > 0 ? (adjProfit / adjRevenue) * 100 : 0;
+    const adjStudents = Math.round(kpi.totalStudents * (1 + studentChange / 100));
+
+    const scenario = {
+        id: Date.now(),
+        name: name.trim(),
+        createdAt: new Date().toISOString(),
+        params: { feeChange, studentChange, costChange },
+        result: {
+            revenue: Math.round(adjRevenue),
+            cost: Math.round(adjCost),
+            profit: Math.round(adjProfit),
+            margin: +adjMargin.toFixed(2),
+            students: adjStudents,
+        },
+        baseMonth: appState.revenue.length > 0 ? appState.revenue[appState.revenue.length - 1].month : '',
+        selected: false,
+    };
+
+    appState.savedScenarios.push(scenario);
+
+    // Giới hạn 20 kịch bản
+    if (appState.savedScenarios.length > 20) appState.savedScenarios.shift();
+
+    saveScenariosToStorage();
+    renderSavedScenarios();
+    showToast('✅ Đã lưu: ' + name, 'success');
+}
+
+/**
+ * Render danh sách kịch bản đã lưu
+ */
+function renderSavedScenarios() {
+    const container = document.getElementById('savedScenariosList');
+    if (!container) return;
+
+    if (appState.savedScenarios.length === 0) {
+        container.innerHTML = '<div style="padding:12px;font-size:13px;color:var(--gray-400);text-align:center;">Chưa có kịch bản nào. Điều chỉnh tham số rồi nhấn "Lưu kịch bản hiện tại".</div>';
+        return;
+    }
+
+    let html = '<div class="scenario-saved-grid">';
+    appState.savedScenarios.forEach((sc, idx) => {
+        const r = sc.result;
+        const p = sc.params;
+        html += `
+        <div class="scenario-saved-card ${sc.selected ? 'sc-selected' : ''}" id="sc-card-${sc.id}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div>
+                    <div style="font-size:14px;font-weight:700;color:var(--gray-800);">${escapeHtml(sc.name)}</div>
+                    <div style="font-size:11px;color:var(--gray-400);margin-top:2px;">
+                        ${new Date(sc.createdAt).toLocaleString('vi-VN')} · Dựa trên ${fmtMonth(sc.baseMonth)}
+                    </div>
+                </div>
+                <div style="display:flex;gap:4px;">
+                    <button class="btn btn-secondary" style="padding:3px 7px;font-size:11px;border:none;background:${sc.selected ? 'var(--primary)' : 'var(--gray-100)'};color:${sc.selected ? 'white' : 'var(--gray-600)'};cursor:pointer;border-radius:4px;"
+                            onclick="toggleScenarioSelect(${sc.id})" title="Chọn để so sánh">
+                        <i class="fas fa-${sc.selected ? 'check-square' : 'square'}"></i>
+                    </button>
+                    <button class="btn btn-secondary" style="padding:3px 7px;font-size:11px;border:none;background:var(--gray-100);cursor:pointer;border-radius:4px;"
+                            onclick="loadScenarioToSliders(${idx})" title="Áp dụng tham số">
+                        <i class="fas fa-upload"></i>
+                    </button>
+                    <button class="btn btn-danger" style="padding:3px 7px;font-size:11px;border:none;background:var(--danger-light);color:var(--danger);cursor:pointer;border-radius:4px;"
+                            onclick="deleteScenario(${sc.id})" title="Xóa">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div style="font-size:11px;color:var(--gray-500);margin-bottom:8px;">
+                HP ${p.feeChange >= 0 ? '+' : ''}${p.feeChange}% · HS ${p.studentChange >= 0 ? '+' : ''}${p.studentChange}% · CP ${p.costChange >= 0 ? '+' : ''}${p.costChange}%
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;">
+                <div><span style="color:var(--gray-500);">DT:</span> <strong style="color:var(--success);">${fmtVND(r.revenue)}</strong></div>
+                <div><span style="color:var(--gray-500);">CP:</span> <strong style="color:var(--danger);">${fmtVND(r.cost)}</strong></div>
+                <div><span style="color:var(--gray-500);">LN:</span> <strong style="color:${r.profit >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtVND(r.profit)}</strong></div>
+                <div><span style="color:var(--gray-500);">Biên:</span> <strong style="color:${r.margin >= 10 ? 'var(--success)' : r.margin >= 0 ? 'var(--warning)' : 'var(--danger)'};">${fmtPct(r.margin)}</strong></div>
+            </div>
+        </div>`;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function toggleScenarioSelect(id) {
+    const sc = appState.savedScenarios.find(s => s.id === id);
+    if (sc) sc.selected = !sc.selected;
+    renderSavedScenarios();
+}
+
+function loadScenarioToSliders(idx) {
+    const sc = appState.savedScenarios[idx];
+    if (!sc) return;
+    document.getElementById('feeSlider').value = sc.params.feeChange;
+    document.getElementById('studentSlider').value = sc.params.studentChange;
+    document.getElementById('fixedCostSlider').value = sc.params.costChange;
+    updateScenario();
+    renderSavedScenarios();  // T03
+    showToast('✅ Đã áp dụng: ' + sc.name, 'success');
+}
+
+function deleteScenario(id) {
+    appState.savedScenarios = appState.savedScenarios.filter(s => s.id !== id);
+    saveScenariosToStorage();
+    renderSavedScenarios();
+    document.getElementById('scenarioCompareResult').innerHTML = '';
+    showToast('🗑️ Đã xóa kịch bản.', 'warning');
+}
+
+/**
+ * So sánh các kịch bản đã chọn
+ */
+function compareSelectedScenarios() {
+    const selected = appState.savedScenarios.filter(s => s.selected);
+    const container = document.getElementById('scenarioCompareResult');
+    if (!container) return;
+
+    if (selected.length < 2) {
+        showToast('⚠️ Chọn ít nhất 2 kịch bản để so sánh (click ☐ trên mỗi thẻ).', 'warning');
+        return;
+    }
+
+    // Thêm "Thực tế" làm baseline
+    const kpi = calcCurrentKPIs();
+    const rows = [
+        { name: '📍 Thực tế hiện tại', revenue: kpi?.revenue || 0, cost: kpi?.totalCost || 0, profit: kpi?.netProfit || 0, margin: kpi?.netMargin || 0, students: kpi?.totalStudents || 0, isBase: true },
+        ...selected.map(sc => ({ name: sc.name, ...sc.result, isBase: false })),
+    ];
+
+    let html = `<div class="card" style="overflow:hidden;">
+        <div style="padding:10px 14px;background:var(--primary-lighter);border-bottom:1px solid var(--primary-light);font-weight:700;font-size:13px;color:var(--primary);">
+            <i class="fas fa-columns"></i> So sánh ${selected.length} kịch bản
+        </div>
+        <div class="table-wrapper">
+            <table class="cohort-table">
+                <thead><tr>
+                    <th style="text-align:left;">Kịch bản</th>
+                    <th>Doanh thu</th><th>Chi phí</th><th>Lợi nhuận</th><th>Biên LN</th><th>Học sinh</th>
+                </tr></thead>
+                <tbody>`;
+
+    rows.forEach(r => {
+        html += `<tr style="${r.isBase ? 'background:var(--primary-lighter);font-weight:700;' : ''}">
+            <td style="text-align:left;font-weight:600;">${escapeHtml(r.name)}</td>
+            <td style="color:var(--success);font-weight:600;">${fmtVND(r.revenue)}</td>
+            <td style="color:var(--danger);">${fmtVND(r.cost)}</td>
+            <td style="color:${r.profit >= 0 ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${fmtVND(r.profit)}</td>
+            <td style="color:${r.margin >= 10 ? 'var(--success)' : r.margin >= 0 ? 'var(--warning)' : 'var(--danger)'};">${fmtPct(r.margin)}</td>
+            <td>${r.students} HS</td>
+        </tr>`;
+    });
+
+    html += '</tbody></table></div></div>';
+    container.innerHTML = html;
+}
+
+function saveScenariosToStorage() {
+    localStorage.setItem('skillup_scenarios', JSON.stringify(appState.savedScenarios));
+}
+
+function loadScenariosFromStorage() {
+    try {
+        const raw = localStorage.getItem('skillup_scenarios');
+        if (raw) {
+            appState.savedScenarios = JSON.parse(raw);
+            // Reset selected state
+            appState.savedScenarios.forEach(s => s.selected = false);
+        }
+    } catch (e) {
+        appState.savedScenarios = [];
+    }
+}
+
+// ============================================================
+// BACKUP & RESTORE TỰ ĐỘNG — T06
+// ============================================================
+
+const BACKUP_CONFIG = {
+    STORAGE_KEY: 'skillup_backups',
+    MAX_BACKUPS: 10,
+    AUTO_INTERVAL_MS: 5 * 60 * 1000,  // Auto backup mỗi 5 phút
+};
+
+let _autoBackupTimer = null;
+
+/**
+ * Tạo 1 snapshot backup
+ */
+function createBackupSnapshot(trigger) {
+    const snapshot = {
+        id: Date.now(),
+        trigger: trigger,  // 'auto' | 'manual' | 'before_import' | 'before_reset'
+        createdAt: new Date().toISOString(),
+        data: {
+            centerInfo: JSON.parse(JSON.stringify(appState.centerInfo)),
+            revenue: JSON.parse(JSON.stringify(appState.revenue)),
+            costs: JSON.parse(JSON.stringify(appState.costs)),
+            subjects: JSON.parse(JSON.stringify(appState.subjects)),
+        },
+        stats: {
+            months: appState.revenue.length,
+            subjects: appState.subjects.length,
+            totalStudents: appState.revenue.length > 0 ? calcTotalStudents(appState.revenue[appState.revenue.length - 1]) : 0,
+        },
+    };
+    return snapshot;
+}
+
+/**
+ * Lưu backup vào localStorage
+ */
+function saveBackup(trigger) {
+    try {
+        const backups = loadBackups();
+        const snapshot = createBackupSnapshot(trigger);
+        backups.unshift(snapshot);
+
+        // Giới hạn số backup
+        while (backups.length > BACKUP_CONFIG.MAX_BACKUPS) {
+            backups.pop();
+        }
+
+        localStorage.setItem(BACKUP_CONFIG.STORAGE_KEY, JSON.stringify(backups));
+        return snapshot;
+    } catch (e) {
+        console.warn('Backup failed:', e.message);
+        return null;
+    }
+}
+
+/**
+ * Đọc danh sách backup
+ */
+function loadBackups() {
+    try {
+        const raw = localStorage.getItem(BACKUP_CONFIG.STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return [];
+}
+
+/**
+ * Khôi phục từ backup
+ */
+function restoreFromBackup(backupId) {
+    const backups = loadBackups();
+    const backup = backups.find(b => b.id === backupId);
+    if (!backup) {
+        showToast('❌ Không tìm thấy backup!', 'error');
+        return;
+    }
+
+    if (!confirm(`⚠️ Khôi phục dữ liệu từ:\n${new Date(backup.createdAt).toLocaleString('vi-VN')}\n(${backup.trigger === 'auto' ? 'Tự động' : 'Thủ công'} · ${backup.stats.months} tháng · ${backup.stats.subjects} môn)\n\nDữ liệu hiện tại sẽ được backup trước khi khôi phục.`)) {
+        return;
+    }
+
+    // Backup dữ liệu hiện tại trước khi restore
+    saveBackup('before_restore');
+
+    // Khôi phục
+    appState.centerInfo = backup.data.centerInfo;
+    appState.revenue = backup.data.revenue;
+    appState.costs = backup.data.costs;
+
+    if (backup.data.subjects && backup.data.subjects.length > 0) {
+        appState.subjects = backup.data.subjects;
+        syncSubjectsGlobal();
+        saveSubjects();
+    }
+
+    // Lưu vào localStorage chính
+    localStorage.setItem('skillup_data', JSON.stringify({
+        centerInfo: appState.centerInfo,
+        revenue: appState.revenue,
+        costs: appState.costs,
+    }));
+
+    // Re-render
+    renderDashboard();
+    renderInputForms();
+
+    showToast('✅ Đã khôi phục dữ liệu từ ' + new Date(backup.createdAt).toLocaleString('vi-VN'), 'success', 5000);
+}
+
+/**
+ * Xóa 1 backup
+ */
+function deleteBackup(backupId) {
+    let backups = loadBackups();
+    backups = backups.filter(b => b.id !== backupId);
+    localStorage.setItem(BACKUP_CONFIG.STORAGE_KEY, JSON.stringify(backups));
+    renderBackupList();
+    showToast('🗑️ Đã xóa backup.', 'warning');
+}
+
+/**
+ * Xóa tất cả backup
+ */
+function clearAllBackups() {
+    if (!confirm('⚠️ Xóa tất cả backup? Không thể hoàn tác!')) return;
+    localStorage.removeItem(BACKUP_CONFIG.STORAGE_KEY);
+    renderBackupList();
+    showToast('🗑️ Đã xóa tất cả backup.', 'warning');
+}
+
+/**
+ * Bắt đầu auto backup timer
+ */
+function startAutoBackup() {
+    if (_autoBackupTimer) clearInterval(_autoBackupTimer);
+    _autoBackupTimer = setInterval(() => {
+        if (appState.revenue.length > 0) {
+            saveBackup('auto');
+            console.log('💾 Auto backup saved at', new Date().toLocaleString('vi-VN'));
+        }
+    }, BACKUP_CONFIG.AUTO_INTERVAL_MS);
+}
+
+/**
+ * Render danh sách backup trong Settings
+ */
+function renderBackupList() {
+    const container = document.getElementById('backupListContainer');
+    if (!container) return;
+
+    const backups = loadBackups();
+
+    if (backups.length === 0) {
+        container.innerHTML = '<div style="padding:12px;font-size:13px;color:var(--gray-400);text-align:center;">Chưa có backup nào. Hệ thống tự động backup mỗi 5 phút khi có dữ liệu.</div>';
+        return;
+    }
+
+    const triggerLabels = {
+        auto: '🔄 Tự động',
+        manual: '💾 Thủ công',
+        before_import: '📥 Trước khi Import',
+        before_reset: '🗑️ Trước khi Reset',
+        before_restore: '🔙 Trước khi Khôi phục',
+    };
+
+    let html = '';
+    backups.forEach(b => {
+        html += `
+        <div class="backup-item">
+            <div class="bi-icon"><i class="fas fa-database"></i></div>
+            <div class="bi-info">
+                <div class="bi-title">${triggerLabels[b.trigger] || b.trigger}</div>
+                <div class="bi-meta">
+                    ${new Date(b.createdAt).toLocaleString('vi-VN')} ·
+                    ${b.stats.months} tháng · ${b.stats.subjects} môn · ${b.stats.totalStudents} HS
+                </div>
+            </div>
+            <div class="btn-group" style="gap:4px;flex-shrink:0;">
+                <button class="btn btn-primary btn-sm" onclick="restoreFromBackup(${b.id})" title="Khôi phục">
+                    <i class="fas fa-undo"></i> Khôi phục
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="deleteBackup(${b.id})" title="Xóa">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+function manualBackup() {
+    const snapshot = saveBackup('manual');
+    if (snapshot) {
+        renderBackupList();
+        showToast('✅ Đã tạo backup thủ công!', 'success');
+    }
 }
 
 // ============================================================
@@ -6742,6 +7760,9 @@ async function initApp() {
     // 3. Tải lịch sử phân tích AI
     loadHistory();
 
+    // 3b. Tải kịch bản đã lưu (T03)
+    loadScenariosFromStorage();
+
     // 4. Render trang Dashboard mặc định
     renderDashboard();
 
@@ -6770,6 +7791,10 @@ async function initApp() {
             headerActions.insertBefore(btn, headerActions.firstChild);
         }
     }, 300);
+
+    // T06: Khởi động auto backup + render backup list
+    startAutoBackup();
+    setTimeout(() => renderBackupList(), 500);
 
     console.log('✅ SkillUp Finance khởi tạo thành công! (Security: AES-256-GCM enabled)');
 }
