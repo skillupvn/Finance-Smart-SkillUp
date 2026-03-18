@@ -1062,110 +1062,265 @@ input[type="range"]::-webkit-slider-thumb {
   font-size: 13px;
   color: #166534;
 }
-
-/* ============================================================
-   DYNAMIC SUBJECTS MANAGER
-   ============================================================ */
-.subjects-manager { margin-bottom: 20px; }
-.subject-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 16px; }
-.subject-item { display: flex; align-items: center; gap: 10px; background: white; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md); padding: 10px 14px; transition: var(--transition); }
-.subject-item:hover { border-color: var(--primary); }
-.subject-color-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; cursor: pointer; border: 2px solid rgba(0,0,0,0.1); }
-.subject-icon-preview { font-size: 20px; width: 28px; text-align: center; }
-.subject-name-input { flex: 1; border: none; outline: none; font-size: 13px; font-weight: 600; color: var(--gray-800); background: transparent; }
-.subject-color-input { width: 32px; height: 32px; border: none; padding: 0; border-radius: 6px; cursor: pointer; background: none; }
-.subject-icon-input { width: 50px; border: 1px solid var(--gray-200); border-radius: 4px; padding: 3px 6px; font-size: 16px; text-align: center; }
-.subject-drag-handle { color: var(--gray-300); cursor: grab; font-size: 14px; }
-.btn-add-subject { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 9px 18px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
-.btn-add-subject:hover { opacity: 0.9; transform: translateY(-1px); }
-.subject-warning { background: var(--warning-light); border: 1px solid var(--warning); border-radius: var(--radius-md); padding: 10px 14px; font-size: 12px; color: #78350f; margin-bottom: 12px; }
-
-/* ============================================================
-   COHORT ANALYSIS
-   ============================================================ */
-.cohort-table-wrapper { overflow-x: auto; }
-.cohort-table { border-collapse: collapse; font-size: 12px; min-width: 600px; }
-.cohort-table th, .cohort-table td { padding: 8px 12px; border: 1px solid var(--gray-200); text-align: center; }
-.cohort-table th { background: var(--gray-50); font-weight: 600; color: var(--gray-700); }
-.cohort-cell-100 { background: #dcfce7; color: #166534; font-weight: 700; }
-.cohort-cell-high { background: #d1fae5; color: #065f46; }
-.cohort-cell-mid { background: #fef3c7; color: #92400e; }
-.cohort-cell-low { background: #fee2e2; color: #7f1d1d; }
-.cohort-cell-empty { background: var(--gray-50); color: var(--gray-400); }
-
-/* ============================================================
-   SCENARIO CUSTOM SAVE
-   ============================================================ */
-.scenario-saved-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.scenario-saved-item { background: white; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; transition: var(--transition); }
-.scenario-saved-item:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
-.scenario-saved-name { font-size: 13px; font-weight: 600; color: var(--gray-800); }
-.scenario-saved-meta { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
-
-/* ============================================================
-   LOGIN SCREEN
-   ============================================================ */
-#loginScreen { position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); display: flex; align-items: center; justify-content: center; z-index: 10000; }
-.login-card { background: white; border-radius: var(--radius-xl); padding: 40px 36px; width: 100%; max-width: 400px; box-shadow: 0 25px 60px rgba(0,0,0,0.4); text-align: center; }
-.login-logo { width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; }
-.login-title { font-size: 22px; font-weight: 800; color: var(--gray-900); margin-bottom: 6px; }
-.login-subtitle { font-size: 13px; color: var(--gray-500); margin-bottom: 28px; }
-.login-form .form-group { text-align: left; }
-.login-hint { font-size: 11px; color: var(--gray-400); margin-top: 16px; }
-#loginError { color: var(--danger); font-size: 12px; margin-top: 8px; display: none; }
-.login-btn { width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: var(--radius-md); font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; transition: var(--transition); }
-.login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-.lock-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--success-light); color: var(--success); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 10px; margin-bottom: 12px; }
-
-/* ============================================================
-   BACKUP & RESTORE
-   ============================================================ */
-.backup-list { display: flex; flex-direction: column; gap: 8px; }
-.backup-item { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-.backup-item-info { flex: 1; }
-.backup-item-name { font-size: 13px; font-weight: 600; color: var(--gray-800); }
-.backup-item-meta { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
-.backup-item-actions { display: flex; gap: 6px; }
-
-/* ============================================================
-   SECURITY SETTINGS SECTION
-   ============================================================ */
-.security-section { background: linear-gradient(135deg, #fef3c7, #fff7ed); border: 1.5px solid var(--warning); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
-.security-section h3 { color: #92400e; }
-.encrypted-badge { display: inline-flex; align-items: center; gap: 5px; background: #d1fae5; color: #065f46; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
-
 </style>
 </head>
 
-
 <body>
 
-<!-- ===================== LOGIN SCREEN ===================== -->
-<div id="loginScreen">
-  <div class="login-card">
-    <div class="login-logo">💰</div>
-    <div class="lock-badge"><i class="fas fa-lock"></i> Bảo vệ bởi mật khẩu cục bộ</div>
-    <div class="login-title">SkillUp Finance</div>
-    <div class="login-subtitle">Hệ thống Quản lý Tài chính Thông minh<br>Nhập mật khẩu để truy cập</div>
-    <div class="login-form">
-      <div class="form-group">
-        <label class="form-label">Mật khẩu</label>
-        <input type="password" class="form-input" id="loginPassword"
-          placeholder="Nhập mật khẩu..."
-          onkeydown="if(event.key==='Enter') doLogin()"
-          autofocus>
+<!-- ============================================================
+     LOGIN SCREEN & SECURITY OVERLAY
+     ============================================================ -->
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-container">
+    <div class="login-logo">
+      <div class="login-logo-icon">🔐</div>
+      <h1>SkillUp Finance</h1>
+      <p>Hệ thống Quản lý Tài chính Thông minh</p>
+    </div>
+
+    <!-- STATE 1: LẦN ĐẦU — TẠO MẬT KHẨU -->
+    <div id="loginSetup" style="display:none;">
+      <div class="login-title">Tạo mật khẩu bảo vệ</div>
+      <div class="login-subtitle">Lần đầu sử dụng — hãy đặt mật khẩu để bảo vệ dữ liệu & API Key của bạn.</div>
+      <div class="login-form-group">
+        <label class="login-label">Mật khẩu mới (tối thiểu 4 ký tự)</label>
+        <input type="password" id="setupPassword" class="login-input" placeholder="Nhập mật khẩu..."
+               onkeydown="if(event.key==='Enter')setupConfirmPassword.focus()">
       </div>
-      <div id="loginError"><i class="fas fa-exclamation-circle"></i> Mật khẩu không đúng. Thử lại!</div>
-      <button class="login-btn" onclick="doLogin()">
-        <i class="fas fa-unlock-alt"></i> Đăng nhập
+      <div class="login-form-group">
+        <label class="login-label">Xác nhận mật khẩu</label>
+        <input type="password" id="setupConfirmPassword" class="login-input" placeholder="Nhập lại mật khẩu..."
+               onkeydown="if(event.key==='Enter')handleSetupPassword()">
+      </div>
+      <div id="setupError" class="login-error"></div>
+      <button class="login-btn" onclick="handleSetupPassword()">
+        <i class="fas fa-shield-alt"></i> Tạo mật khẩu & Bắt đầu
       </button>
     </div>
-    <div class="login-hint">
-      💡 Mật khẩu mặc định: <strong>skillup2026</strong><br>
-      Có thể đổi trong Cài đặt &gt; Bảo mật
+
+    <!-- STATE 2: ĐĂNG NHẬP -->
+    <div id="loginForm" style="display:none;">
+      <div class="login-title">Đăng nhập</div>
+      <div class="login-subtitle">Nhập mật khẩu để truy cập hệ thống tài chính.</div>
+      <div class="login-form-group">
+        <label class="login-label">Mật khẩu</label>
+        <input type="password" id="loginPassword" class="login-input" placeholder="Nhập mật khẩu..."
+               onkeydown="if(event.key==='Enter')handleLogin()" autofocus>
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button class="login-btn" onclick="handleLogin()">
+        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+      </button>
+      <div class="login-footer-link">
+        <a href="javascript:void(0)" onclick="showResetConfirm()">Quên mật khẩu?</a>
+      </div>
+    </div>
+
+    <!-- STATE 3: RESET MẬT KHẨU XÁC NHẬN -->
+    <div id="loginReset" style="display:none;">
+      <div class="login-title">⚠️ Đặt lại mật khẩu</div>
+      <div class="login-subtitle" style="color:#ef4444;">
+        Cảnh báo: Đặt lại mật khẩu sẽ <strong>xóa toàn bộ API Key đã mã hóa</strong> (vì không thể giải mã bằng mật khẩu mới). Dữ liệu tài chính vẫn được giữ nguyên.
+      </div>
+      <div class="login-form-group">
+        <label class="login-label">Mật khẩu mới</label>
+        <input type="password" id="resetPassword" class="login-input" placeholder="Mật khẩu mới..."
+               onkeydown="if(event.key==='Enter')resetConfirmPassword.focus()">
+      </div>
+      <div class="login-form-group">
+        <label class="login-label">Xác nhận mật khẩu mới</label>
+        <input type="password" id="resetConfirmPassword" class="login-input" placeholder="Nhập lại..."
+               onkeydown="if(event.key==='Enter')handleResetPassword()">
+      </div>
+      <div id="resetError" class="login-error"></div>
+      <button class="login-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="handleResetPassword()">
+        <i class="fas fa-redo"></i> Xóa API Key & Đặt lại mật khẩu
+      </button>
+      <button class="login-btn-secondary" onclick="showLoginForm()">
+        <i class="fas fa-arrow-left"></i> Quay lại đăng nhập
+      </button>
+    </div>
+
+    <div class="login-footer">
+      🔒 Mật khẩu được hash SHA-256 · API Key mã hóa AES-256-GCM<br>
+      Mọi dữ liệu lưu trữ cục bộ trên thiết bị của bạn
     </div>
   </div>
 </div>
+
+<style>
+/* ============================================================
+   LOGIN OVERLAY STYLES
+   ============================================================ */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #1e1b4b 100%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-overlay.hidden {
+  display: none;
+}
+.login-container {
+  background: white;
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: loginFadeIn 0.4s ease;
+}
+@keyframes loginFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.login-logo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.login-logo-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+.login-logo h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a56db;
+  margin-bottom: 4px;
+}
+.login-logo p {
+  font-size: 13px;
+  color: #6b7280;
+}
+.login-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+.login-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.login-form-group {
+  margin-bottom: 16px;
+}
+.login-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.login-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #111827;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.login-input:focus {
+  border-color: #1a56db;
+  box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+}
+.login-error {
+  color: #ef4444;
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #1a56db, #0ea5e9);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+}
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(26,86,219,0.4);
+}
+.login-btn:active {
+  transform: translateY(0);
+}
+.login-btn-secondary {
+  width: 100%;
+  padding: 10px;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+.login-btn-secondary:hover {
+  background: #e5e7eb;
+}
+.login-footer-link {
+  text-align: center;
+  margin-top: 14px;
+}
+.login-footer-link a {
+  color: #6b7280;
+  font-size: 12px;
+  text-decoration: none;
+}
+.login-footer-link a:hover {
+  color: #1a56db;
+  text-decoration: underline;
+}
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+/* Login responsive */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 28px 20px;
+  }
+  .login-logo-icon {
+    font-size: 40px;
+  }
+  .login-logo h1 {
+    font-size: 19px;
+  }
+}
+</style>
 
 <div class="app-wrapper">
 
@@ -1312,7 +1467,6 @@ input[type="range"]::-webkit-slider-thumb {
           <button class="tab-btn active" onclick="switchInputTab('tab-center')"><i class="fas fa-building"></i> Thông tin TT</button>
           <button class="tab-btn" onclick="switchInputTab('tab-revenue')"><i class="fas fa-dollar-sign"></i> Doanh thu & Học sinh</button>
           <button class="tab-btn" onclick="switchInputTab('tab-costs')"><i class="fas fa-receipt"></i> Chi phí</button>
-          <button class="tab-btn" onclick="switchInputTab('tab-subjects')"><i class="fas fa-paint-brush"></i> Quản lý Môn học</button>
         </div>
 
         <!-- TAB: THÔNG TIN TRUNG TÂM -->
@@ -1452,34 +1606,6 @@ input[type="range"]::-webkit-slider-thumb {
           </div>
         </div>
 
-        <!-- TAB: QUẢN LÝ MÔN HỌC ĐỘNG -->
-        <div id="tab-subjects" class="tab-content">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title"><i class="fas fa-paint-brush"></i> Quản lý Môn học</div>
-              <div class="btn-group">
-                <button class="btn-add-subject" onclick="addNewSubject()">
-                  <i class="fas fa-plus"></i> Thêm môn mới
-                </button>
-                <button class="btn btn-secondary btn-sm" onclick="resetSubjectsToDefault()">
-                  <i class="fas fa-undo"></i> Khôi phục mặc định
-                </button>
-              </div>
-            </div>
-            <div class="subject-warning">
-              <i class="fas fa-exclamation-triangle"></i>
-              <strong>Lưu ý:</strong> Thêm/xóa môn học sẽ ảnh hưởng đến dữ liệu doanh thu đã nhập.
-              Nên sao lưu dữ liệu trước khi thay đổi cấu trúc môn học.
-            </div>
-            <div id="subjectListContainer" class="subject-list"></div>
-            <div class="info-box" style="margin-top:12px;">
-              <i class="fas fa-info-circle"></i>
-              Chỉnh sửa trực tiếp: click vào tên môn để đổi tên, click ô màu để đổi màu, nhập emoji vào ô icon.
-              Kéo thả <i class="fas fa-grip-vertical"></i> để sắp xếp lại thứ tự.
-            </div>
-          </div>
-        </div>
-
         <div class="btn-group mt-4">
           <button class="btn btn-primary" onclick="saveData()"><i class="fas fa-save"></i> Lưu tất cả dữ liệu</button>
           <button class="btn btn-secondary" onclick="exportJSON()"><i class="fas fa-download"></i> Xuất JSON</button>
@@ -1532,17 +1658,6 @@ input[type="range"]::-webkit-slider-thumb {
               <span><i class="fas fa-crosshairs" style="margin-right:6px;"></i> Phân tích Điểm Hòa vốn (Break-even)</span>
             </div>
             <div style="padding:20px;" id="beContent"></div>
-          </div>
-
-          <!-- COHORT ANALYSIS -->
-          <div class="report-section" id="cohortSection">
-            <div class="report-section-title">
-              <span><i class="fas fa-users" style="margin-right:6px;"></i> Cohort Analysis – Phân tích Giữ chân Học sinh</span>
-              <button class="btn btn-secondary btn-sm" onclick="printSection('cohortSection')">
-                <i class="fas fa-print"></i>
-              </button>
-            </div>
-            <div style="padding:20px;" id="cohortContent"></div>
           </div>
         </div>
       </div>
@@ -1685,39 +1800,6 @@ input[type="range"]::-webkit-slider-thumb {
           </div>
           <div id="optimalFeeBreakdown" style="font-size:12px;color:var(--gray-500);"></div>
         </div>
-
-        <!-- CUSTOM SCENARIO SAVE -->
-        <div class="card mt-4" style="margin-top:16px;">
-          <div class="card-header">
-            <div class="card-title"><i class="fas fa-save" style="color:var(--primary)"></i> Lưu & So sánh Kịch bản Tùy chỉnh</div>
-          </div>
-          <div class="form-grid-2" style="margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label">Tên kịch bản</label>
-              <input type="text" class="form-input" id="scenarioSaveName" placeholder="VD: Kế hoạch mùa hè 2025">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Ghi chú</label>
-              <input type="text" class="form-input" id="scenarioSaveNote" placeholder="VD: Tăng học phí + mở lớp mới">
-            </div>
-          </div>
-          <div class="btn-group" style="margin-bottom:16px;">
-            <button class="btn btn-primary btn-sm" onclick="saveCurrentScenario()">
-              <i class="fas fa-save"></i> Lưu kịch bản hiện tại
-            </button>
-            <button class="btn btn-secondary btn-sm" onclick="clearAllScenarios()">
-              <i class="fas fa-trash"></i> Xóa tất cả
-            </button>
-          </div>
-          <div id="savedScenariosList" class="scenario-saved-list"></div>
-          <!-- So sánh trên biểu đồ -->
-          <div id="scenarioCompareChartWrapper" style="display:none;margin-top:16px;">
-            <div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--primary)"></i> So sánh các Kịch bản đã lưu</div>
-            <div class="chart-canvas-wrapper" style="height:280px;">
-              <canvas id="chartScenarioCompare"></canvas>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- ============================================================
@@ -1818,54 +1900,11 @@ input[type="range"]::-webkit-slider-thumb {
           </div>
         </div>
 
-        <!-- SECURITY SETTINGS -->
-        <div class="settings-section security-section" style="margin-top:16px;">
-          <h3><i class="fas fa-shield-alt"></i> Bảo mật & Mật khẩu</h3>
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label class="form-label">Mật khẩu hiện tại</label>
-              <input type="password" class="form-input" id="currentPassword" placeholder="Nhập mật khẩu hiện tại">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Mật khẩu mới</label>
-              <input type="password" class="form-input" id="newPassword" placeholder="Mật khẩu mới (tối thiểu 6 ký tự)">
-            </div>
-          </div>
-          <div class="btn-group">
-            <button class="btn btn-primary btn-sm" onclick="changePassword()">
-              <i class="fas fa-key"></i> Đổi mật khẩu
-            </button>
-            <button class="btn btn-secondary btn-sm" onclick="toggleLoginFeature()">
-              <i class="fas fa-toggle-on" id="loginToggleIcon"></i>
-              <span id="loginToggleLabel">Tắt yêu cầu đăng nhập</span>
-            </button>
-          </div>
-          <div style="margin-top:12px;" id="apiKeyEncryptionStatus">
-            <span class="encrypted-badge"><i class="fas fa-lock"></i> API Keys được mã hóa AES-256</span>
-            <span style="font-size:11px;color:var(--gray-500);margin-left:8px;">Sử dụng WebCrypto API</span>
-          </div>
-        </div>
-
-        <!-- BACKUP & RESTORE -->
-        <div class="settings-section" style="margin-top:16px;">
-          <h3><i class="fas fa-database"></i> Sao lưu & Khôi phục tự động</h3>
-          <div class="btn-group" style="margin-bottom:16px;">
-            <button class="btn btn-primary btn-sm" onclick="createManualBackup()">
-              <i class="fas fa-save"></i> Tạo bản sao lưu ngay
-            </button>
-            <button class="btn btn-secondary btn-sm" onclick="renderBackupList()">
-              <i class="fas fa-sync"></i> Làm mới danh sách
-            </button>
-          </div>
-          <div id="backupList" class="backup-list">
-            <div class="info-box">Chưa có bản sao lưu. Nhấn "Tạo bản sao lưu ngay" hoặc chờ tự động.</div>
-          </div>
-        </div>
-
         <!-- SAVE SETTINGS -->
         <div class="btn-group">
-          <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Lưu Cài đặt API</button>
-          <button class="btn btn-secondary" onclick="testConnection()"><i class="fas fa-plug"></i> Kiểm tra Kết nối</button>
+            <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Lưu Cài đặt API</button>
+            <button class="btn btn-secondary" onclick="testConnection()"><i class="fas fa-plug"></i> Kiểm tra Kết nối</button>
+            <button class="btn btn-secondary" onclick="showChangePasswordDialog()"><i class="fas fa-key"></i> Đổi mật khẩu</button>
         </div>
 
         <!-- TEMPERATURE -->
@@ -1899,6 +1938,360 @@ input[type="range"]::-webkit-slider-thumb {
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+// ============================================================
+// SECURITY MODULE — Login + API Key Encryption
+// T04: Màn hình đăng nhập mật khẩu cục bộ
+// T05: Mã hóa API Key (AES-256-GCM + PBKDF2)
+// ============================================================
+
+const SECURITY = {
+  SALT_KEY: 'skillup_salt_v1',
+  HASH_KEY: 'skillup_pw_hash',
+  ENCRYPTED_KEYS_KEY: 'skillup_enc_keys',
+  PBKDF2_ITERATIONS: 100000,
+  MIN_PASSWORD_LENGTH: 4,
+};
+
+// Biến runtime — không lưu disk, chỉ tồn tại trong session
+let _sessionCryptoKey = null;  // AES key derived từ password, dùng encrypt/decrypt API keys
+let _isAuthenticated = false;
+
+// ============================================================
+// CRYPTO HELPERS (WebCrypto API)
+// ============================================================
+
+/** Tạo random bytes */
+function generateRandomBytes(length) {
+  return crypto.getRandomValues(new Uint8Array(length));
+}
+
+/** Convert ArrayBuffer <-> Base64 */
+function bufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function base64ToBuffer(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes.buffer;
+}
+
+/** Hash password bằng SHA-256 (để verify login) */
+async function hashPassword(password, salt) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(password + salt);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return bufferToBase64(hashBuffer);
+}
+
+/** Derive AES-256-GCM key từ password bằng PBKDF2 (để encrypt/decrypt API keys) */
+async function deriveEncryptionKey(password, salt) {
+  const encoder = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(password),
+    'PBKDF2',
+    false,
+    ['deriveKey']
+  );
+  const saltBuffer = encoder.encode(salt);
+  return crypto.subtle.deriveKey(
+    {
+      name: 'PBKDF2',
+      salt: saltBuffer,
+      iterations: SECURITY.PBKDF2_ITERATIONS,
+      hash: 'SHA-256',
+    },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+/** Encrypt string bằng AES-256-GCM */
+async function encryptString(plaintext, cryptoKey) {
+  if (!plaintext || !cryptoKey) return null;
+  const encoder = new TextEncoder();
+  const iv = generateRandomBytes(12); // AES-GCM cần 12 bytes IV
+  const encrypted = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: iv },
+    cryptoKey,
+    encoder.encode(plaintext)
+  );
+  return {
+    iv: bufferToBase64(iv),
+    data: bufferToBase64(encrypted),
+  };
+}
+
+/** Decrypt string bằng AES-256-GCM */
+async function decryptString(encryptedObj, cryptoKey) {
+  if (!encryptedObj || !encryptedObj.iv || !encryptedObj.data || !cryptoKey) return '';
+  try {
+    const iv = new Uint8Array(base64ToBuffer(encryptedObj.iv));
+    const data = base64ToBuffer(encryptedObj.data);
+    const decrypted = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: iv },
+      cryptoKey,
+      data
+    );
+    return new TextDecoder().decode(decrypted);
+  } catch (e) {
+    console.warn('Decrypt failed — key có thể không khớp:', e.message);
+    return '';
+  }
+}
+
+// ============================================================
+// LOGIN FLOW
+// ============================================================
+
+/** Kiểm tra đã có mật khẩu chưa */
+function hasPasswordSetup() {
+  return !!localStorage.getItem(SECURITY.HASH_KEY) && !!localStorage.getItem(SECURITY.SALT_KEY);
+}
+
+/** Hiển thị đúng state login */
+function initLoginScreen() {
+  const overlay = document.getElementById('loginOverlay');
+  if (!overlay) return;
+
+  if (hasPasswordSetup()) {
+    // Đã có mật khẩu → hiện form đăng nhập
+    document.getElementById('loginSetup').style.display = 'none';
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('loginReset').style.display = 'none';
+    // Auto focus
+    setTimeout(() => document.getElementById('loginPassword')?.focus(), 100);
+  } else {
+    // Lần đầu → hiện form tạo mật khẩu
+    document.getElementById('loginSetup').style.display = 'block';
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('loginReset').style.display = 'none';
+    setTimeout(() => document.getElementById('setupPassword')?.focus(), 100);
+  }
+}
+
+/** Xử lý tạo mật khẩu lần đầu */
+async function handleSetupPassword() {
+  const pw = document.getElementById('setupPassword').value;
+  const pw2 = document.getElementById('setupConfirmPassword').value;
+  const errorEl = document.getElementById('setupError');
+
+  errorEl.textContent = '';
+
+  if (!pw || pw.length < SECURITY.MIN_PASSWORD_LENGTH) {
+    errorEl.textContent = `Mật khẩu tối thiểu ${SECURITY.MIN_PASSWORD_LENGTH} ký tự.`;
+    return;
+  }
+  if (pw !== pw2) {
+    errorEl.textContent = 'Mật khẩu xác nhận không khớp.';
+    return;
+  }
+
+  try {
+    // Tạo salt ngẫu nhiên
+    const salt = bufferToBase64(generateRandomBytes(16));
+    localStorage.setItem(SECURITY.SALT_KEY, salt);
+
+    // Hash password để verify lần sau
+    const hash = await hashPassword(pw, salt);
+    localStorage.setItem(SECURITY.HASH_KEY, hash);
+
+    // Derive encryption key cho session
+    _sessionCryptoKey = await deriveEncryptionKey(pw, salt);
+    _isAuthenticated = true;
+
+    // Ẩn login, hiện app
+    document.getElementById('loginOverlay').classList.add('hidden');
+    initApp();
+  } catch (e) {
+    errorEl.textContent = 'Lỗi tạo mật khẩu: ' + e.message;
+  }
+}
+
+/** Xử lý đăng nhập */
+async function handleLogin() {
+  const pw = document.getElementById('loginPassword').value;
+  const errorEl = document.getElementById('loginError');
+
+  errorEl.textContent = '';
+
+  if (!pw) {
+    errorEl.textContent = 'Vui lòng nhập mật khẩu.';
+    return;
+  }
+
+  try {
+    const salt = localStorage.getItem(SECURITY.SALT_KEY);
+    const storedHash = localStorage.getItem(SECURITY.HASH_KEY);
+
+    const inputHash = await hashPassword(pw, salt);
+
+    if (inputHash !== storedHash) {
+      errorEl.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+      document.getElementById('loginPassword').select();
+      return;
+    }
+
+    // Đăng nhập thành công
+    _sessionCryptoKey = await deriveEncryptionKey(pw, salt);
+    _isAuthenticated = true;
+
+    document.getElementById('loginOverlay').classList.add('hidden');
+    initApp();
+  } catch (e) {
+    errorEl.textContent = 'Lỗi đăng nhập: ' + e.message;
+  }
+}
+
+/** Hiện form reset */
+function showResetConfirm() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('loginReset').style.display = 'block';
+  setTimeout(() => document.getElementById('resetPassword')?.focus(), 100);
+}
+
+/** Quay lại form login */
+function showLoginForm() {
+  document.getElementById('loginReset').style.display = 'none';
+  document.getElementById('loginForm').style.display = 'block';
+  setTimeout(() => document.getElementById('loginPassword')?.focus(), 100);
+}
+
+/** Xử lý reset mật khẩu */
+async function handleResetPassword() {
+  const pw = document.getElementById('resetPassword').value;
+  const pw2 = document.getElementById('resetConfirmPassword').value;
+  const errorEl = document.getElementById('resetError');
+
+  errorEl.textContent = '';
+
+  if (!pw || pw.length < SECURITY.MIN_PASSWORD_LENGTH) {
+    errorEl.textContent = `Mật khẩu tối thiểu ${SECURITY.MIN_PASSWORD_LENGTH} ký tự.`;
+    return;
+  }
+  if (pw !== pw2) {
+    errorEl.textContent = 'Mật khẩu xác nhận không khớp.';
+    return;
+  }
+
+  try {
+    // Xóa API keys đã mã hóa (không thể decrypt bằng mật khẩu mới)
+    localStorage.removeItem(SECURITY.ENCRYPTED_KEYS_KEY);
+
+    // Xóa API keys plain text cũ (nếu còn từ phiên bản cũ)
+    const oldAiSettings = localStorage.getItem('skillup_ai');
+    if (oldAiSettings) {
+      try {
+        const parsed = JSON.parse(oldAiSettings);
+        parsed.geminiKey = '';
+        parsed.mistralKey = '';
+        localStorage.setItem('skillup_ai', JSON.stringify(parsed));
+      } catch (e) {}
+    }
+
+    // Tạo salt mới + hash mới
+    const salt = bufferToBase64(generateRandomBytes(16));
+    localStorage.setItem(SECURITY.SALT_KEY, salt);
+
+    const hash = await hashPassword(pw, salt);
+    localStorage.setItem(SECURITY.HASH_KEY, hash);
+
+    // Derive key mới
+    _sessionCryptoKey = await deriveEncryptionKey(pw, salt);
+    _isAuthenticated = true;
+
+    document.getElementById('loginOverlay').classList.add('hidden');
+    initApp();
+
+    showToast('✅ Đặt lại mật khẩu thành công. API Key đã bị xóa — hãy nhập lại trong Cài đặt.', 'warning', 6000);
+  } catch (e) {
+    errorEl.textContent = 'Lỗi: ' + e.message;
+  }
+}
+
+// ============================================================
+// ENCRYPTED API KEY STORAGE (T05)
+// ============================================================
+
+/** Lưu API keys đã mã hóa */
+async function saveEncryptedAPIKeys(geminiKey, mistralKey) {
+  if (!_sessionCryptoKey) {
+    console.warn('Không có session crypto key — không thể mã hóa API keys.');
+    return;
+  }
+
+  const encrypted = {
+    gemini: geminiKey ? await encryptString(geminiKey, _sessionCryptoKey) : null,
+    mistral: mistralKey ? await encryptString(mistralKey, _sessionCryptoKey) : null,
+    savedAt: new Date().toISOString(),
+  };
+
+  localStorage.setItem(SECURITY.ENCRYPTED_KEYS_KEY, JSON.stringify(encrypted));
+}
+
+/** Đọc API keys đã mã hóa */
+async function loadEncryptedAPIKeys() {
+  if (!_sessionCryptoKey) return { geminiKey: '', mistralKey: '' };
+
+  try {
+    const raw = localStorage.getItem(SECURITY.ENCRYPTED_KEYS_KEY);
+    if (!raw) return { geminiKey: '', mistralKey: '' };
+
+    const encrypted = JSON.parse(raw);
+    const geminiKey = encrypted.gemini ? await decryptString(encrypted.gemini, _sessionCryptoKey) : '';
+    const mistralKey = encrypted.mistral ? await decryptString(encrypted.mistral, _sessionCryptoKey) : '';
+
+    return { geminiKey, mistralKey };
+  } catch (e) {
+    console.warn('Không thể giải mã API keys:', e.message);
+    return { geminiKey: '', mistralKey: '' };
+  }
+}
+
+/** Migrate API keys cũ (plain text) sang encrypted */
+async function migrateOldAPIKeys() {
+  if (!_sessionCryptoKey) return;
+
+  // Kiểm tra đã có encrypted keys chưa
+  const hasEncrypted = localStorage.getItem(SECURITY.ENCRYPTED_KEYS_KEY);
+  if (hasEncrypted) return; // Đã migrate rồi
+
+  // Đọc keys plain text cũ
+  try {
+    const raw = localStorage.getItem('skillup_ai');
+    if (!raw) return;
+
+    const old = JSON.parse(raw);
+    const geminiKey = old.geminiKey || '';
+    const mistralKey = old.mistralKey || '';
+
+    if (geminiKey || mistralKey) {
+      // Encrypt và lưu
+      await saveEncryptedAPIKeys(geminiKey, mistralKey);
+
+      // Xóa plain text keys khỏi localStorage
+      old.geminiKey = '';
+      old.mistralKey = '';
+      localStorage.setItem('skillup_ai', JSON.stringify(old));
+
+      console.log('✅ Migrated API keys: plain text → encrypted (AES-256-GCM)');
+    }
+  } catch (e) {
+    console.warn('Migration failed:', e.message);
+  }
+}
+
 // ============================================================
 // CẤU HÌNH HẰNG SỐ & DỮ LIỆU MẪU
 // ============================================================
@@ -3374,44 +3767,86 @@ function confirmReset() {
 // ============================================================
 // SETTINGS — API KEYS
 // ============================================================
-function saveSettings() {
-  const geminiKey   = document.getElementById('geminiApiKey')?.value || '';
-  const mistralKey  = document.getElementById('mistralApiKey')?.value || '';
-  const geminiModel = document.getElementById('geminiModel')?.value  || '';
-  const mistralModel= document.getElementById('mistralModel')?.value || '';
-  const provider    = document.querySelector('input[name="aiProvider"]:checked')?.value || 'gemini';
-  const temperature = parseFloat(document.getElementById('aiTemperature')?.value) || 0.7;
-  const maxTokens   = parseInt(document.getElementById('maxTokens')?.value) || 4096;
+async function saveSettings() {
+    const geminiKey = document.getElementById('geminiApiKey')?.value || '';
+    const mistralKey = document.getElementById('mistralApiKey')?.value || '';
+    const geminiModel = document.getElementById('geminiModel')?.value || '';
+    const mistralModel = document.getElementById('mistralModel')?.value || '';
+    const provider = document.querySelector('input[name="aiProvider"]:checked')?.value || 'gemini';
+    const temperature = parseFloat(document.getElementById('aiTemperature')?.value) || 0.7;
+    const maxTokens = parseInt(document.getElementById('maxTokens')?.value) || 4096;
 
-  appState.aiSettings = { geminiKey, mistralKey, geminiModel, mistralModel, provider, temperature, maxTokens };
-  localStorage.setItem('skillup_ai', JSON.stringify(appState.aiSettings));
-  checkApiKeyStatus();
-  syncAIProviderRadios();
-  showToast('Đã lưu cài đặt API!', 'success');
+    // Lưu API keys MÃ HÓA (T05)
+    await saveEncryptedAPIKeys(geminiKey, mistralKey);
+
+    // Lưu settings KHÔNG chứa plain text keys
+    appState.aiSettings = { geminiKey, mistralKey, geminiModel, mistralModel, provider, temperature, maxTokens };
+
+    localStorage.setItem('skillup_ai', JSON.stringify({
+        geminiKey: '',       // KHÔNG lưu plain text
+        mistralKey: '',      // KHÔNG lưu plain text
+        geminiModel,
+        mistralModel,
+        provider,
+        temperature,
+        maxTokens,
+    }));
+
+    checkApiKeyStatus();
+    syncAIProviderRadios();
+    showToast('✅ Đã lưu cài đặt API! (Key được mã hóa AES-256)', 'success');
 }
 
-function loadSettings() {
-  const raw = localStorage.getItem('skillup_ai');
-  if (raw) {
-    try {
-      const s = JSON.parse(raw);
-      appState.aiSettings = { ...appState.aiSettings, ...s };
-      const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
-      set('geminiApiKey',  s.geminiKey);
-      set('mistralApiKey', s.mistralKey);
-      set('geminiModel',   s.geminiModel);
-      set('mistralModel',  s.mistralModel);
-      set('aiTemperature', s.temperature);
-      set('maxTokens',     s.maxTokens);
-      document.getElementById('tempVal').textContent = s.temperature || 0.7;
+async function loadSettings() {
+    // 1. Migrate API keys cũ (plain text → encrypted) nếu có
+    await migrateOldAPIKeys();
 
-      const rbMap = { gemini: 'rbGemini', mistral: 'rbMistral', both: 'rbBoth' };
-      const rb = document.getElementById(rbMap[s.provider]);
-      if (rb) rb.checked = true;
-      syncAIProviderRadios();
-    } catch(e) {}
-  }
-  checkApiKeyStatus();
+    // 2. Đọc API keys đã mã hóa
+    const decryptedKeys = await loadEncryptedAPIKeys();
+
+    // 3. Đọc các settings khác (không chứa key)
+    const raw = localStorage.getItem('skillup_ai');
+    if (raw) {
+        try {
+            const s = JSON.parse(raw);
+            appState.aiSettings = {
+                ...appState.aiSettings,
+                geminiKey: decryptedKeys.geminiKey,   // từ encrypted storage
+                mistralKey: decryptedKeys.mistralKey, // từ encrypted storage
+                geminiModel: s.geminiModel || appState.aiSettings.geminiModel,
+                mistralModel: s.mistralModel || appState.aiSettings.mistralModel,
+                provider: s.provider || 'gemini',
+                temperature: s.temperature !== undefined ? s.temperature : 0.7,
+                maxTokens: s.maxTokens || 4096,
+            };
+
+            const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
+            set('geminiApiKey', decryptedKeys.geminiKey);
+            set('mistralApiKey', decryptedKeys.mistralKey);
+            set('geminiModel', appState.aiSettings.geminiModel);
+            set('mistralModel', appState.aiSettings.mistralModel);
+            set('aiTemperature', appState.aiSettings.temperature);
+            set('maxTokens', appState.aiSettings.maxTokens);
+
+            document.getElementById('tempVal').textContent = appState.aiSettings.temperature || 0.7;
+
+            const rbMap = { gemini: 'rbGemini', mistral: 'rbMistral', both: 'rbBoth' };
+            const rb = document.getElementById(rbMap[appState.aiSettings.provider]);
+            if (rb) rb.checked = true;
+            syncAIProviderRadios();
+        } catch (e) {
+            console.warn('Lỗi đọc AI settings:', e);
+        }
+    } else {
+        // Không có settings cũ — chỉ load encrypted keys nếu có
+        appState.aiSettings.geminiKey = decryptedKeys.geminiKey;
+        appState.aiSettings.mistralKey = decryptedKeys.mistralKey;
+        const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
+        set('geminiApiKey', decryptedKeys.geminiKey);
+        set('mistralApiKey', decryptedKeys.mistralKey);
+    }
+
+    checkApiKeyStatus();
 }
 
 function checkApiKeyStatus() {
@@ -3732,6 +4167,59 @@ function exportReportPDF() {
     .from(el)
     .save()
     .then(() => showToast('✅ Đã xuất PDF!', 'success'));
+}
+
+// ============================================================
+// ĐỔI MẬT KHẨU TỪ TRANG CÀI ĐẶT
+// ============================================================
+
+async function showChangePasswordDialog() {
+  const currentPw = prompt('Nhập mật khẩu hiện tại:');
+  if (!currentPw) return;
+
+  // Verify mật khẩu hiện tại
+  const salt = localStorage.getItem(SECURITY.SALT_KEY);
+  const storedHash = localStorage.getItem(SECURITY.HASH_KEY);
+  const inputHash = await hashPassword(currentPw, salt);
+
+  if (inputHash !== storedHash) {
+    showToast('❌ Mật khẩu hiện tại không đúng!', 'error');
+    return;
+  }
+
+  const newPw = prompt(`Nhập mật khẩu mới (tối thiểu ${SECURITY.MIN_PASSWORD_LENGTH} ký tự):`);
+  if (!newPw || newPw.length < SECURITY.MIN_PASSWORD_LENGTH) {
+    showToast(`❌ Mật khẩu mới phải có tối thiểu ${SECURITY.MIN_PASSWORD_LENGTH} ký tự.`, 'error');
+    return;
+  }
+
+  const confirmPw = prompt('Xác nhận mật khẩu mới:');
+  if (newPw !== confirmPw) {
+    showToast('❌ Mật khẩu xác nhận không khớp!', 'error');
+    return;
+  }
+
+  try {
+    // Đọc API keys hiện tại (đang decrypt được vì session key còn hợp lệ)
+    const currentKeys = await loadEncryptedAPIKeys();
+
+    // Tạo salt mới + hash mới
+    const newSalt = bufferToBase64(generateRandomBytes(16));
+    localStorage.setItem(SECURITY.SALT_KEY, newSalt);
+
+    const newHash = await hashPassword(newPw, newSalt);
+    localStorage.setItem(SECURITY.HASH_KEY, newHash);
+
+    // Derive key mới từ mật khẩu mới
+    _sessionCryptoKey = await deriveEncryptionKey(newPw, newSalt);
+
+    // Re-encrypt API keys bằng key mới
+    await saveEncryptedAPIKeys(currentKeys.geminiKey, currentKeys.mistralKey);
+
+    showToast('✅ Đổi mật khẩu thành công! API Key đã được mã hóa lại.', 'success', 5000);
+  } catch (e) {
+    showToast('❌ Lỗi đổi mật khẩu: ' + e.message, 'error');
+  }
 }
 
 // ============================================================
@@ -5723,58 +6211,57 @@ function exportDashboardPDF() {
 // ============================================================
 // KHỞI TẠO ỨNG DỤNG — HÀM DUY NHẤT, TỔNG HỢP PHẦN 2 + PHẦN 4
 // ============================================================
-function initApp() {
-  // ── 1. Tải dữ liệu tài chính từ localStorage ──
-  // Nếu chưa có → dùng dữ liệu mẫu 3 tháng
-  const hasData = loadData();
-  if (!hasData) {
-    loadSampleData();
-  }
-
-  // ── 2. Tải cài đặt AI (API Key, Model, Provider) ──
-  loadSettings();
-
-  // ── 3. Tải lịch sử phân tích AI ──
-  loadHistory();
-
-  // ── 4. Render trang Dashboard mặc định ──
-  renderDashboard();
-
-  // ── 5. Sync radio AI Provider về đúng giá trị đã lưu ──
-  const defaultProvider = appState.aiSettings.provider || 'gemini';
-  const rbMap   = { gemini: 'rbGemini',   mistral: 'rbMistral',   both: 'rbBoth'   };
-  const aiRbMap = { gemini: 'rbGeminiAI', mistral: 'rbMistralAI', both: 'rbBothAI' };
-
-  const rb  = document.getElementById(rbMap[defaultProvider]);
-  const rb2 = document.getElementById(aiRbMap[defaultProvider]);
-  if (rb)  rb.checked  = true;
-  if (rb2) rb2.checked = true;
-
-  syncAIProvider();
-  checkApiKeyStatus();
-
-  // ── 6. Gắn nút lịch sử AI (override onclick) ──
-  setTimeout(() => {
-    renderAIHistoryToggle();
-
-    // Thêm nút "Xuất Dashboard PDF" vào header (chỉ thêm 1 lần)
-    const headerActions = document.querySelector('.header-actions');
-    if (headerActions && !document.getElementById('btnExportDashboard')) {
-      const btn      = document.createElement('button');
-      btn.id         = 'btnExportDashboard';
-      btn.className  = 'btn btn-secondary btn-sm';
-      btn.innerHTML  = '<i class="fas fa-file-pdf"></i> Xuất Dashboard';
-      btn.onclick    = exportDashboardPDF;
-      // Chèn trước nút đầu tiên trong header actions
-      headerActions.insertBefore(btn, headerActions.firstChild);
+async function initApp() {
+    // 1. Tải dữ liệu tài chính từ localStorage
+    // Nếu chưa có → dùng dữ liệu mẫu 3 tháng
+    const hasData = loadData();
+    if (!hasData) {
+        loadSampleData();
     }
-  }, 300);
 
-  console.log('✅ SkillUp Finance khởi động thành công!');
+    // 2. Tải cài đặt AI (API Key ENCRYPTED, Model, Provider)
+    await loadSettings();
+
+    // 3. Tải lịch sử phân tích AI
+    loadHistory();
+
+    // 4. Render trang Dashboard mặc định
+    renderDashboard();
+
+    // 5. Sync radio AI Provider và đồng giá trị đã lưu
+    const defaultProvider = appState.aiSettings.provider || 'gemini';
+    const rbMap = { gemini: 'rbGemini', mistral: 'rbMistral', both: 'rbBoth' };
+    const aiRbMap = { gemini: 'rbGeminiAI', mistral: 'rbMistralAI', both: 'rbBothAI' };
+    const rb = document.getElementById(rbMap[defaultProvider]);
+    const rb2 = document.getElementById(aiRbMap[defaultProvider]);
+    if (rb) rb.checked = true;
+    if (rb2) rb2.checked = true;
+    syncAIProvider();
+    checkApiKeyStatus();
+
+    // 6. Gán nút lịch sử AI (override onclick)
+    setTimeout(() => {
+        renderAIHistoryToggle();
+        // Thêm nút "Xuất Dashboard PDF" vào header (chỉ thêm 1 lần)
+        const headerActions = document.querySelector('.header-actions');
+        if (headerActions && !document.getElementById('btnExportDashboard')) {
+            const btn = document.createElement('button');
+            btn.id = 'btnExportDashboard';
+            btn.className = 'btn btn-secondary btn-sm';
+            btn.innerHTML = '<i class="fas fa-file-pdf"></i> Xuất Dashboard';
+            btn.onclick = exportDashboardPDF;
+            headerActions.insertBefore(btn, headerActions.firstChild);
+        }
+    }, 300);
+
+    console.log('✅ SkillUp Finance khởi tạo thành công! (Security: AES-256-GCM enabled)');
 }
 
-// ── Đăng ký DOMContentLoaded — CHỈ 1 LẦN DUY NHẤT ──
-document.addEventListener('DOMContentLoaded', initApp);
+// Đăng ký DOMContentLoaded — Hiện login screen trước, initApp chạy SAU khi đăng nhập
+document.addEventListener('DOMContentLoaded', function() {
+    initLoginScreen();
+    // initApp() sẽ được gọi bởi handleLogin() hoặc handleSetupPassword() SAU KHI xác thực
+});
 
 </script>
 
@@ -6994,1461 +7481,6 @@ restoreLastResults = function() {
     });
   }, 200);
 };
-
-
-// ============================================================
-// T01: DYNAMIC SUBJECTS MANAGER
-// ============================================================
-
-// Biến SUBJECTS_DEFAULT để backup mặc định
-const SUBJECTS_DEFAULT = [
-  { id: 'chess',     name: 'Cờ vua',        color: '#6366f1', icon: '♟️' },
-  { id: 'art',       name: 'Vẽ mỹ thuật',   color: '#f59e0b', icon: '🎨' },
-  { id: 'preschool', name: 'Tiền tiểu học', color: '#10b981', icon: '📚' },
-  { id: 'writing',   name: 'Rèn chữ',       color: '#ef4444', icon: '✍️' },
-  { id: 'math',      name: 'Toán tư duy',   color: '#8b5cf6', icon: '🔢' },
-  { id: 'dance',     name: 'Dance Kids',    color: '#ec4899', icon: '💃' },
-];
-
-/** Load SUBJECTS từ localStorage nếu có custom, ngược lại dùng mặc định */
-function loadSubjectsFromStorage() {
-  try {
-    const raw = localStorage.getItem('skillup_subjects');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        // Ghi đè biến SUBJECTS global
-        SUBJECTS.length = 0;
-        parsed.forEach(s => SUBJECTS.push(s));
-      }
-    }
-  } catch(e) {
-    console.warn('Không thể tải custom subjects:', e);
-  }
-}
-
-/** Lưu SUBJECTS hiện tại vào localStorage */
-function saveSubjectsToStorage() {
-  localStorage.setItem('skillup_subjects', JSON.stringify(SUBJECTS));
-}
-
-/** Render danh sách môn học trong settings tab */
-function renderSubjectList() {
-  const container = document.getElementById('subjectListContainer');
-  if (!container) return;
-
-  if (SUBJECTS.length === 0) {
-    container.innerHTML = '<div class="info-box">Chưa có môn học nào. Nhấn "Thêm môn mới".</div>';
-    return;
-  }
-
-  container.innerHTML = SUBJECTS.map((s, i) => `
-    <div class="subject-item" id="subjectItem-${i}" draggable="true"
-         ondragstart="dragSubject(event,${i})" ondragover="dragOverSubject(event)"
-         ondrop="dropSubject(event,${i})">
-      <span class="subject-drag-handle" title="Kéo để sắp xếp">
-        <i class="fas fa-grip-vertical"></i>
-      </span>
-      <span class="subject-color-dot"
-            style="background:${s.color}"
-            title="Click để đổi màu">
-        <input type="color" style="opacity:0;width:28px;height:28px;position:absolute;cursor:pointer;"
-          value="${s.color}"
-          oninput="updateSubjectColor(${i}, this.value)">
-      </span>
-      <input type="text"
-        class="subject-icon-input"
-        value="${s.icon || ''}"
-        maxlength="2"
-        placeholder="🎯"
-        title="Emoji icon"
-        onchange="updateSubjectIcon(${i}, this.value)">
-      <input type="text"
-        class="subject-name-input"
-        value="${s.name}"
-        placeholder="Tên môn học"
-        onchange="updateSubjectName(${i}, this.value)">
-      <input type="text"
-        style="width:90px;font-size:11px;border:1px solid var(--gray-200);border-radius:4px;padding:3px 6px;color:var(--gray-500);"
-        value="${s.id}"
-        placeholder="ID (không dấu)"
-        title="ID duy nhất, không thay đổi nếu đã có dữ liệu"
-        onchange="updateSubjectId(${i}, this.value)">
-      <div style="display:flex;align-items:center;gap:4px;">
-        <span style="font-size:20px;">${s.icon || '📖'}</span>
-        <span style="width:14px;height:14px;border-radius:50%;background:${s.color};display:inline-block;"></span>
-      </div>
-      <button class="btn btn-danger btn-sm" onclick="removeSubject(${i})"
-        title="Xóa môn này" ${SUBJECTS.length <= 1 ? 'disabled' : ''}>
-        <i class="fas fa-trash"></i>
-      </button>
-    </div>
-  `).join('');
-}
-
-function updateSubjectName(idx, val) {
-  SUBJECTS[idx].name = val.trim() || SUBJECTS[idx].name;
-  saveSubjectsToStorage();
-  showToast('✅ Đã cập nhật tên môn học', 'success');
-}
-
-function updateSubjectColor(idx, val) {
-  SUBJECTS[idx].color = val;
-  renderSubjectList();
-  saveSubjectsToStorage();
-}
-
-function updateSubjectIcon(idx, val) {
-  SUBJECTS[idx].icon = val;
-  saveSubjectsToStorage();
-}
-
-function updateSubjectId(idx, newId) {
-  const cleanId = newId.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
-  if (!cleanId) { showToast('❌ ID không hợp lệ', 'error'); return; }
-  const isDuplicate = SUBJECTS.some((s,i) => i !== idx && s.id === cleanId);
-  if (isDuplicate) { showToast('❌ ID đã tồn tại, dùng ID khác', 'error'); return; }
-  SUBJECTS[idx].id = cleanId;
-  saveSubjectsToStorage();
-  showToast('✅ Đã cập nhật ID môn học', 'success');
-}
-
-function addNewSubject() {
-  const colors = ['#06b6d4','#84cc16','#f97316','#a855f7','#14b8a6','#fb7185'];
-  const icons  = ['🎯','⭐','🚀','🌟','🎵','🏆'];
-  const newIdx = SUBJECTS.length;
-  const newSubject = {
-    id:    `subject_${Date.now()}`,
-    name:  `Môn học ${newIdx + 1}`,
-    color: colors[newIdx % colors.length],
-    icon:  icons[newIdx % icons.length],
-  };
-  SUBJECTS.push(newSubject);
-  saveSubjectsToStorage();
-  renderSubjectList();
-  showToast(`✅ Đã thêm môn học mới: ${newSubject.name}`, 'success');
-}
-
-function removeSubject(idx) {
-  if (SUBJECTS.length <= 1) {
-    showToast('❌ Phải có ít nhất 1 môn học', 'error');
-    return;
-  }
-  const subjectName = SUBJECTS[idx].name;
-  if (!confirm(`⚠️ Xóa môn "${subjectName}"? Dữ liệu doanh thu của môn này sẽ bị mất!`)) return;
-  SUBJECTS.splice(idx, 1);
-  saveSubjectsToStorage();
-  renderSubjectList();
-  showToast(`🗑️ Đã xóa môn: ${subjectName}`, 'warning');
-}
-
-function resetSubjectsToDefault() {
-  if (!confirm('⚠️ Khôi phục về 6 môn mặc định? Cấu hình môn tùy chỉnh sẽ bị xóa.')) return;
-  SUBJECTS.length = 0;
-  SUBJECTS_DEFAULT.forEach(s => SUBJECTS.push({...s}));
-  localStorage.removeItem('skillup_subjects');
-  renderSubjectList();
-  showToast('✅ Đã khôi phục môn học mặc định', 'success');
-}
-
-// Drag & Drop sắp xếp môn học
-let dragSubjectIdx = null;
-function dragSubject(e, idx) { dragSubjectIdx = idx; e.dataTransfer.effectAllowed = 'move'; }
-function dragOverSubject(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
-function dropSubject(e, targetIdx) {
-  e.preventDefault();
-  if (dragSubjectIdx === null || dragSubjectIdx === targetIdx) return;
-  const moved = SUBJECTS.splice(dragSubjectIdx, 1)[0];
-  SUBJECTS.splice(targetIdx, 0, moved);
-  saveSubjectsToStorage();
-  renderSubjectList();
-  dragSubjectIdx = null;
-}
-
-// ============================================================
-// T02: COHORT ANALYSIS
-// ============================================================
-
-/**
- * Tính Cohort: theo dõi học sinh nhập học theo tháng và retention
- */
-function calcCohortData() {
-  const n = appState.revenue.length;
-  if (n < 2) return null;
-
-  // Tính tổng học sinh từng tháng cho mỗi môn
-  const cohortRows = SUBJECTS.map(subject => {
-    const monthData = appState.revenue.map(rev => rev[subject.id]?.students || 0);
-    const firstNonZeroIdx = monthData.findIndex(v => v > 0);
-    if (firstNonZeroIdx < 0) return null;
-
-    const baseStudents = monthData[firstNonZeroIdx];
-    const retentionRates = monthData.map((v, i) => {
-      if (i < firstNonZeroIdx) return null; // trước khi bắt đầu
-      if (baseStudents === 0) return null;
-      return +(((v / baseStudents) * 100).toFixed(1));
-    });
-
-    return {
-      subject,
-      monthData,
-      baseStudents,
-      retentionRates,
-      firstNonZeroIdx,
-    };
-  }).filter(Boolean);
-
-  return {
-    months: appState.revenue.map(r => fmtMonth(r.month)),
-    rows: cohortRows,
-  };
-}
-
-/** Render Cohort Analysis table */
-function renderCohortAnalysis() {
-  const container = document.getElementById('cohortContent');
-  if (!container) return;
-
-  const cohort = calcCohortData();
-  if (!cohort || cohort.rows.length === 0) {
-    container.innerHTML = `<div class="info-box">
-      <i class="fas fa-info-circle"></i>
-      Cần ít nhất 2 tháng dữ liệu để phân tích Cohort.
-    </div>`;
-    return;
-  }
-
-  // Tóm tắt retention trung bình tháng gần nhất
-  const lastIdx = cohort.months.length - 1;
-  const retentions = cohort.rows.map(r => r.retentionRates[lastIdx]).filter(v => v !== null);
-  const avgRetention = retentions.length > 0
-    ? (retentions.reduce((a,b) => a+b, 0) / retentions.length).toFixed(1)
-    : 0;
-
-  function cellClass(rate) {
-    if (rate === null) return 'cohort-cell-empty';
-    if (rate >= 100) return 'cohort-cell-100';
-    if (rate >= 80)  return 'cohort-cell-high';
-    if (rate >= 60)  return 'cohort-cell-mid';
-    return 'cohort-cell-low';
-  }
-
-  let html = `
-    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
-      <div class="kpi-card good" style="flex:1;min-width:180px;padding:14px 16px;">
-        <div class="kpi-label">Retention Trung bình<br>(tháng gần nhất)</div>
-        <div class="kpi-value">${avgRetention}%</div>
-        <div class="kpi-change ${parseFloat(avgRetention)>=75?'up':'down'}">
-          ${parseFloat(avgRetention)>=75?'✅ Tốt':'⚠️ Cần cải thiện'}
-        </div>
-      </div>
-      <div class="kpi-card neutral" style="flex:1;min-width:180px;padding:14px 16px;">
-        <div class="kpi-label">Số môn được theo dõi</div>
-        <div class="kpi-value">${cohort.rows.length}</div>
-        <div class="kpi-change neutral">/ ${SUBJECTS.length} tổng</div>
-      </div>
-      <div class="kpi-card ${parseFloat(avgRetention)>=75?'good':'warning'}" style="flex:1;min-width:180px;padding:14px 16px;">
-        <div class="kpi-label">Đánh giá chung</div>
-        <div class="kpi-value" style="font-size:16px;">
-          ${parseFloat(avgRetention)>=85?'Xuất sắc':parseFloat(avgRetention)>=75?'Tốt':parseFloat(avgRetention)>=60?'Trung bình':'Kém'}
-        </div>
-        <div class="kpi-change neutral">Benchmark tốt: ≥75%</div>
-      </div>
-    </div>
-
-    <div class="cohort-table-wrapper">
-      <table class="cohort-table">
-        <thead>
-          <tr>
-            <th style="text-align:left;min-width:140px;">Môn học</th>
-            <th>HS Gốc</th>
-            ${cohort.months.map(m => `<th>${m}</th>`).join('')}
-          </tr>
-          <tr style="background:var(--gray-100);">
-            <th colspan="2" style="text-align:left;font-size:11px;color:var(--gray-500);">
-              Màu sắc: 🟢≥100% | 🟡≥80% | 🟠≥60% | 🔴<60%
-            </th>
-            ${cohort.months.map(() => `<th style="font-size:10px;color:var(--gray-400);">Retention%</th>`).join('')}
-          </tr>
-        </thead>
-        <tbody>
-          ${cohort.rows.map(row => `
-            <tr>
-              <td style="text-align:left;font-weight:600;">
-                <span style="color:${row.subject.color}">${row.subject.icon||'📖'}</span>
-                ${row.subject.name}
-              </td>
-              <td style="font-weight:700;">${row.baseStudents}</td>
-              ${row.retentionRates.map((rate, mIdx) => {
-                const students = row.monthData[mIdx];
-                const cls = cellClass(rate);
-                return `<td class="${cls}">
-                  ${rate !== null ? `${rate}%<div style="font-size:10px;opacity:0.7;">${students} HS</div>` : '—'}
-                </td>`;
-              }).join('')}
-            </tr>
-          `).join('')}
-        </tbody>
-        <tfoot>
-          <tr style="background:var(--gray-50);font-weight:700;">
-            <td style="text-align:left;">TB Retention</td>
-            <td>—</td>
-            ${cohort.months.map((_, mIdx) => {
-              const vals = cohort.rows.map(r=>r.retentionRates[mIdx]).filter(v=>v!==null);
-              const avg = vals.length>0 ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : null;
-              const cls = cellClass(avg ? parseFloat(avg) : null);
-              return `<td class="${cls}">${avg!==null ? avg+'%' : '—'}</td>`;
-            }).join('')}
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-    <div class="info-box" style="margin-top:12px;">
-      <strong>📖 Giải thích:</strong> Tỷ lệ Retention = Số HS tháng hiện tại / Số HS khi bắt đầu × 100%.
-      Nếu &gt;100% = môn đang tăng trưởng tốt. Nếu &lt;60% = cần xem xét chất lượng dạy học và chính sách giữ chân học sinh.
-    </div>
-  `;
-
-  container.innerHTML = html;
-}
-
-// ============================================================
-// T03: CUSTOM SCENARIO SAVE & COMPARE
-// ============================================================
-
-/** Lưu kịch bản hiện tại */
-function saveCurrentScenario() {
-  const name = document.getElementById('scenarioSaveName')?.value?.trim();
-  const note = document.getElementById('scenarioSaveNote')?.value?.trim();
-  if (!name) { showToast('Nhập tên kịch bản trước!', 'warning'); return; }
-
-  const feeChange    = parseFloat(document.getElementById('feeSlider')?.value) || 0;
-  const studentChange= parseFloat(document.getElementById('studentSlider')?.value) || 0;
-  const costChange   = parseFloat(document.getElementById('fixedCostSlider')?.value) || 0;
-
-  const kpi = calcCurrentKPIs();
-  if (!kpi) { showToast('Chưa có dữ liệu tài chính!', 'warning'); return; }
-
-  const adjRevenue = kpi.revenue * (1 + feeChange/100) * (1 + studentChange/100);
-  const adjFixed   = kpi.fixedCost * (1 + costChange/100);
-  const adjCost    = adjFixed + kpi.variableCost + kpi.depreciation;
-  const adjProfit  = adjRevenue - adjCost;
-  const adjMargin  = adjRevenue > 0 ? (adjProfit/adjRevenue)*100 : 0;
-  const adjStudents= Math.round(kpi.totalStudents * (1 + studentChange/100));
-
-  const scenario = {
-    id:        Date.now(),
-    name,
-    note:      note || '',
-    savedAt:   new Date().toISOString(),
-    params:    { feeChange, studentChange, costChange },
-    results:   {
-      revenue:  Math.round(adjRevenue),
-      cost:     Math.round(adjCost),
-      profit:   Math.round(adjProfit),
-      margin:   +adjMargin.toFixed(1),
-      students: adjStudents,
-    },
-    baseMonth: appState.revenue.length > 0
-      ? fmtMonth(appState.revenue[appState.revenue.length-1].month)
-      : '',
-  };
-
-  const scenarios = loadSavedScenarios();
-  scenarios.unshift(scenario);
-  if (scenarios.length > 20) scenarios.pop(); // giữ tối đa 20
-  localStorage.setItem('skillup_scenarios', JSON.stringify(scenarios));
-
-  // Clear inputs
-  if (document.getElementById('scenarioSaveName'))
-    document.getElementById('scenarioSaveName').value = '';
-  if (document.getElementById('scenarioSaveNote'))
-    document.getElementById('scenarioSaveNote').value = '';
-
-  renderSavedScenariosList();
-  renderScenarioCompareChart();
-  showToast(`✅ Đã lưu kịch bản: "${name}"`, 'success');
-}
-
-function loadSavedScenarios() {
-  try {
-    return JSON.parse(localStorage.getItem('skillup_scenarios') || '[]');
-  } catch(e) { return []; }
-}
-
-function clearAllScenarios() {
-  if (!confirm('Xóa tất cả kịch bản đã lưu?')) return;
-  localStorage.removeItem('skillup_scenarios');
-  renderSavedScenariosList();
-  renderScenarioCompareChart();
-  showToast('🗑️ Đã xóa tất cả kịch bản', 'warning');
-}
-
-function deleteScenario(id) {
-  const scenarios = loadSavedScenarios().filter(s => s.id !== id);
-  localStorage.setItem('skillup_scenarios', JSON.stringify(scenarios));
-  renderSavedScenariosList();
-  renderScenarioCompareChart();
-  showToast('🗑️ Đã xóa kịch bản', 'warning');
-}
-
-function loadScenarioToSliders(id) {
-  const sc = loadSavedScenarios().find(s => s.id === id);
-  if (!sc) return;
-  document.getElementById('feeSlider').value      = sc.params.feeChange;
-  document.getElementById('studentSlider').value  = sc.params.studentChange;
-  document.getElementById('fixedCostSlider').value= sc.params.costChange;
-  updateScenario();
-  showToast(`📊 Đã tải kịch bản: "${sc.name}"`, 'default');
-}
-
-/** Render danh sách kịch bản đã lưu */
-function renderSavedScenariosList() {
-  const container = document.getElementById('savedScenariosList');
-  if (!container) return;
-
-  const scenarios = loadSavedScenarios();
-  if (scenarios.length === 0) {
-    container.innerHTML = `<div class="info-box">Chưa có kịch bản nào được lưu.</div>`;
-    return;
-  }
-
-  container.innerHTML = scenarios.map(sc => `
-    <div class="scenario-saved-item">
-      <div style="flex:1;">
-        <div class="scenario-saved-name">
-          📋 ${sc.name}
-          <span style="font-size:11px;color:var(--gray-400);margin-left:8px;">(${sc.baseMonth})</span>
-        </div>
-        ${sc.note ? `<div class="scenario-saved-meta">📝 ${sc.note}</div>` : ''}
-        <div class="scenario-saved-meta" style="margin-top:4px;display:flex;gap:12px;flex-wrap:wrap;">
-          <span>💰 DT: <strong>${fmtVND(sc.results.revenue)}</strong></span>
-          <span style="color:${sc.results.profit>=0?'var(--success)':'var(--danger)'};">
-            📈 LN: <strong>${fmtVND(sc.results.profit)}</strong> (${sc.results.margin}%)
-          </span>
-          <span>👥 ${sc.results.students} HS</span>
-          <span style="font-size:10px;color:var(--gray-400);">
-            HP ${sc.params.feeChange>0?'+':''}${sc.params.feeChange}% |
-            HS ${sc.params.studentChange>0?'+':''}${sc.params.studentChange}% |
-            CP ${sc.params.costChange>0?'+':''}${sc.params.costChange}%
-          </span>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button class="btn btn-secondary btn-sm" onclick="loadScenarioToSliders(${sc.id})" title="Tải về thanh trượt">
-          <i class="fas fa-play"></i>
-        </button>
-        <button class="btn btn-danger btn-sm" onclick="deleteScenario(${sc.id})" title="Xóa">
-          <i class="fas fa-trash"></i>
-        </button>
-      </div>
-    </div>
-  `).join('');
-}
-
-/** Biểu đồ so sánh kịch bản */
-let chartScenarioCompareInstance = null;
-function renderScenarioCompareChart() {
-  const scenarios = loadSavedScenarios();
-  const wrapper   = document.getElementById('scenarioCompareChartWrapper');
-  const ctx       = document.getElementById('chartScenarioCompare');
-  if (!wrapper || !ctx) return;
-
-  if (scenarios.length < 2) {
-    wrapper.style.display = 'none';
-    return;
-  }
-
-  wrapper.style.display = 'block';
-
-  if (chartScenarioCompareInstance) {
-    chartScenarioCompareInstance.destroy();
-    chartScenarioCompareInstance = null;
-  }
-
-  const labels   = scenarios.map(s => s.name);
-  const revenues = scenarios.map(s => s.results.revenue);
-  const profits  = scenarios.map(s => s.results.profit);
-  const costs    = scenarios.map(s => s.results.cost);
-
-  chartScenarioCompareInstance = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [
-        {
-          label: 'Doanh thu',
-          data: revenues,
-          backgroundColor: 'rgba(16,185,129,0.7)',
-          borderColor: '#10b981',
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-        {
-          label: 'Chi phí',
-          data: costs,
-          backgroundColor: 'rgba(239,68,68,0.6)',
-          borderColor: '#ef4444',
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-        {
-          label: 'Lợi nhuận',
-          data: profits,
-          backgroundColor: profits.map(p => p >= 0 ? 'rgba(26,86,219,0.7)' : 'rgba(239,68,68,0.5)'),
-          borderColor: profits.map(p => p >= 0 ? '#1a56db' : '#ef4444'),
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'top', labels: { font: { size: 12, family: 'Inter' } } },
-        tooltip: {
-          callbacks: {
-            label: ctx => `${ctx.dataset.label}: ${fmtVNDFull(ctx.raw)}`,
-          },
-        },
-      },
-      scales: {
-        y: {
-          ticks: { callback: val => fmtVND(val), font: { size: 11 } },
-          grid:  { color: 'rgba(0,0,0,0.05)' },
-        },
-        x: { ticks: { font: { size: 11 } } },
-      },
-    },
-  });
-}
-
-// ============================================================
-// T04: ĐĂNG NHẬP BẰNG MẬT KHẨU CỤC BỘ
-// ============================================================
-
-const DEFAULT_PASSWORD    = 'skillup2025';
-const PASSWORD_HASH_KEY   = 'skillup_pw_hash';
-const LOGIN_ENABLED_KEY   = 'skillup_login_enabled';
-const SESSION_KEY         = 'skillup_session';
-
-/** Tạo hash đơn giản bằng btoa (không cần async, đủ cho bảo vệ cục bộ) */
-function simpleHash(str) {
-  return btoa(unescape(encodeURIComponent(str + '_skillup_salt_2025')));
-}
-
-function getStoredHash() {
-  return localStorage.getItem(PASSWORD_HASH_KEY) || simpleHash(DEFAULT_PASSWORD);
-}
-
-function isLoginEnabled() {
-  const val = localStorage.getItem(LOGIN_ENABLED_KEY);
-  return val === null ? true : val === 'true';
-}
-
-function isSessionValid() {
-  const session = sessionStorage.getItem(SESSION_KEY);
-  return session === 'authenticated';
-}
-
-function doLogin() {
-  const pw  = document.getElementById('loginPassword')?.value || '';
-  const err = document.getElementById('loginError');
-
-  if (!pw) {
-    if (err) err.style.display = 'block';
-    return;
-  }
-
-  const inputHash = simpleHash(pw);
-  const stored    = getStoredHash();
-
-  if (inputHash === stored) {
-    sessionStorage.setItem(SESSION_KEY, 'authenticated');
-    const screen = document.getElementById('loginScreen');
-    if (screen) {
-      screen.style.opacity = '0';
-      screen.style.transition = 'opacity 0.4s ease';
-      setTimeout(() => { screen.style.display = 'none'; }, 400);
-    }
-    showToast('👋 Chào mừng trở lại SkillUp Finance!', 'success');
-  } else {
-    if (err) err.style.display = 'block';
-    const input = document.getElementById('loginPassword');
-    if (input) {
-      input.classList.add('shake-error');
-      setTimeout(() => input.classList.remove('shake-error'), 500);
-      input.value = '';
-      input.focus();
-    }
-  }
-}
-
-function changePassword() {
-  const currentPw = document.getElementById('currentPassword')?.value || '';
-  const newPw     = document.getElementById('newPassword')?.value || '';
-
-  if (!currentPw || !newPw) {
-    showToast('Nhập đầy đủ mật khẩu hiện tại và mới!', 'warning');
-    return;
-  }
-  if (newPw.length < 6) {
-    showToast('Mật khẩu mới phải có ít nhất 6 ký tự!', 'warning');
-    return;
-  }
-  const currentHash = simpleHash(currentPw);
-  const stored      = getStoredHash();
-  if (currentHash !== stored) {
-    showToast('❌ Mật khẩu hiện tại không đúng!', 'error');
-    return;
-  }
-
-  localStorage.setItem(PASSWORD_HASH_KEY, simpleHash(newPw));
-  document.getElementById('currentPassword').value = '';
-  document.getElementById('newPassword').value     = '';
-  showToast('✅ Đổi mật khẩu thành công!', 'success');
-}
-
-function toggleLoginFeature() {
-  const current = isLoginEnabled();
-  const newVal  = !current;
-  localStorage.setItem(LOGIN_ENABLED_KEY, String(newVal));
-
-  const icon  = document.getElementById('loginToggleIcon');
-  const label = document.getElementById('loginToggleLabel');
-  if (icon)  icon.className  = `fas fa-toggle-${newVal ? 'on' : 'off'}`;
-  if (label) label.textContent = newVal ? 'Tắt yêu cầu đăng nhập' : 'Bật yêu cầu đăng nhập';
-  showToast(`${newVal ? '🔒 Đã bật' : '🔓 Đã tắt'} yêu cầu đăng nhập`, newVal?'default':'warning');
-}
-
-function initLoginScreen() {
-  const screen = document.getElementById('loginScreen');
-  if (!screen) return;
-
-  // Nếu login đang tắt hoặc đã có session hợp lệ → ẩn màn hình login
-  if (!isLoginEnabled() || isSessionValid()) {
-    screen.style.display = 'none';
-    return;
-  }
-  screen.style.display = 'flex';
-}
-
-function initLoginToggleUI() {
-  const enabled = isLoginEnabled();
-  const icon    = document.getElementById('loginToggleIcon');
-  const label   = document.getElementById('loginToggleLabel');
-  if (icon)  icon.className  = `fas fa-toggle-${enabled ? 'on' : 'off'}`;
-  if (label) label.textContent = enabled ? 'Tắt yêu cầu đăng nhập' : 'Bật yêu cầu đăng nhập';
-}
-
-// ============================================================
-// T05: MÃ HÓA API KEY BẰNG WEBCRYPTO
-// ============================================================
-
-const CRYPTO_KEY_MATERIAL = 'SkillUpFinance_AES_Key_v2025';
-
-async function getEncryptionKey() {
-  const enc     = new TextEncoder();
-  const keyMat  = await window.crypto.subtle.importKey(
-    'raw', enc.encode(CRYPTO_KEY_MATERIAL),
-    { name: 'PBKDF2' }, false, ['deriveKey']
-  );
-  const salt = enc.encode('SkillUpSalt2025');
-  return window.crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-    keyMat,
-    { name: 'AES-GCM', length: 256 },
-    false, ['encrypt', 'decrypt']
-  );
-}
-
-async function encryptApiKey(plainText) {
-  if (!plainText) return '';
-  try {
-    const key = await getEncryptionKey();
-    const iv  = window.crypto.getRandomValues(new Uint8Array(12));
-    const enc = new TextEncoder();
-    const ct  = await window.crypto.subtle.encrypt(
-      { name: 'AES-GCM', iv }, key, enc.encode(plainText)
-    );
-    // Gộp iv + ciphertext, encode base64
-    const combined = new Uint8Array(iv.byteLength + ct.byteLength);
-    combined.set(iv, 0);
-    combined.set(new Uint8Array(ct), iv.byteLength);
-    return btoa(String.fromCharCode(...combined));
-  } catch(e) {
-    console.warn('Không thể mã hóa, lưu plain:', e);
-    return plainText;
-  }
-}
-
-async function decryptApiKey(cipherB64) {
-  if (!cipherB64) return '';
-  try {
-    const key     = await getEncryptionKey();
-    const combined= Uint8Array.from(atob(cipherB64), c => c.charCodeAt(0));
-    const iv      = combined.slice(0, 12);
-    const ct      = combined.slice(12);
-    const dec     = await window.crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv }, key, ct
-    );
-    return new TextDecoder().decode(dec);
-  } catch(e) {
-    // Nếu không decrypt được, trả về nguyên (tương thích ngược với plain text cũ)
-    return cipherB64;
-  }
-}
-
-/** Override saveSettings để mã hóa key trước khi lưu */
-const _origSaveSettings = saveSettings;
-async function saveSettings() {
-  const geminiKey  = document.getElementById('geminiApiKey')?.value || '';
-  const mistralKey = document.getElementById('mistralApiKey')?.value || '';
-
-  // Mã hóa keys
-  const [encGemini, encMistral] = await Promise.all([
-    encryptApiKey(geminiKey),
-    encryptApiKey(mistralKey),
-  ]);
-
-  // Lưu vào appState plain text (dùng trong session hiện tại)
-  appState.aiSettings.geminiKey  = geminiKey;
-  appState.aiSettings.mistralKey = mistralKey;
-
-  // Lưu encrypted vào localStorage
-  const geminiModel  = document.getElementById('geminiModel')?.value  || '';
-  const mistralModel = document.getElementById('mistralModel')?.value || '';
-  const provider     = document.querySelector('input[name="aiProvider"]:checked')?.value || 'gemini';
-  const temperature  = parseFloat(document.getElementById('aiTemperature')?.value) || 0.7;
-  const maxTokens    = parseInt(document.getElementById('maxTokens')?.value) || 4096;
-
-  const toStore = {
-    geminiKey:   encGemini,
-    mistralKey:  encMistral,
-    geminiModel, mistralModel, provider, temperature, maxTokens,
-    encrypted:   true,
-  };
-
-  localStorage.setItem('skillup_ai', JSON.stringify(toStore));
-  appState.aiSettings = { ...appState.aiSettings, geminiModel, mistralModel, provider, temperature, maxTokens };
-
-  checkApiKeyStatus();
-  syncAIProviderRadios();
-  showToast('✅ Lưu cài đặt API (đã mã hóa AES-256)!', 'success');
-}
-
-/** Override loadSettings để giải mã key */
-const _origLoadSettings = loadSettings;
-async function loadSettings() {
-  const raw = localStorage.getItem('skillup_ai');
-  if (!raw) { checkApiKeyStatus(); return; }
-
-  try {
-    const s = JSON.parse(raw);
-
-    // Giải mã keys nếu đã encrypted
-    let geminiKey  = s.geminiKey  || '';
-    let mistralKey = s.mistralKey || '';
-
-    if (s.encrypted) {
-      [geminiKey, mistralKey] = await Promise.all([
-        decryptApiKey(geminiKey),
-        decryptApiKey(mistralKey),
-      ]);
-    }
-
-    appState.aiSettings = {
-      ...appState.aiSettings,
-      geminiKey, mistralKey,
-      geminiModel:  s.geminiModel  || 'gemini-2.0-flash',
-      mistralModel: s.mistralModel || 'mistral-medium-latest',
-      provider:     s.provider     || 'gemini',
-      temperature:  s.temperature  || 0.7,
-      maxTokens:    s.maxTokens    || 4096,
-    };
-
-    // Điền vào form (masked)
-    const setVal = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && val) el.value = val;
-    };
-    setVal('geminiApiKey',  geminiKey);
-    setVal('mistralApiKey', mistralKey);
-    setVal('geminiModel',   s.geminiModel);
-    setVal('mistralModel',  s.mistralModel);
-    setVal('aiTemperature', s.temperature);
-    setVal('maxTokens',     s.maxTokens);
-
-    const tempEl = document.getElementById('tempVal');
-    if (tempEl) tempEl.textContent = s.temperature || 0.7;
-
-    const rbMap  = { gemini:'rbGemini',   mistral:'rbMistral',   both:'rbBoth'   };
-    const rb     = document.getElementById(rbMap[s.provider]);
-    if (rb) rb.checked = true;
-
-    syncAIProviderRadios();
-  } catch(e) {
-    console.error('Lỗi load settings:', e);
-  }
-
-  checkApiKeyStatus();
-}
-
-// ============================================================
-// T06: BACKUP & RESTORE TỰ ĐỘNG
-// ============================================================
-
-const BACKUP_PREFIX     = 'skillup_backup_';
-const MAX_AUTO_BACKUPS  = 10;
-let   autoBackupTimer   = null;
-
-/** Tạo backup với timestamp */
-function createBackup(label = 'Tự động') {
-  readCenterInfoForm();
-  const key  = BACKUP_PREFIX + Date.now();
-  const data = {
-    label,
-    timestamp: new Date().toISOString(),
-    centerInfo: appState.centerInfo,
-    revenue:    appState.revenue,
-    costs:      appState.costs,
-  };
-  localStorage.setItem(key, JSON.stringify(data));
-
-  // Giới hạn số backup tự động
-  pruneOldBackups();
-  return key;
-}
-
-/** Xóa backup cũ nếu vượt giới hạn */
-function pruneOldBackups() {
-  const backupKeys = getAllBackupKeys().sort();
-  // Giữ tối đa MAX_AUTO_BACKUPS bản auto, không xóa bản manual
-  const autoKeys = backupKeys.filter(k => {
-    try {
-      const d = JSON.parse(localStorage.getItem(k) || '{}');
-      return d.label === 'Tự động';
-    } catch(e) { return false; }
-  });
-
-  while (autoKeys.length > MAX_AUTO_BACKUPS) {
-    localStorage.removeItem(autoKeys.shift());
-  }
-}
-
-function getAllBackupKeys() {
-  return Object.keys(localStorage).filter(k => k.startsWith(BACKUP_PREFIX));
-}
-
-function getAllBackups() {
-  return getAllBackupKeys()
-    .map(key => {
-      try {
-        const d = JSON.parse(localStorage.getItem(key) || '{}');
-        return { key, ...d };
-      } catch(e) { return null; }
-    })
-    .filter(Boolean)
-    .sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
-}
-
-function createManualBackup() {
-  const key = createBackup('Thủ công');
-  renderBackupList();
-  showToast('✅ Đã tạo bản sao lưu thủ công!', 'success');
-}
-
-function restoreBackup(key) {
-  const raw = localStorage.getItem(key);
-  if (!raw) { showToast('Không tìm thấy bản sao lưu!', 'error'); return; }
-
-  try {
-    const d = JSON.parse(raw);
-    if (!confirm(`⚠️ Khôi phục bản sao lưu:\n"${d.label}" - ${new Date(d.timestamp).toLocaleString('vi-VN')}\n\nDữ liệu hiện tại sẽ bị ghi đè!`)) return;
-
-    appState.centerInfo = d.centerInfo || appState.centerInfo;
-    appState.revenue    = d.revenue    || [];
-    appState.costs      = d.costs      || [];
-    saveData();
-    renderDashboard();
-    renderInputForms();
-    showToast('✅ Đã khôi phục dữ liệu thành công!', 'success');
-  } catch(e) {
-    showToast('Lỗi khôi phục: ' + e.message, 'error');
-  }
-}
-
-function deleteBackup(key) {
-  if (!confirm('Xóa bản sao lưu này?')) return;
-  localStorage.removeItem(key);
-  renderBackupList();
-  showToast('🗑️ Đã xóa bản sao lưu', 'warning');
-}
-
-/** Render danh sách backup */
-function renderBackupList() {
-  const container = document.getElementById('backupList');
-  if (!container) return;
-
-  const backups = getAllBackups();
-  if (backups.length === 0) {
-    container.innerHTML = `<div class="info-box">Chưa có bản sao lưu nào.</div>`;
-    return;
-  }
-
-  container.innerHTML = backups.map(b => {
-    const dt = new Date(b.timestamp).toLocaleString('vi-VN');
-    const revCount = (b.revenue || []).length;
-    const isManual = b.label !== 'Tự động';
-    return `
-      <div class="backup-item">
-        <div class="backup-item-info">
-          <div class="backup-item-name">
-            ${isManual ? '📌' : '🔄'} ${b.label}
-            ${isManual ? '<span class="badge badge-info" style="margin-left:6px;">Thủ công</span>' : ''}
-          </div>
-          <div class="backup-item-meta">
-            🕐 ${dt} | 📊 ${revCount} tháng dữ liệu | 🏢 ${b.centerInfo?.name || ''}
-          </div>
-        </div>
-        <div class="backup-item-actions">
-          <button class="btn btn-primary btn-sm" onclick="restoreBackup('${b.key}')">
-            <i class="fas fa-undo"></i> Khôi phục
-          </button>
-          <button class="btn btn-danger btn-sm" onclick="deleteBackup('${b.key}')">
-            <i class="fas fa-trash"></i>
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-/** Tự động backup mỗi 10 phút */
-function startAutoBackup() {
-  if (autoBackupTimer) clearInterval(autoBackupTimer);
-  autoBackupTimer = setInterval(() => {
-    if (appState.revenue.length > 0) {
-      createBackup('Tự động');
-    }
-  }, 10 * 60 * 1000); // 10 phút
-
-  // Backup ngay khi save
-  const origSaveData = saveData;
-  window.saveData = function() {
-    origSaveData();
-    createBackup('Tự động (khi lưu)');
-    pruneOldBackups();
-  };
-}
-
-// ============================================================
-// T07 & T08: CẢI THIỆN EXCEL IMPORT VALIDATION
-// ============================================================
-
-/**
- * Override importFromExcel với validation tốt hơn
- * Giữ nguyên logic cũ, thêm lớp validation ở đầu
- */
-const _origImportFromExcel = typeof importFromExcel !== 'undefined' ? importFromExcel : null;
-
-function importFromExcel(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  if (typeof XLSX === 'undefined') {
-    showToast('Thư viện Excel chưa tải!', 'error');
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const data = new Uint8Array(e.target.result);
-      const wb   = XLSX.read(data, { type: 'array' });
-
-      // VALIDATION: Kiểm tra các sheet bắt buộc
-      const requiredSheets = ['DoanhThu_HocSinh', 'ChiPhi_BienDoi'];
-      const missingSheets  = requiredSheets.filter(s => !wb.SheetNames.includes(s));
-
-      if (missingSheets.length > 0) {
-        showToast(`❌ File thiếu sheet: ${missingSheets.join(', ')}. Hãy dùng template xuất từ app!`, 'error');
-        event.target.value = '';
-        return;
-      }
-
-      let importedRevenue = [];
-      let importedCosts   = [];
-      let importedCenter  = null;
-
-      // Đọc ThongTinTrungTam (nếu có)
-      if (wb.SheetNames.includes('ThongTinTrungTam')) {
-        const ws   = wb.Sheets['ThongTinTrungTam'];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-        const map  = {};
-        rows.slice(1).forEach(row => { if (row[0]) map[row[0]] = row[1]; });
-
-        importedCenter = {
-          name:          map['Tên Trung tâm']      || appState.centerInfo.name,
-          address:       map['Địa chỉ']            || appState.centerInfo.address,
-          startMonth:    map['Tháng bắt đầu']      || appState.centerInfo.startMonth,
-          rentCost:      parseFloat(map['Thuê mặt bằng']) || appState.centerInfo.rentCost,
-          areaM2:        parseFloat(map['Diện tích'])     || appState.centerInfo.areaM2,
-          numRooms:      parseFloat(map['Số phòng học'])  || appState.centerInfo.numRooms,
-          maxPerRoom:    parseFloat(map['Sức chứa/phòng'])|| appState.centerInfo.maxPerRoom,
-          utilityCost:   parseFloat(map['Điện nước internet']) || appState.centerInfo.utilityCost,
-          baseSalaryCost:parseFloat(map['Lương GV cơ bản'])    || appState.centerInfo.baseSalaryCost,
-          insuranceCost: parseFloat(map['Bảo hiểm & Phí DV'])  || appState.centerInfo.insuranceCost,
-          loanAmount:    parseFloat(map['Vay ngân hàng'])       || appState.centerInfo.loanAmount,
-          loanRate:      parseFloat(map['Lãi suất vay'])        || appState.centerInfo.loanRate,
-          loanTerm:      parseFloat(map['Kỳ hạn vay'])          || appState.centerInfo.loanTerm,
-          loanStart:     map['Tháng bắt đầu vay'] || appState.centerInfo.loanStart,
-          capexTotal:    parseFloat(map['Tổng CAPEX'])         || appState.centerInfo.capexTotal,
-          capexTerm:     parseFloat(map['Khấu hao CAPEX'])     || appState.centerInfo.capexTerm,
-        };
-      }
-
-      // Đọc DoanhThu_HocSinh
-      const wsRev  = wb.Sheets['DoanhThu_HocSinh'];
-      const revAoa = XLSX.utils.sheet_to_json(wsRev, { header: 1 });
-
-      // VALIDATION cột header
-      const headerRow = revAoa[0] || [];
-      if (!headerRow[0] || headerRow[0].toString().toLowerCase() !== 'tháng') {
-        showToast('❌ Sheet DoanhThu_HocSinh sai cấu trúc cột! Cột đầu tiên phải là "Tháng".', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      revAoa.slice(1).forEach(row => {
-        if (!row[0]) return;
-        const monthStr = row[0].toString().trim();
-        if (!monthStr.match(/^\d{4}-\d{2}$/)) return; // bỏ qua hàng sai format
-
-        const rev = { month: monthStr, enrollment: 0, events: 0 };
-        let colIdx = 1;
-        SUBJECTS.forEach(s => {
-          rev[s.id] = {
-            students: parseFloat(row[colIdx] || 0)  || 0,
-            fee:      parseFloat(row[colIdx+1] || 0) || 0,
-          };
-          colIdx += 3; // S HS, HP/em, Tổng (bỏ cột Tổng)
-        });
-
-        // Enrollment và Events ở cuối
-        const totalCols = 1 + SUBJECTS.length * 3;
-        rev.enrollment = parseFloat(row[totalCols]   || 0) || 0;
-        rev.events     = parseFloat(row[totalCols+1] || 0) || 0;
-        importedRevenue.push(rev);
-      });
-
-      // Đọc ChiPhi_BienDoi
-      const wsCost  = wb.Sheets['ChiPhi_BienDoi'];
-      const costAoa = XLSX.utils.sheet_to_json(wsCost, { header: 1 });
-
-      costAoa.slice(1).forEach(row => {
-        if (!row[0]) return;
-        const monthStr = row[0].toString().trim();
-        if (!monthStr.match(/^\d{4}-\d{2}$/)) return;
-
-        importedCosts.push({
-          month:        monthStr,
-          teacherBonus: parseFloat(row[1] || 0) || 0,
-          materials:    parseFloat(row[2] || 0) || 0,
-          marketing:    parseFloat(row[3] || 0) || 0,
-          events:       parseFloat(row[4] || 0) || 0,
-          other:        parseFloat(row[5] || 0) || 0,
-        });
-      });
-
-      // VALIDATION kết quả
-      if (importedRevenue.length === 0) {
-        showToast('❌ Không tìm thấy dữ liệu doanh thu hợp lệ! Kiểm tra định dạng cột Tháng (YYYY-MM).', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      // Xác nhận trước khi ghi đè
-      if (!confirm(`📊 Import thành công ${importedRevenue.length} tháng doanh thu và ${importedCosts.length} tháng chi phí.\n\nDữ liệu hiện tại sẽ bị ghi đè. Tiếp tục?`)) {
-        event.target.value = '';
-        return;
-      }
-
-      // Ghi vào appState
-      if (importedCenter) appState.centerInfo = importedCenter;
-      appState.revenue = importedRevenue;
-      appState.costs   = importedCosts;
-
-      saveData();
-      renderInputForms();
-      renderDashboard();
-      showToast(`✅ Import thành công ${importedRevenue.length} tháng dữ liệu!`, 'success');
-
-    } catch(err) {
-      showToast('❌ Lỗi đọc file Excel: ' + err.message, 'error');
-      console.error('Import Excel error:', err);
-    }
-
-    event.target.value = '';
-  };
-
-  reader.readAsArrayBuffer(file);
-}
-
-// ============================================================
-// T08: NÂNG CẤP XUẤT FILE EXCEL ĐẸP HƠN
-// ============================================================
-
-/**
- * Override exportToExcel với định dạng đẹp hơn
- * Thêm style, merge cells, format số tiền
- */
-const _origExportToExcel = typeof exportToExcel !== 'undefined' ? exportToExcel : null;
-
-function exportToExcel() {
-  if (typeof XLSX === 'undefined') {
-    showToast('Thư viện Excel chưa tải xong, thử lại sau!', 'warning');
-    return;
-  }
-
-  const wb = XLSX.utils.book_new();
-  const ci = appState.centerInfo;
-
-  // ── SHEET 1: Thông tin Trung tâm ──
-  const centerRows = [
-    ['🏫 THÔNG TIN TRUNG TÂM – SKILLUP FINANCE', '', ''],
-    ['', '', ''],
-    ['Trường thông tin', 'Giá trị', 'Đơn vị'],
-    ['Tên Trung tâm',       ci.name || '',        ''],
-    ['Địa chỉ',             ci.address || '',     ''],
-    ['Tháng bắt đầu',       ci.startMonth || '',  'YYYY-MM'],
-    ['Thuê mặt bằng',       ci.rentCost || 0,     'đ/tháng'],
-    ['Diện tích',           ci.areaM2 || 0,       'm²'],
-    ['Số phòng học',        ci.numRooms || 0,     'phòng'],
-    ['Sức chứa/phòng',      ci.maxPerRoom || 0,   'HS/phòng'],
-    ['Điện nước internet',  ci.utilityCost || 0,  'đ/tháng'],
-    ['Lương GV cơ bản',     ci.baseSalaryCost||0, 'đ/tháng'],
-    ['Bảo hiểm & Phí DV',  ci.insuranceCost||0,  'đ/tháng'],
-    ['', '', ''],
-    ['💰 VỐN ĐẦU TƯ & VAY NỢ', '', ''],
-    ['Vay ngân hàng',       ci.loanAmount || 0,   'đồng'],
-    ['Lãi suất vay',        ci.loanRate || 0,     '%/năm'],
-    ['Kỳ hạn vay',          ci.loanTerm || 0,     'tháng'],
-    ['Tháng bắt đầu vay',   ci.loanStart || '',   'YYYY-MM'],
-    ['Tổng CAPEX',          ci.capexTotal || 0,   'đồng'],
-    ['Khấu hao CAPEX',      ci.capexTerm || 0,    'tháng'],
-  ];
-  const ws1 = XLSX.utils.aoa_to_sheet(centerRows);
-  ws1['!cols'] = [{ wch: 28 }, { wch: 22 }, { wch: 14 }];
-  XLSX.utils.book_append_sheet(wb, ws1, 'ThongTinTrungTam');
-
-  // ── SHEET 2: Doanh thu & Học sinh ──
-  const revHeaders = ['Tháng'];
-  SUBJECTS.forEach(s => {
-    revHeaders.push(`${s.name} - Số HS`);
-    revHeaders.push(`${s.name} - HP/em (đ)`);
-    revHeaders.push(`${s.name} - Tổng (đ)`);
-  });
-  revHeaders.push('Phí nhập học (đ)', 'Doanh thu sự kiện (đ)', 'Tổng doanh thu (đ)');
-
-  const revRows = [
-    ['📊 DOANH THU & HỌC SINH THEO THÁNG', ...Array(revHeaders.length - 1).fill('')],
-    ['Xuất từ SkillUp Finance | ' + new Date().toLocaleString('vi-VN'), ...Array(revHeaders.length - 1).fill('')],
-    revHeaders,
-  ];
-
-  appState.revenue.forEach(rev => {
-    const r   = calcMonthRevenue(rev);
-    const row = [rev.month];
-    SUBJECTS.forEach(s => {
-      const d = rev[s.id] || { students: 0, fee: 0 };
-      row.push(d.students || 0);
-      row.push(d.fee      || 0);
-      row.push((d.students || 0) * (d.fee || 0));
-    });
-    row.push(rev.enrollment || 0, rev.events || 0, r.total);
-    revRows.push(row);
-  });
-
-  // Hàng tổng
-  const totalRevRow = ['TỔNG CỘNG'];
-  SUBJECTS.forEach(s => {
-    const totalStu = appState.revenue.reduce((sum,r) => sum + (r[s.id]?.students||0), 0);
-    const avgFee   = appState.revenue.length > 0
-      ? (appState.revenue.reduce((sum,r) => sum + (r[s.id]?.fee||0), 0) / appState.revenue.length)
-      : 0;
-    totalRevRow.push(totalStu, Math.round(avgFee), appState.revenue.reduce((sum,r) => sum + (r[s.id]?.students||0) * (r[s.id]?.fee||0), 0));
-  });
-  const grandTotalRev = appState.revenue.reduce((sum,r) => sum + calcMonthRevenue(r).total, 0);
-  totalRevRow.push(
-    appState.revenue.reduce((s,r) => s + (r.enrollment||0), 0),
-    appState.revenue.reduce((s,r) => s + (r.events||0), 0),
-    grandTotalRev
-  );
-  revRows.push(totalRevRow);
-
-  const ws2 = XLSX.utils.aoa_to_sheet(revRows);
-  ws2['!cols'] = [{ wch: 10 }, ...Array(revHeaders.length - 1).fill({ wch: 16 })];
-  XLSX.utils.book_append_sheet(wb, ws2, 'DoanhThu_HocSinh');
-
-  // ── SHEET 3: Chi phí biến đổi ──
-  const costHeaders = ['Tháng', 'Thưởng GV (đ)', 'Học liệu (đ)', 'Marketing (đ)', 'Sự kiện (đ)', 'Chi phí khác (đ)', 'Tổng biến đổi (đ)'];
-  const costRows = [
-    ['💸 CHI PHÍ BIẾN ĐỔI THEO THÁNG', ...Array(costHeaders.length-1).fill('')],
-    costHeaders,
-  ];
-
-  appState.costs.forEach(c => {
-    const totalVar = (c.teacherBonus||0)+(c.materials||0)+(c.marketing||0)+(c.events||0)+(c.other||0);
-    costRows.push([c.month||'', c.teacherBonus||0, c.materials||0, c.marketing||0, c.events||0, c.other||0, totalVar]);
-  });
-
-  const totalCostRow = ['TỔNG CỘNG'];
-  ['teacherBonus','materials','marketing','events','other'].forEach(k => {
-    totalCostRow.push(appState.costs.reduce((s,c) => s+(c[k]||0), 0));
-  });
-  totalCostRow.push(appState.costs.reduce((s,c) => s+(c.teacherBonus||0)+(c.materials||0)+(c.marketing||0)+(c.events||0)+(c.other||0), 0));
-  costRows.push(totalCostRow);
-
-  const ws3 = XLSX.utils.aoa_to_sheet(costRows);
-  ws3['!cols'] = Array(costHeaders.length).fill({ wch: 18 });
-  XLSX.utils.book_append_sheet(wb, ws3, 'ChiPhi_BienDoi');
-
-  // ── SHEET 4: Tổng hợp KPI ──
-  const kpiRows = [
-    ['📈 TỔNG HỢP KPI THEO THÁNG – SKILLUP FINANCE', '', '', ''],
-    ['Xuất: ' + new Date().toLocaleString('vi-VN'), '', '', ''],
-    ['Tháng', 'Doanh thu (đ)', 'Tổng chi phí (đ)', 'Lợi nhuận ròng (đ)', 'Biên LN (%)', 'Tổng học sinh', 'T.l lớp đầy (%)'],
-  ];
-
-  const ci2 = appState.centerInfo;
-  const maxCapacity = (ci2.numRooms || 0) * (ci2.maxPerRoom || 0);
-
-  appState.revenue.forEach((rev, i) => {
-    const r   = calcMonthRevenue(rev);
-    const c   = calcMonthCost(appState.costs[i] || {});
-    const pl  = calcPLRows(r, c);
-    const stu = calcTotalStudents(rev);
-    const occ = maxCapacity > 0 ? +((stu/maxCapacity*100).toFixed(1)) : 0;
-    kpiRows.push([
-      fmtMonth(rev.month),
-      r.total,
-      c.total,
-      pl.netProfit,
-      +pl.netMargin.toFixed(2),
-      stu,
-      occ,
-    ]);
-  });
-
-  // Hàng tổng/TB cuối
-  const grandRevTotal   = appState.revenue.reduce((s,r,i) => s + calcMonthRevenue(r).total, 0);
-  const grandCostTotal  = appState.revenue.reduce((s,_,i) => s + calcMonthCost(appState.costs[i]||{}).total, 0);
-  const grandProfitTotal= grandRevTotal - grandCostTotal;
-  const avgMargin       = grandRevTotal > 0 ? +((grandProfitTotal/grandRevTotal*100).toFixed(2)) : 0;
-  kpiRows.push(['', '', '', '', '', '', '']);
-  kpiRows.push([
-    'TỔNG / TRUNG BÌNH',
-    grandRevTotal,
-    grandCostTotal,
-    grandProfitTotal,
-    avgMargin,
-    '',
-    '',
-  ]);
-
-  const ws4 = XLSX.utils.aoa_to_sheet(kpiRows);
-  ws4['!cols'] = [{ wch: 12 }, { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 12 }, { wch: 14 }, { wch: 16 }];
-  XLSX.utils.book_append_sheet(wb, ws4, 'TongHop_KPI');
-
-  // Xuất file
-  XLSX.writeFile(wb, `SkillUp_FullData_${dateSlug()}.xlsx`);
-  showToast('✅ Xuất file Excel (.xlsx) thành công!', 'success');
-}
-
-// ============================================================
-// HELPER FUNCTIONS BỔ SUNG
-// ============================================================
-
-function escapeHtml(str) {
-  if (!str) return '';
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function dateSlug() {
-  return new Date().toISOString().slice(0,10);
-}
-
-function downloadFile(content, filename, mimeType) {
-  const blob = new Blob([content], { type: mimeType + ';charset=utf-8;' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href     = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function buildKPIHTMLForExport() {
-  const kpi = calcCurrentKPIs();
-  if (!kpi) return '<p>Không có dữ liệu</p>';
-
-  const items = [
-    { label:'Doanh thu', value:fmtVND(kpi.revenue),    cls:'good'    },
-    { label:'Lợi nhuận ròng', value:fmtVND(kpi.netProfit), cls: kpi.netProfit>=0?'good':'danger' },
-    { label:'Biên LN %',   value:fmtPct(kpi.netMargin), cls: kpi.netMargin>=15?'good':kpi.netMargin>=5?'warning':'danger' },
-    { label:'Học sinh',    value:kpi.totalStudents+' em', cls:'neutral' },
-    { label:'Lớp đầy',     value:fmtPct(kpi.occupancyRate), cls: kpi.occupancyRate>=75?'good':kpi.occupancyRate>=60?'warning':'danger' },
-    { label:'Break-even',  value:kpi.breakEvenStudents+' HS', cls: kpi.totalStudents>=kpi.breakEvenStudents?'good':'danger' },
-    { label:'ROI',         value:fmtPct(kpi.roi),       cls: kpi.roi>=20?'good':kpi.roi>=0?'warning':'danger' },
-    { label:'ARPU',        value:fmtVND(kpi.arpu),      cls:'neutral' },
-  ];
-
-  return items.map(i => `
-    <div class="kpi-card ${i.cls}">
-      <div class="kpi-label">${i.label}</div>
-      <div class="kpi-value">${i.value}</div>
-    </div>
-  `).join('');
-}
-
-function buildMonthlyTableHTML() {
-  if (appState.revenue.length === 0) return '<p>Chưa có dữ liệu.</p>';
-  const rows = appState.revenue.map((rev, i) => {
-    const r  = calcMonthRevenue(rev);
-    const c  = calcMonthCost(appState.costs[i]||{});
-    const pl = calcPLRows(r, c);
-    const profitClass = pl.netProfit >= 0 ? 'positive' : 'negative';
-    return `<tr>
-      <td><strong>${fmtMonth(rev.month)}</strong></td>
-      <td class="text-right positive">${fmtVNDFull(r.total)}</td>
-      <td class="text-right negative">${fmtVNDFull(c.total)}</td>
-      <td class="text-right ${profitClass}">${fmtVNDFull(pl.netProfit)}</td>
-      <td class="text-right">${fmtPct(pl.netMargin)}</td>
-      <td class="text-right">${calcTotalStudents(rev)} em</td>
-    </tr>`;
-  }).join('');
-  return `<table>
-    <thead><tr>
-      <th>Tháng</th><th class="text-right">Doanh thu</th>
-      <th class="text-right">Chi phí</th><th class="text-right">Lợi nhuận</th>
-      <th class="text-right">Biên LN</th><th class="text-right">Học sinh</th>
-    </tr></thead><tbody>${rows}</tbody>
-  </table>`;
-}
-
-function buildSubjectTableHTML() {
-  if (appState.revenue.length === 0) return '<p>Chưa có dữ liệu.</p>';
-  const lastRev = appState.revenue[appState.revenue.length-1];
-  const rows = SUBJECTS.map(s => {
-    const d   = lastRev[s.id] || { students:0, fee:0 };
-    const rev = d.students * d.fee;
-    return `<tr>
-      <td>${s.icon||'📖'} ${s.name}</td>
-      <td class="text-right">${d.students}</td>
-      <td class="text-right">${fmtVNDFull(d.fee)}</td>
-      <td class="text-right positive">${fmtVNDFull(rev)}</td>
-    </tr>`;
-  }).join('');
-  return `<table>
-    <thead><tr>
-      <th>Môn học</th><th class="text-right">Học sinh</th>
-      <th class="text-right">Học phí/em</th><th class="text-right">Doanh thu</th>
-    </tr></thead><tbody>${rows}</tbody>
-  </table>`;
-}
-
-// ============================================================
-// OVERRIDE initApp ĐỂ TÍCH HỢP TẤT CẢ TÍNH NĂNG MỚI
-// ============================================================
-
-// Giữ lại hàm initApp cũ
-const _origInitApp = initApp;
-
-function initApp() {
-  // 0. Khởi tạo màn hình đăng nhập
-  initLoginScreen();
-
-  // 1. Load môn học tùy chỉnh (phải trước khi load data)
-  loadSubjectsFromStorage();
-
-  // 2. Chạy initApp gốc (load data, settings, render dashboard)
-  _origInitApp();
-
-  // 3. Load lịch sử kịch bản
-  renderSavedScenariosList();
-
-  // 4. Khởi động tự động backup
-  startAutoBackup();
-
-  // 5. Cập nhật UI bảo mật
-  initLoginToggleUI();
-
-  // 6. Patch HAT card export buttons (sau khi AI page render)
-  setTimeout(() => {
-    patchHatCardExportButtons?.();
-    renderBackupList?.();
-    renderSubjectList?.();
-  }, 500);
-
-  console.log('✅ SkillUp Finance v2.1 – All patches applied!');
-}
-
-// Thêm animation shake cho input lỗi
-const shakeStyle = document.createElement('style');
-shakeStyle.textContent = `
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
-}
-.shake-error { animation: shake 0.4s ease; border-color: var(--danger) !important; }
-`;
-document.head.appendChild(shakeStyle);
-
-// Override filterReport để render cohort
-const _origFilterReport = typeof filterReport !== 'undefined' ? filterReport : null;
-function filterReport(period) {
-  renderPLTable(period);
-  renderCashFlowTable(period);
-  renderBreakEvenSection();
-  renderCohortAnalysis();
-}
-
-// Override renderReports
-const _origRenderReports = typeof renderReports !== 'undefined' ? renderReports : null;
-function renderReports() {
-  renderPLTable('month');
-  renderCashFlowTable('month');
-  renderBreakEvenSection();
-  renderCohortAnalysis();
-}
-
-// Override renderScenario để thêm saved scenarios
-const _origRenderScenario = renderScenario;
-function renderScenario() {
-  _origRenderScenario();
-  renderSavedScenariosList();
-  renderScenarioCompareChart();
-}
-
-// Thêm vào navigate để render cohort khi vào reports
-const _origNavigate = navigate;
-function navigate(page) {
-  _origNavigate(page);
-  if (page === 'reports') {
-    setTimeout(() => renderCohortAnalysis(), 200);
-  }
-  if (page === 'input') {
-    setTimeout(() => renderSubjectList(), 200);
-  }
-  if (page === 'settings') {
-    setTimeout(() => {
-      renderBackupList();
-      initLoginToggleUI();
-    }, 200);
-  }
-}
 
 </script>
 
