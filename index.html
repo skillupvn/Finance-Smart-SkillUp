@@ -1568,6 +1568,68 @@ input[type="range"]::-webkit-slider-thumb {
               </div>
             </div>
           </div>
+                  <!-- ============================================================
+             QUẢN LÝ MÔN HỌC DYNAMIC (T01)
+             ============================================================ -->
+        <div class="card" style="margin-top:20px;" id="subjectManagerCard">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-graduation-cap" style="color:#7c3aed"></i> Quản lý Môn học</div>
+                <div class="btn-group">
+                    <button class="btn btn-primary btn-sm" onclick="showAddSubjectForm()">
+                        <i class="fas fa-plus"></i> Thêm môn
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="resetSubjectsToDefault()">
+                        <i class="fas fa-undo"></i> Mặc định
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form thêm/sửa môn (ẩn mặc định) -->
+            <div id="subjectFormWrapper" style="display:none; margin-bottom:16px;">
+                <div style="background:var(--primary-lighter);border:1px solid var(--primary-light);border-radius:var(--radius-md);padding:16px;">
+                    <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:12px;" id="subjectFormTitle">
+                        ➕ Thêm môn học mới
+                    </div>
+                    <input type="hidden" id="subjectEditId" value="">
+                    <div class="form-grid-4" style="gap:12px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Tên môn học *</label>
+                            <input type="text" class="form-input" id="subjectFormName" placeholder="VD: Piano, Bơi lội..."
+                                   maxlength="30" onkeydown="if(event.key==='Enter')submitSubjectForm()">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Icon</label>
+                            <div id="subjectIconPicker" style="display:flex;flex-wrap:wrap;gap:4px;max-height:70px;overflow-y:auto;"></div>
+                            <input type="hidden" id="subjectFormIcon" value="📚">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Màu sắc</label>
+                            <div id="subjectColorPicker" style="display:flex;flex-wrap:wrap;gap:4px;max-height:70px;overflow-y:auto;"></div>
+                            <input type="hidden" id="subjectFormColor" value="#6366f1">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Hành động</label>
+                            <div class="btn-group" style="gap:6px;">
+                                <button class="btn btn-success btn-sm" onclick="submitSubjectForm()" id="subjectFormSubmitBtn">
+                                    <i class="fas fa-check"></i> Thêm
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="hideSubjectForm()">
+                                    <i class="fas fa-times"></i> Hủy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách môn học hiện tại -->
+            <div id="subjectList"></div>
+
+            <div style="margin-top:12px;font-size:11px;color:var(--gray-400);">
+                💡 Tối đa 15 môn · Xóa môn sẽ ẩn khỏi giao diện nhưng giữ nguyên dữ liệu cũ · Dữ liệu doanh thu theo môn tự động cập nhật
+            </div>
+        </div>
+
         </div>
 
         <!-- TAB: DOANH THU & HỌC SINH -->
@@ -2296,14 +2358,469 @@ async function migrateOldAPIKeys() {
 // CẤU HÌNH HẰNG SỐ & DỮ LIỆU MẪU
 // ============================================================
 
-const SUBJECTS = [
-  { id: 'chess',    name: 'Cờ vua',         color: '#6366f1', icon: '♟️' },
-  { id: 'art',      name: 'Vẽ mỹ thuật',    color: '#f59e0b', icon: '🎨' },
-  { id: 'preschool',name: 'Tiền tiểu học',  color: '#10b981', icon: '📚' },
-  { id: 'writing',  name: 'Rèn chữ',        color: '#ef4444', icon: '✍️' },
-  { id: 'math',     name: 'Toán tư duy',    color: '#8b5cf6', icon: '🔢' },
-  { id: 'dance',    name: 'Dance Kids',     color: '#ec4899', icon: '💃' },
+// ============================================================
+// SUBJECTS — DYNAMIC (T01)
+// Biến global SUBJECTS vẫn được tất cả hàm cũ đọc trực tiếp.
+// Nguồn chính là appState.subjects — sync qua syncSubjectsGlobal().
+// ============================================================
+
+const DEFAULT_SUBJECTS = [
+  { id: 'chess', name: 'Cờ vua', color: '#6366f1', icon: '♟️' },
+  { id: 'art', name: 'Vẽ mỹ thuật', color: '#f59e0b', icon: '🎨' },
+  { id: 'preschool', name: 'Tiền tiểu học', color: '#10b981', icon: '📒' },
+  { id: 'writing', name: 'Rèn chữ', color: '#ef4444', icon: '✍️' },
+  { id: 'math', name: 'Toán tư duy', color: '#8b5cf6', icon: '🧮' },
+  { id: 'dance', name: 'Dance Kids', color: '#ec4899', icon: '💃' },
 ];
+
+// Global mutable — tất cả hàm cũ đọc biến này, không cần sửa
+let SUBJECTS = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+
+// Danh sách icon gợi ý cho UI chọn
+const SUBJECT_ICON_OPTIONS = [
+  '♟️','🎨','📒','✍️','🧮','💃','🎵','🎹','🎸','🏀',
+  '⚽','🏊','🥋','🧩','💻','🔬','🌍','📷','🎭','🗣️',
+  '📐','🧪','🏓','🎯','🧘','🤖','✏️','📚','🎲','🧱',
+];
+
+// Danh sách màu gợi ý
+const SUBJECT_COLOR_OPTIONS = [
+  '#6366f1','#f59e0b','#10b981','#ef4444','#8b5cf6','#ec4899',
+  '#0ea5e9','#14b8a6','#f97316','#84cc16','#a855f7','#e11d48',
+  '#06b6d4','#22c55e','#eab308','#3b82f6','#d946ef','#64748b',
+];
+
+/**
+ * Đồng bộ SUBJECTS global từ appState.subjects
+ * Gọi mỗi khi thêm/sửa/xóa môn học
+ */
+function syncSubjectsGlobal() {
+  SUBJECTS = appState.subjects;
+}
+
+/**
+ * Tạo subject ID an toàn từ tên (ASCII, lowercase, no spaces)
+ */
+function generateSubjectId(name) {
+  // Chuyển tiếng Việt → ASCII
+  const ascii = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_|_$/g, '');
+
+  // Đảm bảo unique
+  let id = ascii || 'subject';
+  let counter = 1;
+  while (appState.subjects.some(s => s.id === id)) {
+    id = ascii + '_' + counter;
+    counter++;
+  }
+  return id;
+}
+
+/**
+ * Thêm môn học mới
+ */
+function addSubject(name, color, icon) {
+  if (!name || !name.trim()) return false;
+
+  // Kiểm tra trùng tên
+  if (appState.subjects.some(s => s.name.toLowerCase() === name.trim().toLowerCase())) {
+    showToast('❌ Môn học "' + name.trim() + '" đã tồn tại!', 'error');
+    return false;
+  }
+
+  // Giới hạn tối đa 15 môn
+  if (appState.subjects.length >= 15) {
+    showToast('❌ Tối đa 15 môn học!', 'error');
+    return false;
+  }
+
+  const id = generateSubjectId(name.trim());
+  const newSubject = {
+    id: id,
+    name: name.trim(),
+    color: color || SUBJECT_COLOR_OPTIONS[appState.subjects.length % SUBJECT_COLOR_OPTIONS.length],
+    icon: icon || '📚',
+  };
+
+  appState.subjects.push(newSubject);
+  syncSubjectsGlobal();
+
+  // Thêm dữ liệu mặc định cho môn mới vào tất cả tháng revenue hiện có
+  appState.revenue.forEach(rev => {
+    if (!rev[id]) {
+      rev[id] = { students: 0, fee: 700000 };
+    }
+  });
+
+  saveSubjects();
+  showToast('✅ Đã thêm môn: ' + newSubject.icon + ' ' + newSubject.name, 'success');
+  return true;
+}
+
+/**
+ * Sửa môn học
+ */
+function editSubject(subjectId, newName, newColor, newIcon) {
+  const idx = appState.subjects.findIndex(s => s.id === subjectId);
+  if (idx === -1) return false;
+
+  // Kiểm tra trùng tên (trừ chính nó)
+  if (newName && appState.subjects.some((s, i) => i !== idx && s.name.toLowerCase() === newName.trim().toLowerCase())) {
+    showToast('❌ Tên môn "' + newName.trim() + '" đã tồn tại!', 'error');
+    return false;
+  }
+
+  if (newName && newName.trim()) appState.subjects[idx].name = newName.trim();
+  if (newColor) appState.subjects[idx].color = newColor;
+  if (newIcon) appState.subjects[idx].icon = newIcon;
+
+  syncSubjectsGlobal();
+  saveSubjects();
+  showToast('✅ Đã cập nhật môn: ' + appState.subjects[idx].icon + ' ' + appState.subjects[idx].name, 'success');
+  return true;
+}
+
+/**
+ * Xóa môn học
+ * Chú ý: Dữ liệu revenue của môn bị xóa vẫn GIỮ NGUYÊN trong appState.revenue
+ * (để không mất dữ liệu lịch sử), chỉ không hiển thị nữa.
+ */
+function removeSubject(subjectId) {
+  const idx = appState.subjects.findIndex(s => s.id === subjectId);
+  if (idx === -1) return false;
+
+  // Không cho xóa nếu chỉ còn 1 môn
+  if (appState.subjects.length <= 1) {
+    showToast('❌ Phải có ít nhất 1 môn học!', 'error');
+    return false;
+  }
+
+  const removed = appState.subjects[idx];
+
+  // Kiểm tra có dữ liệu học sinh > 0 không
+  let hasData = false;
+  appState.revenue.forEach(rev => {
+    if (rev[subjectId] && rev[subjectId].students > 0) hasData = true;
+  });
+
+  if (hasData) {
+    if (!confirm(`⚠️ Môn "${removed.name}" đang có dữ liệu học sinh.\n\nXóa môn sẽ:\n- Ẩn khỏi giao diện\n- GIỮ NGUYÊN dữ liệu cũ (có thể phục hồi nếu thêm lại môn cùng ID)\n\nBạn chắc chắn muốn xóa?`)) {
+      return false;
+    }
+  }
+
+  appState.subjects.splice(idx, 1);
+  syncSubjectsGlobal();
+  saveSubjects();
+  showToast('🗑️ Đã xóa môn: ' + removed.icon + ' ' + removed.name, 'warning');
+  return true;
+}
+
+/**
+ * Lưu danh sách subjects vào localStorage
+ */
+function saveSubjects() {
+  localStorage.setItem('skillup_subjects', JSON.stringify(appState.subjects));
+}
+
+/**
+ * Tải subjects từ localStorage
+ */
+function loadSubjects() {
+  try {
+    const raw = localStorage.getItem('skillup_subjects');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        // Validate cấu trúc
+        const valid = parsed.every(s => s.id && s.name && s.color);
+        if (valid) {
+          appState.subjects = parsed;
+          syncSubjectsGlobal();
+          return true;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('Lỗi đọc subjects:', e);
+  }
+
+  // Fallback: dùng default
+  appState.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+  syncSubjectsGlobal();
+  return false;
+}
+
+/**
+ * Reset về danh sách mặc định
+ */
+function resetSubjectsToDefault() {
+  if (!confirm('⚠️ Đặt lại danh sách môn học về mặc định (6 môn)?\nDữ liệu doanh thu hiện có sẽ KHÔNG bị xóa.')) return;
+
+  appState.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+  syncSubjectsGlobal();
+  saveSubjects();
+
+  // Re-render
+  renderSubjectManager();
+  renderRevenueTable();
+  showToast('✅ Đã đặt lại danh sách môn học mặc định.', 'success');
+}
+
+// ============================================================
+// UI QUẢN LÝ MÔN HỌC (T01)
+// ============================================================
+
+/**
+ * Render danh sách môn học hiện tại
+ */
+function renderSubjectManager() {
+  const container = document.getElementById('subjectList');
+  if (!container) return;
+
+  if (appState.subjects.length === 0) {
+    container.innerHTML = '<div class="info-box">Chưa có môn học nào. Nhấn "Thêm môn" để bắt đầu.</div>';
+    return;
+  }
+
+  let html = '<div style="display:flex;flex-direction:column;gap:8px;">';
+
+  appState.subjects.forEach((s, idx) => {
+    // Đếm tổng học sinh của môn này
+    let totalStudents = 0;
+    let totalRevenue = 0;
+    appState.revenue.forEach(rev => {
+      if (rev[s.id]) {
+        totalStudents += rev[s.id].students || 0;
+        totalRevenue += (rev[s.id].students || 0) * (rev[s.id].fee || 0);
+      }
+    });
+
+    html += `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;
+                  background:white;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);
+                  transition:all 0.2s ease;"
+           onmouseenter="this.style.borderColor='${s.color}'"
+           onmouseleave="this.style.borderColor='var(--gray-200)'">
+
+        <!-- Color indicator + Icon -->
+        <div style="width:40px;height:40px;border-radius:var(--radius-md);
+                    background:${s.color}18;border:2px solid ${s.color};
+                    display:flex;align-items:center;justify-content:center;
+                    font-size:20px;flex-shrink:0;">
+          ${s.icon}
+        </div>
+
+        <!-- Info -->
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:600;color:var(--gray-800);
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            ${s.name}
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);display:flex;gap:10px;margin-top:2px;">
+            <span>ID: ${s.id}</span>
+            <span style="color:${s.color};">● ${s.color}</span>
+            ${totalStudents > 0 ? `<span>📊 ${totalStudents} HS tổng</span>` : '<span style="color:var(--gray-400);">Chưa có dữ liệu</span>'}
+            ${totalRevenue > 0 ? `<span>💰 ${fmtVND(totalRevenue)}</span>` : ''}
+          </div>
+        </div>
+
+        <!-- Order buttons -->
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <button class="btn btn-secondary" style="padding:2px 6px;font-size:10px;border:none;background:var(--gray-100);cursor:pointer;border-radius:4px;"
+                  onclick="moveSubject(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.3;padding:2px 6px;font-size:10px;border:none;background:var(--gray-100);cursor:default;border-radius:4px;"' : ''}>
+            <i class="fas fa-chevron-up"></i>
+          </button>
+          <button class="btn btn-secondary" style="padding:2px 6px;font-size:10px;border:none;background:var(--gray-100);cursor:pointer;border-radius:4px;"
+                  onclick="moveSubject(${idx}, 1)" ${idx === appState.subjects.length - 1 ? 'disabled style="opacity:0.3;padding:2px 6px;font-size:10px;border:none;background:var(--gray-100);cursor:default;border-radius:4px;"' : ''}>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-group" style="gap:4px;flex-shrink:0;">
+          <button class="btn btn-secondary btn-sm" onclick="startEditSubject('${s.id}')" title="Sửa">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="removeSubjectUI('${s.id}')" title="Xóa">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>`;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+/**
+ * Di chuyển thứ tự môn học
+ */
+function moveSubject(fromIdx, direction) {
+  const toIdx = fromIdx + direction;
+  if (toIdx < 0 || toIdx >= appState.subjects.length) return;
+
+  const temp = appState.subjects[fromIdx];
+  appState.subjects[fromIdx] = appState.subjects[toIdx];
+  appState.subjects[toIdx] = temp;
+
+  syncSubjectsGlobal();
+  saveSubjects();
+  renderSubjectManager();
+}
+
+/**
+ * Hiện form thêm môn
+ */
+function showAddSubjectForm() {
+  document.getElementById('subjectEditId').value = '';
+  document.getElementById('subjectFormName').value = '';
+  document.getElementById('subjectFormIcon').value = '📚';
+  document.getElementById('subjectFormColor').value = SUBJECT_COLOR_OPTIONS[appState.subjects.length % SUBJECT_COLOR_OPTIONS.length];
+  document.getElementById('subjectFormTitle').textContent = '➕ Thêm môn học mới';
+  document.getElementById('subjectFormSubmitBtn').innerHTML = '<i class="fas fa-check"></i> Thêm';
+  document.getElementById('subjectFormWrapper').style.display = 'block';
+
+  renderIconPicker('');
+  renderColorPicker('');
+
+  setTimeout(() => document.getElementById('subjectFormName')?.focus(), 100);
+}
+
+/**
+ * Hiện form sửa môn (pre-fill data)
+ */
+function startEditSubject(subjectId) {
+  const s = appState.subjects.find(x => x.id === subjectId);
+  if (!s) return;
+
+  document.getElementById('subjectEditId').value = s.id;
+  document.getElementById('subjectFormName').value = s.name;
+  document.getElementById('subjectFormIcon').value = s.icon;
+  document.getElementById('subjectFormColor').value = s.color;
+  document.getElementById('subjectFormTitle').textContent = '✏️ Sửa môn: ' + s.icon + ' ' + s.name;
+  document.getElementById('subjectFormSubmitBtn').innerHTML = '<i class="fas fa-save"></i> Lưu';
+  document.getElementById('subjectFormWrapper').style.display = 'block';
+
+  renderIconPicker(s.icon);
+  renderColorPicker(s.color);
+
+  setTimeout(() => document.getElementById('subjectFormName')?.focus(), 100);
+}
+
+/**
+ * Ẩn form
+ */
+function hideSubjectForm() {
+  document.getElementById('subjectFormWrapper').style.display = 'none';
+}
+
+/**
+ * Submit form (thêm hoặc sửa)
+ */
+function submitSubjectForm() {
+  const editId = document.getElementById('subjectEditId').value;
+  const name = document.getElementById('subjectFormName').value;
+  const icon = document.getElementById('subjectFormIcon').value || '📚';
+  const color = document.getElementById('subjectFormColor').value || '#6366f1';
+
+  if (!name || !name.trim()) {
+    showToast('❌ Vui lòng nhập tên môn học!', 'error');
+    document.getElementById('subjectFormName')?.focus();
+    return;
+  }
+
+  let success;
+  if (editId) {
+    // Sửa
+    success = editSubject(editId, name, color, icon);
+  } else {
+    // Thêm mới
+    success = addSubject(name, color, icon);
+  }
+
+  if (success) {
+    hideSubjectForm();
+    renderSubjectManager();
+    renderRevenueTable();  // Cập nhật bảng doanh thu
+  }
+}
+
+/**
+ * Xóa môn từ UI (wrapper cho removeSubject)
+ */
+function removeSubjectUI(subjectId) {
+  if (removeSubject(subjectId)) {
+    renderSubjectManager();
+    renderRevenueTable();
+  }
+}
+
+/**
+ * Render Icon picker
+ */
+function renderIconPicker(selectedIcon) {
+  const container = document.getElementById('subjectIconPicker');
+  if (!container) return;
+
+  let html = '';
+  SUBJECT_ICON_OPTIONS.forEach(icon => {
+    const isSelected = icon === selectedIcon;
+    html += `<button type="button"
+      style="width:30px;height:30px;border-radius:6px;border:2px solid ${isSelected ? 'var(--primary)' : 'var(--gray-200)'};
+             background:${isSelected ? 'var(--primary-light)' : 'white'};cursor:pointer;font-size:16px;
+             display:flex;align-items:center;justify-content:center;transition:all 0.15s;"
+      onclick="selectIcon('${icon}')" title="${icon}">
+      ${icon}
+    </button>`;
+  });
+  container.innerHTML = html;
+}
+
+function selectIcon(icon) {
+  document.getElementById('subjectFormIcon').value = icon;
+  renderIconPicker(icon);
+}
+
+/**
+ * Render Color picker
+ */
+function renderColorPicker(selectedColor) {
+  const container = document.getElementById('subjectColorPicker');
+  if (!container) return;
+
+  let html = '';
+  SUBJECT_COLOR_OPTIONS.forEach(color => {
+    const isSelected = color === selectedColor;
+    html += `<button type="button"
+      style="width:24px;height:24px;border-radius:50%;border:3px solid ${isSelected ? 'var(--gray-800)' : 'transparent'};
+             background:${color};cursor:pointer;transition:all 0.15s;
+             box-shadow:${isSelected ? '0 0 0 2px white, 0 0 0 4px ' + color : 'none'};"
+      onclick="selectColor('${color}')" title="${color}">
+    </button>`;
+  });
+
+  // Custom color input
+  html += `<div style="display:flex;align-items:center;gap:4px;margin-left:4px;">
+    <input type="color" id="subjectCustomColor"
+           value="${selectedColor || '#6366f1'}"
+           style="width:24px;height:24px;border:none;cursor:pointer;border-radius:50%;padding:0;"
+           onchange="selectColor(this.value)">
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+function selectColor(color) {
+  document.getElementById('subjectFormColor').value = color;
+  renderColorPicker(color);
+}
 
 // Ngưỡng benchmark ngành giáo dục kỹ năng thiếu nhi VN
 const BENCHMARKS = {
@@ -2320,6 +2837,8 @@ const BENCHMARKS = {
 // STATE TRUNG TÂM — toàn bộ dữ liệu app
 // ============================================================
 let appState = {
+  // Dynamic Subjects (T01)
+  subjects: JSON.parse(JSON.stringify(DEFAULT_SUBJECTS)),
   centerInfo: {
     name: 'Trung tâm Năng khiếu SkillUp',
     address: '45 Lê Văn Lương, Quận Cầu Giấy, Hà Nội',
@@ -2361,79 +2880,63 @@ let appState = {
 // DỮ LIỆU MẪU — 3 tháng điển hình Hà Nội
 // ============================================================
 function loadSampleData() {
-  // Tháng mẫu: T9/2024, T10/2024, T11/2024
-  const sampleMonths = ['2024-09', '2024-10', '2024-11'];
+    // Tháng mẫu: T9/2024, T10/2024, T11/2024
 
-  // Dữ liệu học sinh & học phí mẫu
-  const sampleRevenue = [
-    // Tháng 9 — mới khai trương, học sinh ít
-    {
-      month: '2024-09',
-      chess:     { students: 12, fee: 650000 },
-      art:       { students: 18, fee: 700000 },
-      preschool: { students: 22, fee: 1200000 },
-      writing:   { students: 15, fee: 500000 },
-      math:      { students: 20, fee: 750000 },
-      dance:     { students: 10, fee: 600000 },
-      enrollment: 2500000,  // Phí nhập học
-      events: 0,
-    },
-    // Tháng 10 — tăng trưởng
-    {
-      month: '2024-10',
-      chess:     { students: 18, fee: 650000 },
-      art:       { students: 24, fee: 700000 },
-      preschool: { students: 30, fee: 1200000 },
-      writing:   { students: 20, fee: 500000 },
-      math:      { students: 28, fee: 750000 },
-      dance:     { students: 16, fee: 600000 },
-      enrollment: 3500000,
-      events: 5000000,  // Triển lãm tranh T10
-    },
-    // Tháng 11 — ổn định tốt
-    {
-      month: '2024-11',
-      chess:     { students: 22, fee: 650000 },
-      art:       { students: 28, fee: 700000 },
-      preschool: { students: 35, fee: 1200000 },
-      writing:   { students: 24, fee: 500000 },
-      math:      { students: 32, fee: 750000 },
-      dance:     { students: 20, fee: 600000 },
-      enrollment: 1500000,
-      events: 0,
-    },
-  ];
+    // Dữ liệu học sinh & học phí mẫu
+    const sampleRevenue = [
+        // Tháng 9 — mới khai trương, học sinh ít
+        { month: '2024-09',
+          chess:     { students: 12, fee: 650000 },
+          art:       { students: 18, fee: 700000 },
+          preschool: { students: 22, fee: 1200000 },
+          writing:   { students: 15, fee: 500000 },
+          math:      { students: 20, fee: 750000 },
+          dance:     { students: 10, fee: 600000 },
+          enrollment: 2500000,
+          events: 0,
+        },
+        // Tháng 10 — tăng trưởng
+        { month: '2024-10',
+          chess:     { students: 18, fee: 650000 },
+          art:       { students: 24, fee: 700000 },
+          preschool: { students: 30, fee: 1200000 },
+          writing:   { students: 20, fee: 500000 },
+          math:      { students: 28, fee: 750000 },
+          dance:     { students: 16, fee: 600000 },
+          enrollment: 3500000,
+          events: 5000000,
+        },
+        // Tháng 11 — ổn định tốt
+        { month: '2024-11',
+          chess:     { students: 22, fee: 650000 },
+          art:       { students: 28, fee: 700000 },
+          preschool: { students: 35, fee: 1200000 },
+          writing:   { students: 24, fee: 500000 },
+          math:      { students: 32, fee: 750000 },
+          dance:     { students: 20, fee: 600000 },
+          enrollment: 1500000,
+          events: 0,
+        },
+    ];
 
-  // Dữ liệu chi phí biến đổi mẫu
-  const sampleCosts = [
-    {
-      month: '2024-09',
-      teacherBonus: 8500000,
-      materials: 5200000,
-      marketing: 12000000,  // Chi mạnh tháng đầu
-      events: 0,
-      other: 2000000,
-    },
-    {
-      month: '2024-10',
-      teacherBonus: 11000000,
-      materials: 6800000,
-      marketing: 8000000,
-      events: 8000000,  // Chi phí triển lãm
-      other: 1500000,
-    },
-    {
-      month: '2024-11',
-      teacherBonus: 13500000,
-      materials: 7500000,
-      marketing: 6000000,
-      events: 0,
-      other: 1800000,
-    },
-  ];
+    // Đảm bảo mỗi tháng có data cho TẤT CẢ subjects hiện tại (kể cả dynamic)
+    sampleRevenue.forEach(rev => {
+        appState.subjects.forEach(s => {
+            if (!rev[s.id]) {
+                rev[s.id] = { students: 0, fee: 700000 };
+            }
+        });
+    });
 
-  appState.revenue = sampleRevenue;
-  appState.costs   = sampleCosts;
+    // Dữ liệu chi phí biến đổi mẫu
+    const sampleCosts = [
+        { month: '2024-09', teacherBonus: 8500000,  materials: 5200000, marketing: 12000000, events: 0,       other: 2000000, },
+        { month: '2024-10', teacherBonus: 11000000, materials: 6800000, marketing: 8000000,  events: 8000000, other: 1500000, },
+        { month: '2024-11', teacherBonus: 13500000, materials: 7500000, marketing: 6000000,  events: 0,       other: 1800000, },
+    ];
+
+    appState.revenue = sampleRevenue;
+    appState.costs = sampleCosts;
 }
 
 // ============================================================
@@ -3085,9 +3588,10 @@ function removeLastMonthCost() {
 }
 
 function renderInputForms() {
-  renderCenterInfoForm();
-  renderRevenueTable();
-  renderCostsTable();
+    renderCenterInfoForm();
+    renderSubjectManager();  // T01: Render UI quản lý môn học
+    renderRevenueTable();
+    renderCostsTable();
 }
 
 // ============================================================
@@ -3688,13 +4192,14 @@ function showToast(msg, type = 'default', duration = 3000) {
 // SAVE / LOAD / EXPORT / IMPORT
 // ============================================================
 function saveData() {
-  readCenterInfoForm();
-  localStorage.setItem('skillup_data', JSON.stringify({
-    centerInfo: appState.centerInfo,
-    revenue:    appState.revenue,
-    costs:      appState.costs,
-  }));
-  showToast('Đã lưu dữ liệu thành công!', 'success');
+    readCenterInfoForm();
+    localStorage.setItem('skillup_data', JSON.stringify({
+        centerInfo: appState.centerInfo,
+        revenue: appState.revenue,
+        costs: appState.costs,
+    }));
+    saveSubjects();  // T01: Lưu danh sách môn học
+    showToast('✅ Đã lưu dữ liệu thành công!', 'success');
 }
 
 function loadData() {
@@ -3717,12 +4222,13 @@ function loadData() {
 
 function exportJSON() {
   readCenterInfoForm();
-  const blob = new Blob([JSON.stringify({
-    centerInfo: appState.centerInfo,
-    revenue:    appState.revenue,
-    costs:      appState.costs,
-    exportedAt: new Date().toISOString(),
-  }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({
+        subjects: appState.subjects,  // T01: Export cả danh sách môn
+        centerInfo: appState.centerInfo,
+        revenue: appState.revenue,
+        costs: appState.costs,
+        exportedAt: new Date().toISOString(),
+    }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -3738,10 +4244,18 @@ function importJSON(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-      const data = JSON.parse(e.target.result);
-      appState.centerInfo = data.centerInfo || appState.centerInfo;
-      appState.revenue    = data.revenue    || [];
-      appState.costs      = data.costs      || [];
+            const data = JSON.parse(e.target.result);
+
+            // T01: Import subjects nếu file có
+            if (data.subjects && Array.isArray(data.subjects) && data.subjects.length > 0) {
+                appState.subjects = data.subjects;
+                syncSubjectsGlobal();
+                saveSubjects();
+            }
+
+            appState.centerInfo = data.centerInfo || appState.centerInfo;
+            appState.revenue = data.revenue || [];
+            appState.costs = data.costs || [];
       saveData();
       renderInputForms();
       renderDashboard();
@@ -3755,13 +4269,16 @@ function importJSON(event) {
 }
 
 function confirmReset() {
-  if (confirm('⚠️ Xóa toàn bộ dữ liệu? Hành động này không thể hoàn tác!')) {
-    localStorage.removeItem('skillup_data');
-    loadSampleData();
-    renderDashboard();
-    renderInputForms();
-    showToast('Đã đặt lại dữ liệu mẫu.', 'warning');
-  }
+    if (confirm('⚠️ Xóa toàn bộ dữ liệu? Hành động này không thể hoàn tác!')) {
+        localStorage.removeItem('skillup_data');
+        localStorage.removeItem('skillup_subjects');  // T01: Reset cả subjects
+        appState.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+        syncSubjectsGlobal();
+        loadSampleData();
+        renderDashboard();
+        renderInputForms();
+        showToast('🗑️ Đã đặt lại dữ liệu mẫu.', 'warning');
+    }
 }
 
 // ============================================================
