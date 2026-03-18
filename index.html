@@ -8253,76 +8253,109 @@ function patchHatCardExportButtons() {
 // EXPORT DASHBOARD → HTML
 // ============================================================
 function exportDashboardHTML() {
-  // Chụp nội dung dashboard hiện tại
-  const kpiHTML     = document.getElementById('kpiGrid')?.outerHTML      || '';
-  const alertsHTML  = document.getElementById('smartAlerts')?.outerHTML  || '';
-  const centerName  = appState.centerInfo.name || 'SkillUp';
-  const exportDate  = new Date().toLocaleString('vi-VN');
-  const kpi         = calcCurrentKPIs();
+    const centerName = appState.centerInfo.name || 'SkillUp';
+    const exportDate = new Date().toLocaleString('vi-VN');
+    const kpi = calcCurrentKPIs();
+    const lastMonth = appState.revenue.length > 0 ? fmtMonth(appState.revenue[appState.revenue.length - 1].month) : '';
 
-  // Tạo HTML tự chứa với CSS inline
-  const html = `<!DOCTYPE html>
+    const html = `<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard — ${centerName}</title>
+<title>Dashboard — ${escapeHtml(centerName)}</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',sans-serif;background:#f9fafb;color:#1f2937;padding:24px;font-size:14px}
-  h1{font-size:22px;font-weight:800;color:#1a56db;margin-bottom:4px}
-  .meta{color:#6b7280;font-size:13px;margin-bottom:24px}
-  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
-  .kpi-card{background:white;border-radius:10px;padding:16px;border:1px solid #e5e7eb;box-shadow:0 1px 3px rgba(0,0,0,0.08);position:relative;overflow:hidden}
-  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kpi-color,#1a56db)}
-  .kpi-card.good{--kpi-color:#10b981}.kpi-card.warning{--kpi-color:#f59e0b}.kpi-card.danger{--kpi-color:#ef4444}.kpi-card.neutral{--kpi-color:#9ca3af}
-  .kpi-label{font-size:11px;color:#6b7280;font-weight:500;margin-bottom:8px}
-  .kpi-value{font-size:20px;font-weight:800;color:#111827;margin-bottom:4px}
-  .kpi-change{font-size:11px;color:#6b7280}
-  .kpi-icon{float:right;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
-  .kpi-card.good .kpi-icon{background:#d1fae5;color:#10b981}
-  .kpi-card.warning .kpi-icon{background:#fef3c7;color:#f59e0b}
-  .kpi-card.danger .kpi-icon{background:#fee2e2;color:#ef4444}
-  .kpi-card.neutral .kpi-icon{background:#e8f0fe;color:#1a56db}
-  .alert{padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
-  .alert-success{background:#d1fae5;border-left:4px solid #10b981;color:#064e3b}
-  .alert-danger{background:#fee2e2;border-left:4px solid #ef4444;color:#7f1d1d}
-  .alert-warning{background:#fef3c7;border-left:4px solid #f59e0b;color:#78350f}
-  .section-title{font-size:15px;font-weight:700;color:#374151;margin:20px 0 10px;border-bottom:2px solid #e5e7eb;padding-bottom:6px}
-  table{width:100%;border-collapse:collapse;font-size:12px;background:white;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
-  th{background:#f3f4f6;padding:8px 12px;text-align:left;font-weight:600;color:#374151;border-bottom:1px solid #e5e7eb}
-  td{padding:8px 12px;border-bottom:1px solid #f3f4f6;color:#4b5563}
-  .positive{color:#10b981;font-weight:600}.negative{color:#ef4444;font-weight:600}
-  .text-right{text-align:right}
-  footer{margin-top:32px;padding-top:12px;border-top:1px solid #e5e7eb;font-size:11px;color:#9ca3af;text-align:center}
-  @media(max-width:600px){.kpi-grid{grid-template-columns:1fr 1fr}}
-  .tooltip-text,.tooltip-icon{display:none}
-  .badge{display:inline-flex;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
-  .badge-success{background:#d1fae5;color:#10b981}.badge-warning{background:#fef3c7;color:#92400e}.badge-danger{background:#fee2e2;color:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1f2937;padding:0;min-height:100vh}
+
+/* Header */
+.report-header{background:linear-gradient(135deg,#1a56db 0%,#0ea5e9 100%);color:white;padding:32px 40px;position:relative;overflow:hidden}
+.report-header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,0.08);border-radius:50%}
+.report-header::after{content:'';position:absolute;bottom:-40px;left:30%;width:150px;height:150px;background:rgba(255,255,255,0.05);border-radius:50%}
+.report-header h1{font-size:26px;font-weight:800;margin-bottom:6px;position:relative;z-index:1}
+.report-header .meta{font-size:13px;opacity:0.85;position:relative;z-index:1}
+
+/* Container */
+.container{max-width:1200px;margin:0 auto;padding:28px 32px}
+
+/* KPI Grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi-card{background:white;border-radius:12px;padding:18px 20px;border:1px solid #e5e7eb;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,#1a56db)}
+.kpi-card .label{font-size:11.5px;color:#6b7280;font-weight:500;margin-bottom:8px}
+.kpi-card .value{font-size:22px;font-weight:800;color:#111827;margin-bottom:4px}
+.kpi-card .sub{font-size:11px;font-weight:600}
+
+/* Tables */
+.section-title{font-size:16px;font-weight:700;color:#1a56db;margin:24px 0 12px;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid #e5e7eb}
+.card{background:white;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#f8fafc;padding:10px 14px;text-align:left;font-weight:600;color:#374151;border-bottom:2px solid #e5e7eb;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid #f3f4f6;color:#4b5563}
+.text-right{text-align:right}
+.positive{color:#10b981;font-weight:600} .negative{color:#ef4444;font-weight:600}
+.font-bold{font-weight:700}
+
+/* Subject tag */
+.subject-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600}
+
+/* Footer */
+footer{margin-top:40px;padding:20px 0;border-top:1px solid #e5e7eb;text-align:center;font-size:11px;color:#9ca3af}
+footer a{color:#6b7280;text-decoration:none}
+
+/* Print */
+@media print{body{padding:0}.report-header{padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact} .container{padding:16px}}
+@media(max-width:768px){.kpi-grid{grid-template-columns:repeat(2,1fr)} .container{padding:16px}}
+
+.tooltip-text,.tooltip-icon{display:none}
 </style>
 </head>
 <body>
-<h1>📊 Dashboard Tài chính — ${escapeHtml(centerName)}</h1>
-<div class="meta">Xuất lúc: ${exportDate} | Tháng gần nhất: ${appState.revenue.length > 0 ? fmtMonth(appState.revenue[appState.revenue.length-1].month) : '—'}</div>
 
-${alertsHTML}
+<div class="report-header">
+    <h1>📊 Dashboard Tài chính — ${escapeHtml(centerName)}</h1>
+    <div class="meta">Xuất lúc: ${exportDate} · Tháng gần nhất: ${lastMonth} · ${appState.revenue.length} tháng dữ liệu</div>
+</div>
 
-<div class="section-title">KPI Tổng quan</div>
-<div class="kpi-grid">${buildKPIHTMLForExport()}</div>
+<div class="container">
 
-<div class="section-title">Doanh thu & Lợi nhuận theo tháng</div>
+<div class="section-title"><i class="fas fa-tachometer-alt"></i> Chỉ số KPI chính</div>
+<div class="kpi-grid">
+${kpi ? `
+    <div class="kpi-card" style="--c:#10b981"><div class="label">Doanh thu tháng</div><div class="value">${fmtVND(kpi.revenue)}</div><div class="sub" style="color:#10b981;">Tổng doanh thu</div></div>
+    <div class="kpi-card" style="--c:${kpi.netProfit >= 0 ? '#10b981' : '#ef4444'}"><div class="label">Lợi nhuận ròng</div><div class="value">${fmtVND(kpi.netProfit)}</div><div class="sub" style="color:${kpi.netMargin >= 15 ? '#10b981' : kpi.netMargin >= 5 ? '#f59e0b' : '#ef4444'};">Biên: ${fmtPct(kpi.netMargin)}</div></div>
+    <div class="kpi-card" style="--c:#0ea5e9"><div class="label">Tổng học sinh</div><div class="value">${kpi.totalStudents} em</div><div class="sub" style="color:#0ea5e9;">Sức chứa: ${kpi.maxCapacity}</div></div>
+    <div class="kpi-card" style="--c:#f59e0b"><div class="label">Điểm hòa vốn</div><div class="value">${kpi.breakEvenStudents} HS</div><div class="sub" style="color:${kpi.totalStudents >= kpi.breakEvenStudents ? '#10b981' : '#ef4444'};">${kpi.totalStudents >= kpi.breakEvenStudents ? '✅ Đã đạt' : '⚠️ Chưa đạt'}</div></div>
+    <div class="kpi-card" style="--c:#8b5cf6"><div class="label">ARPU (DT/HS)</div><div class="value">${fmtVND(kpi.arpu)}</div><div class="sub" style="color:#8b5cf6;">/học sinh/tháng</div></div>
+    <div class="kpi-card" style="--c:${kpi.occupancyRate >= 75 ? '#10b981' : '#f59e0b'}"><div class="label">Tỉ lệ lớp đầy</div><div class="value">${fmtPct(kpi.occupancyRate)}</div><div class="sub" style="color:var(--gray-500);">${kpi.totalStudents}/${kpi.maxCapacity} chỗ</div></div>
+    <div class="kpi-card" style="--c:#ec4899"><div class="label">ROI tích lũy</div><div class="value">${fmtPct(kpi.roi)}</div><div class="sub" style="color:#64748b;">Lời/lỗ: ${fmtVND(calcCumulativeProfit())}</div></div>
+    <div class="kpi-card" style="--c:#64748b"><div class="label">Hoàn vốn</div><div class="value">${kpi.paybackMonths ? kpi.paybackMonths + ' tháng' : '—'}</div><div class="sub" style="color:#64748b;">${kpi.paybackMonths ? '~' + (kpi.paybackMonths / 12).toFixed(1) + ' năm' : ''}</div></div>
+` : '<div style="grid-column:1/-1;" class="info-box">Chưa có dữ liệu</div>'}
+</div>
+
+<div class="section-title"><i class="fas fa-table"></i> Doanh thu & Lợi nhuận theo tháng</div>
+<div class="card">
 ${buildMonthlyTableHTML()}
+</div>
 
-<div class="section-title">Chi tiết Học sinh từng môn (Tháng gần nhất)</div>
+<div class="section-title"><i class="fas fa-graduation-cap"></i> Chi tiết học sinh từng môn (Tháng gần nhất)</div>
+<div class="card">
 ${buildSubjectTableHTML()}
+</div>
 
-<footer>SkillUp Finance — Xuất tự động | Dữ liệu chỉ mang tính tham khảo nội bộ</footer>
+</div>
+
+<footer>
+    <strong>SkillUp Finance</strong> — Hệ thống Quản lý Tài chính Thông minh<br>
+    Dữ liệu chỉ mang tính tham khảo nội bộ · Xuất tự động lúc ${exportDate}
+</footer>
+
 </body></html>`;
 
-  downloadFile(html, `SkillUp_Dashboard_${dateSlug()}.html`, 'text/html');
-  showToast('✅ Đã xuất Dashboard.html!', 'success');
+    downloadFile(html, `SkillUp_Dashboard_${dateSlug()}.html`, 'text/html');
+    showToast('✅ Đã xuất Dashboard.html!', 'success');
 }
 
 // ============================================================
@@ -8411,49 +8444,89 @@ function exportReportsHTML() {
 // ============================================================
 
 /* Xuất 1 chuyên gia → .md */
+/* Xuất 1 chuyên gia .md — Format chuyên nghiệp (T08) */
 function exportSingleHatMD(hatId) {
-  const hat    = HAT_CONFIGS.find(h => h.id === hatId);
-  const mdEl   = document.getElementById(`md-${hatId}`);
-  if (!hat || !mdEl) { showToast('Chưa có kết quả để xuất!', 'warning'); return; }
+    const hat = HAT_CONFIGS.find(h => h.id === hatId);
+    const mdEl = document.getElementById(`md-${hatId}`);
+    if (!hat || !mdEl || !mdEl.textContent.trim()) {
+        showToast('Chưa có kết quả để xuất!', 'warning');
+        return;
+    }
 
-  const rawText = mdEl.innerText || mdEl.textContent;
-  const kpi     = calcCurrentKPIs();
-  const content = `# ${hat.emoji} ${hat.label} — ${hat.role}
-> Trung tâm: ${appState.centerInfo.name || 'SkillUp'} | Xuất: ${new Date().toLocaleString('vi-VN')}
-> AI Provider: ${appState.aiSettings.provider} | Tháng phân tích: ${appState.revenue.length > 0 ? fmtMonth(appState.revenue[appState.revenue.length-1].month) : '—'}
+    const centerName = appState.centerInfo.name || 'SkillUp';
+    const metaEl = document.getElementById(`resultMeta-${hatId}`);
+    const metaText = metaEl?.innerText || '';
+    const lastMonth = appState.revenue.length > 0 ? fmtMonth(appState.revenue[appState.revenue.length - 1].month) : '';
+
+    const content = `# ${hat.emoji} ${hat.label} — ${hat.role}
+
+> **Trung tâm:** ${centerName}  
+> **Ngày xuất:** ${new Date().toLocaleString('vi-VN')}  
+> **Tháng phân tích:** ${lastMonth}  
+> **${metaText}**
 
 ---
 
-${rawText}
+${(mdEl.innerText || mdEl.textContent).trim()}
 
 ---
-*Xuất bởi SkillUp Finance — ${new Date().toLocaleString('vi-VN')}*`;
 
-  downloadFile(content, `SkillUp_AI_${hat.id}_${dateSlug()}.md`, 'text/markdown');
-  showToast(`✅ Đã xuất ${hat.label}.md!`, 'success');
+*📄 Xuất bởi SkillUp Finance · ${new Date().toLocaleString('vi-VN')}*
+`;
+
+    downloadFile(content, `SkillUp_AI_${hat.id}_${dateSlug()}.md`, 'text/markdown');
+    showToast(`✅ Đã xuất ${hat.label}.md!`, 'success');
 }
 
 /* Xuất tất cả 6 chuyên gia → 1 file .md */
+/* Xuất tất cả 6 chuyên gia 1 file .md — Format chuyên nghiệp (T08) */
 function exportAllHatsMD() {
-  let content = `# 🧠 Phân tích AI 6 Mũ Tư duy — ${appState.centerInfo.name || 'SkillUp'}
-> Xuất: ${new Date().toLocaleString('vi-VN')} | ${appState.revenue.length} tháng dữ liệu
+    const centerName = appState.centerInfo.name || 'SkillUp';
+    const kpi = calcCurrentKPIs();
+    const lastMonth = appState.revenue.length > 0 ? fmtMonth(appState.revenue[appState.revenue.length - 1].month) : '';
 
----
+    let content = `# 🧠 Phân tích AI — 6 Mũ Tư duy\n## ${centerName}\n\n`;
+    content += `> **Ngày xuất:** ${new Date().toLocaleString('vi-VN')}  \n`;
+    content += `> **Tháng phân tích:** ${lastMonth} · ${appState.revenue.length} tháng dữ liệu  \n`;
+    content += `> **AI Provider:** ${appState.aiSettings.provider}  \n\n`;
 
-`;
-  let hasAny = false;
-  HAT_CONFIGS.forEach(hat => {
-    const mdEl = document.getElementById(`md-${hat.id}`);
-    if (!mdEl || !mdEl.textContent.trim()) return;
-    hasAny = true;
-    content += `## ${hat.emoji} ${hat.label} — ${hat.role}\n\n`;
-    content += mdEl.innerText || mdEl.textContent;
-    content += '\n\n---\n\n';
-  });
+    if (kpi) {
+        content += `### 📊 Tóm tắt KPI\n\n`;
+        content += `| Chỉ số | Giá trị |\n|---|---|\n`;
+        content += `| Doanh thu | ${fmtVNDFull(kpi.revenue)} |\n`;
+        content += `| Lợi nhuận ròng | ${fmtVNDFull(kpi.netProfit)} (${fmtPct(kpi.netMargin)}) |\n`;
+        content += `| Tổng học sinh | ${kpi.totalStudents} / ${kpi.maxCapacity} |\n`;
+        content += `| Break-even | ${kpi.breakEvenStudents} HS |\n`;
+        content += `| Tỉ lệ lớp đầy | ${fmtPct(kpi.occupancyRate)} |\n`;
+        content += `| ROI tích lũy | ${fmtPct(kpi.roi)} |\n\n`;
+    }
 
-  if (!hasAny) { showToast('Chưa có kết quả AI nào để xuất!', 'warning'); return; }
-  downloadFile(content, `SkillUp_AI_6Mu_${dateSlug()}.md`, 'text/markdown');
-  showToast('✅ Đã xuất tất cả kết quả AI.md!', 'success');
+    content += `---\n\n`;
+
+    let hasAny = false;
+    HAT_CONFIGS.forEach(hat => {
+        const mdEl = document.getElementById(`md-${hat.id}`);
+        if (!mdEl || !mdEl.textContent.trim()) return;
+        hasAny = true;
+
+        const metaEl = document.getElementById(`resultMeta-${hat.id}`);
+        const metaText = metaEl?.innerText || '';
+
+        content += `## ${hat.emoji} ${hat.label} — ${hat.role}\n\n`;
+        content += `> ${metaText}\n\n`;
+        content += (mdEl.innerText || mdEl.textContent).trim();
+        content += '\n\n---\n\n';
+    });
+
+    if (!hasAny) {
+        showToast('Chưa có kết quả AI nào để xuất!', 'warning');
+        return;
+    }
+
+    content += `\n\n---\n\n*📄 Xuất bởi SkillUp Finance · ${new Date().toLocaleString('vi-VN')}*\n`;
+
+    downloadFile(content, `SkillUp_AI_6Mu_${dateSlug()}.md`, 'text/markdown');
+    showToast('✅ Đã xuất tất cả AI kết quả.md!', 'success');
 }
 
 /* Xuất 1 chuyên gia → .html */
@@ -8512,66 +8585,85 @@ function exportAllHatsHTML() {
 }
 
 /* Template HTML cho export AI */
+/* Template HTML cho export AI — Dark theme chuyên nghiệp (T08) */
 function buildAIExportHTML(title, bodyContent, meta) {
-  return `<!DOCTYPE html>
+    return `<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',sans-serif;background:#0f172a;color:#e2e8f0;padding:0;min-height:100vh}
-  .top-bar{background:linear-gradient(135deg,#1e1b4b,#312e81,#4c1d95);padding:24px 32px;color:white}
-  .top-bar h1{font-size:22px;font-weight:800;margin-bottom:6px}
-  .top-bar .meta{font-size:12px;opacity:0.7}
-  .container{max-width:900px;margin:0 auto;padding:24px}
-  .hat-section{background:#1e293b;border-radius:12px;margin-bottom:20px;overflow:hidden;border:1px solid #334155}
-  .hat-header-export{display:flex;align-items:center;gap:14px;padding:16px 20px;
-    background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:1px solid #334155}
-  .hat-emoji{font-size:28px;flex-shrink:0}
-  .hat-title-export{font-size:16px;font-weight:700;color:white}
-  .hat-role-export{font-size:12px;color:#94a3b8;margin-top:2px}
-  .hat-meta{margin-left:auto;font-size:11px;color:#64748b;text-align:right}
-  .hat-body{padding:20px 24px;line-height:1.8;color:#cbd5e1}
-  /* Markdown styles */
-  .markdown-body h1{font-size:20px;font-weight:700;color:white;margin:16px 0 8px}
-  .markdown-body h2{font-size:17px;font-weight:700;color:#93c5fd;margin:14px 0 7px;
-    border-bottom:1px solid #1e3a5f;padding-bottom:5px}
-  .markdown-body h3{font-size:14px;font-weight:600;color:#7dd3fc;margin:12px 0 5px}
-  .markdown-body p{margin-bottom:9px;color:#cbd5e1}
-  .markdown-body ul,ol{padding-left:20px;margin-bottom:9px}
-  .markdown-body li{margin-bottom:4px;color:#cbd5e1}
-  .markdown-body strong{font-weight:700;color:white}
-  .markdown-body em{font-style:italic;color:#94a3b8}
-  .markdown-body code{background:#0f172a;padding:1px 6px;border-radius:4px;
-    font-size:12px;color:#7dd3fc;font-family:monospace}
-  .markdown-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
-  .markdown-body th{background:#1e3a5f;padding:7px 10px;font-weight:600;
-    border:1px solid #334155;color:#93c5fd;text-align:left}
-  .markdown-body td{padding:7px 10px;border:1px solid #1e3a5f;color:#cbd5e1}
-  .markdown-body blockquote{border-left:3px solid #4c1d95;padding-left:12px;
-    color:#94a3b8;margin:8px 0;font-style:italic}
-  .markdown-body hr{border:none;border-top:1px solid #334155;margin:14px 0}
-  footer{text-align:center;padding:20px;color:#475569;font-size:11px;border-top:1px solid #1e293b}
-  @media(max-width:600px){
-    .container{padding:14px}
-    .hat-header-export{flex-wrap:wrap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0a0f1a;color:#e2e8f0;min-height:100vh}
+
+/* Header */
+.top-bar{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 40%,#4c1d95 100%);padding:32px 40px;position:relative;overflow:hidden}
+.top-bar::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,0.04);border-radius:50%}
+.top-bar h1{font-size:24px;font-weight:800;color:white;margin-bottom:8px;position:relative;z-index:1}
+.top-bar .meta{font-size:12px;color:rgba(255,255,255,0.6);position:relative;z-index:1;line-height:1.6}
+
+.container{max-width:900px;margin:0 auto;padding:28px 24px}
+
+/* Hat Section */
+.hat-section{background:linear-gradient(180deg,#111827,#0f172a);border-radius:16px;margin-bottom:24px;overflow:hidden;border:1px solid #1e293b;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.hat-header-export{display:flex;align-items:center;gap:16px;padding:20px 24px;background:linear-gradient(135deg,rgba(30,41,59,0.8),rgba(15,23,42,0.9));border-bottom:1px solid #1e293b}
+.hat-emoji{font-size:32px;flex-shrink:0}
+.hat-title-export{font-size:18px;font-weight:700;color:white}
+.hat-role-export{font-size:12px;color:#94a3b8;margin-top:3px}
+.hat-meta{margin-left:auto;font-size:11px;color:#475569;text-align:right}
+.hat-body{padding:24px 28px;line-height:1.85;color:#cbd5e1}
+
+/* Markdown */
+.markdown-body h1{font-size:22px;font-weight:800;color:white;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid #1e3a5f}
+.markdown-body h2{font-size:18px;font-weight:700;color:#93c5fd;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid rgba(147,197,253,0.2)}
+.markdown-body h3{font-size:15px;font-weight:600;color:#7dd3fc;margin:14px 0 6px}
+.markdown-body p{margin-bottom:10px;color:#cbd5e1}
+.markdown-body ul,.markdown-body ol{padding-left:22px;margin-bottom:10px}
+.markdown-body li{margin-bottom:5px;color:#cbd5e1}
+.markdown-body strong{font-weight:700;color:white}
+.markdown-body em{font-style:italic;color:#94a3b8}
+.markdown-body code{background:rgba(30,58,138,0.4);padding:2px 7px;border-radius:5px;font-size:12px;color:#7dd3fc;font-family:'SF Mono',Monaco,monospace}
+.markdown-body pre{background:#0f172a;padding:14px;border-radius:8px;overflow-x:auto;margin:10px 0;border:1px solid #1e293b}
+.markdown-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+.markdown-body th{background:rgba(30,58,138,0.5);padding:9px 12px;font-weight:600;border:1px solid #1e3a5f;color:#93c5fd;text-align:left}
+.markdown-body td{padding:9px 12px;border:1px solid #1e293b;color:#cbd5e1}
+.markdown-body tr:nth-child(even) td{background:rgba(15,23,42,0.5)}
+.markdown-body blockquote{border-left:3px solid #7c3aed;padding-left:14px;color:#94a3b8;margin:10px 0;font-style:italic}
+.markdown-body hr{border:none;border-top:1px solid #1e293b;margin:16px 0}
+
+/* Footer */
+footer{text-align:center;padding:24px;color:#334155;font-size:11px;border-top:1px solid #1e293b;margin-top:20px}
+
+@media(max-width:600px){
+    .container{padding:16px}
+    .top-bar{padding:24px 20px}
+    .hat-header-export{flex-wrap:wrap;gap:10px}
     .hat-meta{margin-left:0;width:100%}
-    .hat-body{padding:14px}
-  }
+    .hat-body{padding:16px 18px}
+}
+@media print{
+    body{background:white;color:#1f2937}
+    .hat-section{background:white;border:1px solid #e5e7eb}
+    .hat-body{color:#374151}
+    .markdown-body h2{color:#1a56db}
+    .markdown-body strong{color:#111827}
+}
 </style>
 </head>
 <body>
 <div class="top-bar">
-  <h1>${title}</h1>
-  <div class="meta">${escapeHtml(meta)}</div>
+    <h1>${title}</h1>
+    <div class="meta">${escapeHtml(meta)}</div>
 </div>
 <div class="container">
-  ${bodyContent}
+    ${bodyContent}
 </div>
-<footer>SkillUp Finance — AI Analysis Export | Dữ liệu chỉ mang tính tham khảo nội bộ</footer>
+<footer>
+    <strong>SkillUp Finance</strong> — Hệ thống Phân tích Tài chính Thông minh<br>
+    Kết quả AI chỉ mang tính tham khảo · Dữ liệu nội bộ
+</footer>
 </body></html>`;
 }
 
@@ -8607,242 +8699,576 @@ function patchInputTabExcel() {
   else inputPage.appendChild(bar);
 }
 
-/* Xuất Excel — 3 sheet: CenterInfo, Revenue, Costs */
+/* Xuất Excel 5 sheet: HuongDan, ThongTinTrungTam, DoanhThu, ChiPhi, TongHopKPI */
 function exportToExcel() {
-  if (typeof XLSX === 'undefined') {
-    showToast('Thư viện Excel chưa tải xong, thử lại sau!', 'warning');
-    return;
-  }
+    if (typeof XLSX === 'undefined') {
+        showToast('Thư viện Excel chưa tải xong, thử lại sau!', 'warning');
+        return;
+    }
 
-  const wb = XLSX.utils.book_new();
+    const wb = XLSX.utils.book_new();
+    const centerName = appState.centerInfo.name || 'SkillUp';
 
-  // ── Sheet 1: Thông tin Trung tâm ──
-  const ci = appState.centerInfo;
-  const centerData = [
-    ['Trường thông tin', 'Giá trị', 'Đơn vị'],
-    ['Tên Trung tâm',        ci.name          || '', ''],
-    ['Địa chỉ',              ci.address        || '', ''],
-    ['Tháng bắt đầu',        ci.startMonth     || '', 'YYYY-MM'],
-    ['Thuê mặt bằng',        ci.rentCost       || 0,  '₫/tháng'],
-    ['Diện tích',            ci.areaM2         || 0,  'm²'],
-    ['Số phòng học',         ci.numRooms       || 0,  'phòng'],
-    ['Sức chứa/phòng',       ci.maxPerRoom     || 0,  'HS/phòng'],
-    ['Điện nước internet',   ci.utilityCost    || 0,  '₫/tháng'],
-    ['Lương GV cơ bản',      ci.baseSalaryCost || 0,  '₫/tháng'],
-    ['Bảo hiểm & Phí DV',    ci.insuranceCost  || 0,  '₫/tháng'],
-    ['Vay ngân hàng',        ci.loanAmount     || 0,  '₫'],
-    ['Lãi suất vay',         ci.loanRate       || 0,  '%/năm'],
-    ['Kỳ hạn vay',           ci.loanTerm       || 0,  'tháng'],
-    ['Tháng bắt đầu vay',    ci.loanStart      || '', 'YYYY-MM'],
-    ['Tổng CAPEX',           ci.capexTotal     || 0,  '₫'],
-    ['Khấu hao CAPEX',       ci.capexTerm      || 0,  'tháng'],
-  ];
-  const ws1 = XLSX.utils.aoa_to_sheet(centerData);
-  ws1['!cols'] = [{ wch: 25 }, { wch: 20 }, { wch: 12 }];
-  XLSX.utils.book_append_sheet(wb, ws1, 'ThongTinTrungTam');
-
-  // ── Sheet 2: Doanh thu & Học sinh ──
-  const revHeaders = ['Tháng'];
-  SUBJECTS.forEach(s => {
-    revHeaders.push(`${s.name} - Số HS`);
-    revHeaders.push(`${s.name} - HP/em (₫)`);
-    revHeaders.push(`${s.name} - Tổng (₫)`);
-  });
-  revHeaders.push('Phí nhập học (₫)', 'Doanh thu sự kiện (₫)', 'Tổng doanh thu (₫)');
-
-  const revRows = [revHeaders];
-  appState.revenue.forEach(rev => {
-    const r   = calcMonthRevenue(rev);
-    const row = [rev.month];
+    // ============================================================
+    // SHEET 0: HƯỚNG DẪN SỬ DỤNG
+    // ============================================================
+    const guideData = [
+        ['═══════════════════════════════════════════════════════════════'],
+        ['📋 HƯỚNG DẪN SỬ DỤNG FILE EXCEL — ' + centerName],
+        ['═══════════════════════════════════════════════════════════════'],
+        [''],
+        ['📅 Ngày xuất:', new Date().toLocaleString('vi-VN')],
+        ['📊 Số tháng dữ liệu:', appState.revenue.length],
+        ['📚 Số môn học:', SUBJECTS.length, '(' + SUBJECTS.map(s => s.name).join(', ') + ')'],
+        [''],
+        ['─────────────────────────────────────────────────────────────'],
+        ['CẤU TRÚC FILE GỒM 5 SHEET:'],
+        ['─────────────────────────────────────────────────────────────'],
+        ['Sheet 1: HuongDan', '', 'Sheet này — hướng dẫn sử dụng'],
+        ['Sheet 2: ThongTinTrungTam', '', 'Thông tin cơ bản (tên, địa chỉ, chi phí cố định, vay)'],
+        ['Sheet 3: DoanhThu_HocSinh', '', 'Doanh thu & học sinh theo từng tháng, từng môn'],
+        ['Sheet 4: ChiPhi_BienDoi', '', 'Chi phí biến đổi theo từng tháng'],
+        ['Sheet 5: TongHop_KPI', '', 'Tổng hợp KPI tính toán tự động (chỉ đọc)'],
+        [''],
+        ['─────────────────────────────────────────────────────────────'],
+        ['QUY TẮC KHI CHỈNH SỬA ĐỂ IMPORT LẠI:'],
+        ['─────────────────────────────────────────────────────────────'],
+        ['⚠️ KHÔNG đổi tên sheet (phải giữ đúng tên gốc)'],
+        ['⚠️ KHÔNG đổi thứ tự hoặc tên cột ở hàng tiêu đề (hàng 1)'],
+        ['⚠️ KHÔNG xóa hàng tiêu đề (hàng 1 của mỗi sheet)'],
+        ['⚠️ KHÔNG nhập giá trị ÂM cho số học sinh hoặc học phí'],
+        ['⚠️ Cột "Tháng" phải đúng định dạng YYYY-MM (VD: 2024-09)'],
+        ['✅ Có thể thêm/xóa hàng tháng trong Sheet DoanhThu & ChiPhi'],
+        ['✅ Có thể thay đổi giá trị số liệu tùy ý'],
+        ['✅ Sheet TongHop_KPI sẽ bị bỏ qua khi import (chỉ để tham khảo)'],
+        [''],
+        ['─────────────────────────────────────────────────────────────'],
+        ['DANH SÁCH MÔN HỌC HIỆN TẠI:'],
+        ['─────────────────────────────────────────────────────────────'],
+        ['ID', 'Tên môn', 'Màu sắc', 'Icon'],
+    ];
     SUBJECTS.forEach(s => {
-      const d = rev[s.id] || { students: 0, fee: 0 };
-      row.push(d.students || 0);
-      row.push(d.fee      || 0);
-      row.push((d.students || 0) * (d.fee || 0));
+        guideData.push([s.id, s.name, s.color, s.icon]);
     });
-    row.push(rev.enrollment || 0);
-    row.push(rev.events     || 0);
-    row.push(r.total);
-    revRows.push(row);
-  });
+    guideData.push(['']);
+    guideData.push(['💡 Khi import: hệ thống sẽ tự động kiểm tra và báo lỗi chi tiết nếu dữ liệu không hợp lệ.']);
 
-  const ws2 = XLSX.utils.aoa_to_sheet(revRows);
-  ws2['!cols'] = [{ wch: 10 }, ...Array(revHeaders.length - 1).fill({ wch: 16 })];
-  XLSX.utils.book_append_sheet(wb, ws2, 'DoanhThu_HocSinh');
+    const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
+    wsGuide['!cols'] = [{ wch: 40 }, { wch: 25 }, { wch: 20 }, { wch: 10 }];
+    XLSX.utils.book_append_sheet(wb, wsGuide, 'HuongDan');
 
-  // ── Sheet 3: Chi phí biến đổi ──
-  const costHeaders = [
-    'Tháng', 'Thưởng GV (₫)', 'Học liệu (₫)',
-    'Marketing (₫)', 'Sự kiện (₫)', 'Chi phí khác (₫)', 'Tổng biến đổi (₫)'
-  ];
+    // ============================================================
+    // SHEET 1: THÔNG TIN TRUNG TÂM
+    // ============================================================
+    const ci = appState.centerInfo;
+    const loan = calcMonthlyLoanPayment(ci.loanAmount, ci.loanRate, ci.loanTerm);
+    const dep = calcMonthlyDepreciation(ci.capexTotal, ci.capexTerm);
 
-  const costRows = [costHeaders];
-  appState.costs.forEach(c => {
-    const totalVar = (c.teacherBonus||0)+(c.materials||0)+(c.marketing||0)+(c.events||0)+(c.other||0);
-    costRows.push([
-      c.month            || '',
-      c.teacherBonus     || 0,
-      c.materials        || 0,
-      c.marketing        || 0,
-      c.events           || 0,
-      c.other            || 0,
-      totalVar,
-    ]);
-  });
+    const centerData = [
+        ['Trường thông tin', 'Giá trị', 'Đơn vị', 'Ghi chú'],
+        ['Tên Trung tâm', ci.name || '', '', ''],
+        ['Địa chỉ', ci.address || '', '', ''],
+        ['Tháng bắt đầu', ci.startMonth || '', 'YYYY-MM', 'VD: 2024-09'],
+        ['Thuê mặt bằng', ci.rentCost || 0, 'đ/tháng', 'Chi phí cố định'],
+        ['Diện tích', ci.areaM2 || 0, 'm²', ''],
+        ['Số phòng học', ci.numRooms || 0, 'phòng', ''],
+        ['Sức chứa/phòng', ci.maxPerRoom || 0, 'HS/phòng', 'Tối đa mỗi phòng'],
+        ['Điện nước internet', ci.utilityCost || 0, 'đ/tháng', 'Chi phí cố định'],
+        ['Lương GV cơ bản', ci.baseSalaryCost || 0, 'đ/tháng', 'Tổng tất cả GV'],
+        ['Bảo hiểm & Phí DV', ci.insuranceCost || 0, 'đ/tháng', ''],
+        ['Vay ngân hàng', ci.loanAmount || 0, 'đ', 'Tổng tiền vay'],
+        ['Lãi suất vay', ci.loanRate || 0, '%/năm', ''],
+        ['Kỳ hạn vay', ci.loanTerm || 0, 'tháng', ''],
+        ['Tháng bắt đầu vay', ci.loanStart || '', 'YYYY-MM', ''],
+        ['Tổng CAPEX', ci.capexTotal || 0, 'đ', 'Chi phí đầu tư ban đầu'],
+        ['Khấu hao CAPEX', ci.capexTerm || 0, 'tháng', 'Thời gian phân bổ'],
+        ['', '', '', ''],
+        ['--- GIÁ TRỊ TÍNH TOÁN (chỉ đọc) ---', '', '', ''],
+        ['Trả nợ hàng tháng', loan.total || 0, 'đ/tháng', 'Gốc + Lãi annuity'],
+        ['Khấu hao hàng tháng', dep, 'đ/tháng', 'CAPEX ÷ số tháng'],
+    ];
 
-  const ws3 = XLSX.utils.aoa_to_sheet(costRows);
-  ws3['!cols'] = Array(costHeaders.length).fill({ wch: 18 });
-  XLSX.utils.book_append_sheet(wb, ws3, 'ChiPhi_BienDoi');
+    const ws1 = XLSX.utils.aoa_to_sheet(centerData);
+    ws1['!cols'] = [{ wch: 25 }, { wch: 22 }, { wch: 12 }, { wch: 25 }];
+    XLSX.utils.book_append_sheet(wb, ws1, 'ThongTinTrungTam');
 
-  // ── Sheet 4: Tổng hợp KPI ──
-  const kpiRows = [
-    ['Chỉ tiêu', 'Giá trị', 'Ghi chú'],
-  ];
-  appState.revenue.forEach((rev, i) => {
-    const r   = calcMonthRevenue(rev);
-    const c   = calcMonthCost(appState.costs[i] || {});
-    const pl  = calcPLRows(r, c);
-    const stu = calcTotalStudents(rev);
-    kpiRows.push([
-      fmtMonth(rev.month), '', '───────────'
-    ]);
-    kpiRows.push(['Doanh thu',       r.total,        '₫']);
-    kpiRows.push(['Tổng chi phí',    c.total,        '₫']);
-    kpiRows.push(['Lợi nhuận ròng',  pl.netProfit,   '₫']);
-    kpiRows.push(['Biên LN ròng',    +(pl.netMargin.toFixed(2)), '%']);
-    kpiRows.push(['Tổng học sinh',   stu,            'em']);
-  });
+    // ============================================================
+    // SHEET 2: DOANH THU & HỌC SINH
+    // ============================================================
+    const revHeaders = ['Tháng (YYYY-MM)'];
+    SUBJECTS.forEach(s => {
+        revHeaders.push(s.name + ' — Số HS');
+        revHeaders.push(s.name + ' — HP/em (đ)');
+        revHeaders.push(s.name + ' — Tổng DT (đ)');
+    });
+    revHeaders.push('Phí nhập học (đ)', 'Doanh thu sự kiện (đ)', '>> TỔNG DOANH THU (đ)');
 
-  const ws4 = XLSX.utils.aoa_to_sheet(kpiRows);
-  ws4['!cols'] = [{ wch: 22 }, { wch: 18 }, { wch: 10 }];
-  XLSX.utils.book_append_sheet(wb, ws4, 'TongHop_KPI');
+    const revRows = [revHeaders];
+    appState.revenue.forEach(rev => {
+        const r = calcMonthRevenue(rev);
+        const row = [rev.month];
+        SUBJECTS.forEach(s => {
+            const d = rev[s.id] || { students: 0, fee: 0 };
+            row.push(d.students || 0);
+            row.push(d.fee || 0);
+            row.push((d.students || 0) * (d.fee || 0));
+        });
+        row.push(rev.enrollment || 0);
+        row.push(rev.events || 0);
+        row.push(r.total);
+        revRows.push(row);
+    });
 
-  // Xuất file
-  XLSX.writeFile(wb, `SkillUp_NhapLieu_${dateSlug()}.xlsx`);
-  showToast('✅ Đã xuất file Excel (.xlsx)!', 'success');
+    // Hàng tổng cộng
+    if (appState.revenue.length > 0) {
+        const totalRow = ['TỔNG CỘNG'];
+        SUBJECTS.forEach(s => {
+            const totalStu = appState.revenue.reduce((sum, rev) => sum + (rev[s.id]?.students || 0), 0);
+            const avgFee = appState.revenue.length > 0
+                ? Math.round(appState.revenue.reduce((sum, rev) => sum + (rev[s.id]?.fee || 0), 0) / appState.revenue.length)
+                : 0;
+            const totalRev = appState.revenue.reduce((sum, rev) => sum + (rev[s.id]?.students || 0) * (rev[s.id]?.fee || 0), 0);
+            totalRow.push(totalStu);
+            totalRow.push(avgFee);
+            totalRow.push(totalRev);
+        });
+        totalRow.push(appState.revenue.reduce((s, r) => s + (r.enrollment || 0), 0));
+        totalRow.push(appState.revenue.reduce((s, r) => s + (r.events || 0), 0));
+        totalRow.push(appState.revenue.reduce((s, r) => s + calcMonthRevenue(r).total, 0));
+        revRows.push(totalRow);
+    }
+
+    const ws2 = XLSX.utils.aoa_to_sheet(revRows);
+    ws2['!cols'] = [{ wch: 16 }, ...Array(revHeaders.length - 1).fill({ wch: 18 })];
+    // Freeze header row
+    ws2['!freeze'] = { xSplit: 1, ySplit: 1 };
+    XLSX.utils.book_append_sheet(wb, ws2, 'DoanhThu_HocSinh');
+
+    // ============================================================
+    // SHEET 3: CHI PHÍ BIẾN ĐỔI
+    // ============================================================
+    const costHeaders = [
+        'Tháng (YYYY-MM)',
+        'Thưởng GV (đ)',
+        'Học liệu (đ)',
+        'Marketing (đ)',
+        'Sự kiện (đ)',
+        'Chi phí khác (đ)',
+        '>> TỔNG BIẾN ĐỔI (đ)'
+    ];
+    const costRows = [costHeaders];
+    appState.costs.forEach(c => {
+        const totalVar = (c.teacherBonus || 0) + (c.materials || 0) + (c.marketing || 0) + (c.events || 0) + (c.other || 0);
+        costRows.push([
+            c.month || '',
+            c.teacherBonus || 0,
+            c.materials || 0,
+            c.marketing || 0,
+            c.events || 0,
+            c.other || 0,
+            totalVar,
+        ]);
+    });
+
+    if (appState.costs.length > 0) {
+        costRows.push([
+            'TỔNG CỘNG',
+            appState.costs.reduce((s, c) => s + (c.teacherBonus || 0), 0),
+            appState.costs.reduce((s, c) => s + (c.materials || 0), 0),
+            appState.costs.reduce((s, c) => s + (c.marketing || 0), 0),
+            appState.costs.reduce((s, c) => s + (c.events || 0), 0),
+            appState.costs.reduce((s, c) => s + (c.other || 0), 0),
+            appState.costs.reduce((s, c) => s + (c.teacherBonus || 0) + (c.materials || 0) + (c.marketing || 0) + (c.events || 0) + (c.other || 0), 0),
+        ]);
+    }
+
+    const ws3 = XLSX.utils.aoa_to_sheet(costRows);
+    ws3['!cols'] = Array(costHeaders.length).fill({ wch: 20 });
+    XLSX.utils.book_append_sheet(wb, ws3, 'ChiPhi_BienDoi');
+
+    // ============================================================
+    // SHEET 4: TỔNG HỢP KPI
+    // ============================================================
+    const kpiHeaders = ['Tháng', 'Doanh thu (đ)', 'Tổng chi phí (đ)', 'Lợi nhuận ròng (đ)', 'Biên LN ròng (%)', 'Tổng HS', 'ARPU (đ/HS)', 'Tỉ lệ lớp đầy (%)'];
+    const kpiRows = [kpiHeaders];
+
+    const ci2 = appState.centerInfo;
+    const maxCap = (ci2.numRooms || 4) * (ci2.maxPerRoom || 15);
+
+    appState.revenue.forEach((rev, i) => {
+        const r = calcMonthRevenue(rev);
+        const c = calcMonthCost(appState.costs[i] || {});
+        const stu = calcTotalStudents(rev);
+        const netProfit = r.total - c.total;
+        const netMargin = r.total > 0 ? (netProfit / r.total) * 100 : 0;
+        const arpu = stu > 0 ? Math.round(r.subject / stu) : 0;
+        const occupancy = maxCap > 0 ? (stu / maxCap) * 100 : 0;
+
+        kpiRows.push([
+            fmtMonth(rev.month),
+            r.total,
+            c.total,
+            netProfit,
+            +netMargin.toFixed(2),
+            stu,
+            arpu,
+            +occupancy.toFixed(1),
+        ]);
+    });
+
+    const ws4 = XLSX.utils.aoa_to_sheet(kpiRows);
+    ws4['!cols'] = [{ wch: 12 }, ...Array(kpiHeaders.length - 1).fill({ wch: 20 })];
+    XLSX.utils.book_append_sheet(wb, ws4, 'TongHop_KPI');
+
+    // Xuất file
+    XLSX.writeFile(wb, `SkillUp_${dateSlug()}.xlsx`);
+    showToast('✅ Đã xuất file Excel (.xlsx) — 5 sheet bao gồm Hướng dẫn!', 'success');
 }
 
-/* Nhập Excel — đọc sheet DoanhThu_HocSinh + ChiPhi_BienDoi */
+/* Nhập Excel có validation đầy đủ (T07) */
 function importFromExcel(event) {
-  const file = event.target.files[0];
-  if (!file) return;
+    const file = event.target.files[0];
+    if (!file) return;
 
-  if (typeof XLSX === 'undefined') {
-    showToast('Thư viện Excel chưa tải!', 'error');
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const data = new Uint8Array(e.target.result);
-      const wb   = XLSX.read(data, { type: 'array' });
-
-      let importedRevenue = [];
-      let importedCosts   = [];
-      let importedCenter  = null;
-
-      // ── Đọc Sheet ThongTinTrungTam ──
-      if (wb.SheetNames.includes('ThongTinTrungTam')) {
-        const ws   = wb.Sheets['ThongTinTrungTam'];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-        const centerMap = {};
-        rows.slice(1).forEach(row => { if (row[0]) centerMap[row[0]] = row[1]; });
-
-        importedCenter = {
-          name:           centerMap['Tên Trung tâm']      || appState.centerInfo.name,
-          address:        centerMap['Địa chỉ']             || appState.centerInfo.address,
-          startMonth:     centerMap['Tháng bắt đầu']      || appState.centerInfo.startMonth,
-          rentCost:       +centerMap['Thuê mặt bằng']     || appState.centerInfo.rentCost,
-          areaM2:         +centerMap['Diện tích']          || appState.centerInfo.areaM2,
-          numRooms:       +centerMap['Số phòng học']       || appState.centerInfo.numRooms,
-          maxPerRoom:     +centerMap['Sức chứa/phòng']    || appState.centerInfo.maxPerRoom,
-          utilityCost:    +centerMap['Điện nước internet'] || appState.centerInfo.utilityCost,
-          baseSalaryCost: +centerMap['Lương GV cơ bản']   || appState.centerInfo.baseSalaryCost,
-          insuranceCost:  +centerMap['Bảo hiểm & Phí DV'] || appState.centerInfo.insuranceCost,
-          loanAmount:     +centerMap['Vay ngân hàng']      || appState.centerInfo.loanAmount,
-          loanRate:       +centerMap['Lãi suất vay']       || appState.centerInfo.loanRate,
-          loanTerm:       +centerMap['Kỳ hạn vay']         || appState.centerInfo.loanTerm,
-          loanStart:      centerMap['Tháng bắt đầu vay']  || appState.centerInfo.loanStart,
-          capexTotal:     +centerMap['Tổng CAPEX']         || appState.centerInfo.capexTotal,
-          capexTerm:      +centerMap['Khấu hao CAPEX']     || appState.centerInfo.capexTerm,
-        };
-      }
-
-      // ── Đọc Sheet DoanhThu_HocSinh ──
-      if (wb.SheetNames.includes('DoanhThu_HocSinh')) {
-        const ws   = wb.Sheets['DoanhThu_HocSinh'];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-        // Bỏ hàng header
-        rows.slice(1).forEach(row => {
-          if (!row[0]) return;
-          const month = String(row[0]).trim();
-          if (!/^\d{4}-\d{2}$/.test(month)) return;
-
-          const rev = { month, enrollment: 0, events: 0 };
-          let colIdx = 1;
-          SUBJECTS.forEach(s => {
-            const students = +row[colIdx]   || 0;
-            const fee      = +row[colIdx+1] || 0;
-            rev[s.id] = { students, fee };
-            colIdx += 3; // students, fee, total(skip)
-          });
-          rev.enrollment = +row[colIdx]   || 0;
-          rev.events     = +row[colIdx+1] || 0;
-          importedRevenue.push(rev);
-        });
-      }
-
-      // ── Đọc Sheet ChiPhi_BienDoi ──
-      if (wb.SheetNames.includes('ChiPhi_BienDoi')) {
-        const ws   = wb.Sheets['ChiPhi_BienDoi'];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-        rows.slice(1).forEach(row => {
-          if (!row[0]) return;
-          const month = String(row[0]).trim();
-          if (!/^\d{4}-\d{2}$/.test(month)) return;
-          importedCosts.push({
-            month,
-            teacherBonus: +row[1] || 0,
-            materials:    +row[2] || 0,
-            marketing:    +row[3] || 0,
-            events:       +row[4] || 0,
-            other:        +row[5] || 0,
-          });
-        });
-      }
-
-      // ── Áp dụng dữ liệu ──
-      if (importedCenter)              appState.centerInfo = importedCenter;
-      if (importedRevenue.length > 0)  appState.revenue    = importedRevenue;
-      if (importedCosts.length   > 0)  appState.costs      = importedCosts;
-
-      // Đồng bộ costs với revenue
-      while (appState.costs.length < appState.revenue.length) {
-        const m = appState.revenue[appState.costs.length]?.month || '';
-        appState.costs.push({ month: m, teacherBonus:0, materials:0, marketing:0, events:0, other:0 });
-      }
-
-      saveData();
-      renderInputForms();
-      renderDashboard();
-
-      const summary = [
-        importedCenter              ? '✓ Thông tin TT'   : '',
-        importedRevenue.length > 0  ? `✓ ${importedRevenue.length} tháng DT` : '',
-        importedCosts.length   > 0  ? `✓ ${importedCosts.length} tháng CP`   : '',
-      ].filter(Boolean).join(' | ');
-
-      showToast(`✅ Nhập Excel thành công: ${summary}`, 'success', 5000);
-
-    } catch (err) {
-      showToast('❌ Lỗi đọc file Excel: ' + err.message, 'error', 5000);
-      console.error('Excel import error:', err);
+    if (typeof XLSX === 'undefined') {
+        showToast('Thư viện Excel chưa tải!', 'error');
+        return;
     }
-  };
 
-  reader.readAsArrayBuffer(file);
-  event.target.value = ''; // reset để có thể chọn lại cùng file
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+
+            const errors = [];
+            const warnings = [];
+            let importedCenter = null;
+            let importedRevenue = [];
+            let importedCosts = [];
+
+            // ========================================
+            // VALIDATE SHEET NAMES
+            // ========================================
+            const requiredSheets = ['DoanhThu_HocSinh', 'ChiPhi_BienDoi'];
+            const optionalSheets = ['ThongTinTrungTam', 'HuongDan', 'TongHop_KPI'];
+            const allKnown = [...requiredSheets, ...optionalSheets];
+
+            requiredSheets.forEach(name => {
+                if (!wb.SheetNames.includes(name)) {
+                    errors.push(`❌ Thiếu sheet bắt buộc: "${name}"`);
+                }
+            });
+
+            wb.SheetNames.forEach(name => {
+                if (!allKnown.includes(name)) {
+                    warnings.push(`⚠️ Sheet không nhận dạng: "${name}" (sẽ bỏ qua)`);
+                }
+            });
+
+            if (errors.length > 0) {
+                showImportReport(errors, warnings, false);
+                event.target.value = '';
+                return;
+            }
+
+            // ========================================
+            // ĐỌC SHEET ThongTinTrungTam (tùy chọn)
+            // ========================================
+            if (wb.SheetNames.includes('ThongTinTrungTam')) {
+                const ws = wb.Sheets['ThongTinTrungTam'];
+                const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+                const centerMap = {};
+                rows.slice(1).forEach(row => {
+                    if (row[0] && String(row[0]).indexOf('---') === -1) {
+                        centerMap[String(row[0]).trim()] = row[1];
+                    }
+                });
+
+                importedCenter = {
+                    name: centerMap['Tên Trung tâm'] || appState.centerInfo.name,
+                    address: centerMap['Địa chỉ'] || appState.centerInfo.address,
+                    startMonth: centerMap['Tháng bắt đầu'] || appState.centerInfo.startMonth,
+                    rentCost: parseFloat(centerMap['Thuê mặt bằng']) || 0,
+                    areaM2: parseFloat(centerMap['Diện tích']) || 0,
+                    numRooms: parseInt(centerMap['Số phòng học']) || 0,
+                    maxPerRoom: parseInt(centerMap['Sức chứa/phòng']) || 0,
+                    utilityCost: parseFloat(centerMap['Điện nước internet']) || 0,
+                    baseSalaryCost: parseFloat(centerMap['Lương GV cơ bản']) || 0,
+                    insuranceCost: parseFloat(centerMap['Bảo hiểm & Phí DV']) || 0,
+                    loanAmount: parseFloat(centerMap['Vay ngân hàng']) || 0,
+                    loanRate: parseFloat(centerMap['Lãi suất vay']) || 0,
+                    loanTerm: parseInt(centerMap['Kỳ hạn vay']) || 0,
+                    loanStart: centerMap['Tháng bắt đầu vay'] || '',
+                    capexTotal: parseFloat(centerMap['Tổng CAPEX']) || 0,
+                    capexTerm: parseInt(centerMap['Khấu hao CAPEX']) || 0,
+                };
+            }
+
+            // ========================================
+            // ĐỌC + VALIDATE SHEET DoanhThu_HocSinh
+            // ========================================
+            {
+                const ws = wb.Sheets['DoanhThu_HocSinh'];
+                const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+
+                if (rows.length < 2) {
+                    errors.push('❌ Sheet DoanhThu_HocSinh: Không có dữ liệu (chỉ có header hoặc rỗng)');
+                } else {
+                    const header = rows[0].map(h => String(h || '').trim());
+
+                    // Validate header format
+                    if (!header[0] || !header[0].toLowerCase().includes('tháng')) {
+                        errors.push('❌ Sheet DoanhThu: Cột đầu tiên phải là "Tháng (YYYY-MM)"');
+                    }
+
+                    // Map subject columns
+                    const subjectColMap = {};
+                    SUBJECTS.forEach(s => {
+                        const hsCol = header.findIndex(h => h.includes(s.name) && (h.includes('Số HS') || h.includes('HS')));
+                        const feeCol = header.findIndex(h => h.includes(s.name) && (h.includes('HP/em') || h.includes('HP')));
+
+                        if (hsCol === -1) {
+                            warnings.push(`⚠️ Sheet DoanhThu: Không tìm thấy cột "Số HS" cho môn "${s.name}" → sẽ đặt = 0`);
+                        }
+                        if (feeCol === -1) {
+                            warnings.push(`⚠️ Sheet DoanhThu: Không tìm thấy cột "HP/em" cho môn "${s.name}" → sẽ đặt = 0`);
+                        }
+                        subjectColMap[s.id] = { hsCol, feeCol };
+                    });
+
+                    // Find enrollment & events columns
+                    const enrollCol = header.findIndex(h => h.toLowerCase().includes('nhập học') || h.toLowerCase().includes('phi nhap'));
+                    const eventsCol = header.findIndex(h => h.toLowerCase().includes('sự kiện') || h.toLowerCase().includes('su kien'));
+
+                    // Parse data rows
+                    const monthRegex = /^\d{4}-\d{2}$/;
+
+                    for (let i = 1; i < rows.length; i++) {
+                        const row = rows[i];
+                        if (!row || row.length === 0) continue;
+
+                        const monthVal = String(row[0] || '').trim();
+
+                        // Skip summary rows
+                        if (!monthVal || monthVal === 'TỔNG CỘNG' || monthVal.toUpperCase().includes('TONG')) continue;
+
+                        // Validate month format
+                        if (!monthRegex.test(monthVal)) {
+                            errors.push(`❌ Sheet DoanhThu dòng ${i + 1}: Tháng "${monthVal}" không đúng định dạng YYYY-MM`);
+                            continue;
+                        }
+
+                        // Validate month range
+                        const [y, m] = monthVal.split('-').map(Number);
+                        if (m < 1 || m > 12 || y < 2000 || y > 2100) {
+                            errors.push(`❌ Sheet DoanhThu dòng ${i + 1}: Tháng "${monthVal}" không hợp lệ`);
+                            continue;
+                        }
+
+                        const rev = { month: monthVal, enrollment: 0, events: 0 };
+
+                        SUBJECTS.forEach(s => {
+                            const map = subjectColMap[s.id];
+                            let students = map.hsCol >= 0 ? parseFloat(row[map.hsCol]) || 0 : 0;
+                            let fee = map.feeCol >= 0 ? parseFloat(row[map.feeCol]) || 0 : 0;
+
+                            // Validate
+                            if (students < 0) {
+                                warnings.push(`⚠️ Dòng ${i + 1}, ${s.name}: Số HS âm (${students}) → đặt = 0`);
+                                students = 0;
+                            }
+                            if (!Number.isInteger(students) && students > 0) {
+                                students = Math.round(students);
+                                warnings.push(`⚠️ Dòng ${i + 1}, ${s.name}: Số HS lẻ → làm tròn = ${students}`);
+                            }
+                            if (fee < 0) {
+                                warnings.push(`⚠️ Dòng ${i + 1}, ${s.name}: Học phí âm (${fee}) → đặt = 0`);
+                                fee = 0;
+                            }
+                            if (students > 500) {
+                                warnings.push(`⚠️ Dòng ${i + 1}, ${s.name}: Số HS quá lớn (${students}) — có đúng không?`);
+                            }
+                            if (fee > 50000000) {
+                                warnings.push(`⚠️ Dòng ${i + 1}, ${s.name}: Học phí > 50 triệu (${fee}) — có đúng không?`);
+                            }
+
+                            rev[s.id] = { students: Math.round(students), fee: Math.round(fee) };
+                        });
+
+                        if (enrollCol >= 0) {
+                            let val = parseFloat(row[enrollCol]) || 0;
+                            if (val < 0) { val = 0; warnings.push(`⚠️ Dòng ${i + 1}: Phí nhập học âm → đặt = 0`); }
+                            rev.enrollment = Math.round(val);
+                        }
+                        if (eventsCol >= 0) {
+                            let val = parseFloat(row[eventsCol]) || 0;
+                            if (val < 0) { val = 0; warnings.push(`⚠️ Dòng ${i + 1}: DT sự kiện âm → đặt = 0`); }
+                            rev.events = Math.round(val);
+                        }
+
+                        importedRevenue.push(rev);
+                    }
+
+                    // Check duplicate months
+                    const monthSet = new Set();
+                    importedRevenue.forEach((rev, i) => {
+                        if (monthSet.has(rev.month)) {
+                            errors.push(`❌ Sheet DoanhThu: Tháng "${rev.month}" bị trùng lặp`);
+                        }
+                        monthSet.add(rev.month);
+                    });
+
+                    if (importedRevenue.length === 0) {
+                        errors.push('❌ Sheet DoanhThu: Không có dòng dữ liệu hợp lệ nào');
+                    }
+                }
+            }
+
+            // ========================================
+            // ĐỌC + VALIDATE SHEET ChiPhi_BienDoi
+            // ========================================
+            {
+                const ws = wb.Sheets['ChiPhi_BienDoi'];
+                const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+
+                if (rows.length < 2) {
+                    warnings.push('⚠️ Sheet ChiPhi: Không có dữ liệu → chi phí biến đổi sẽ = 0 tất cả các tháng');
+                } else {
+                    const header = rows[0].map(h => String(h || '').trim().toLowerCase());
+
+                    // Map columns
+                    const findCol = (keywords) => header.findIndex(h => keywords.some(k => h.includes(k)));
+                    const colTeacher = findCol(['thưởng', 'thuong', 'gv']);
+                    const colMaterials = findCol(['học liệu', 'hoc lieu', 'material']);
+                    const colMarketing = findCol(['marketing', 'quảng', 'quang']);
+                    const colEvents = findCol(['sự kiện', 'su kien', 'event']);
+                    const colOther = findCol(['khác', 'khac', 'other']);
+
+                    for (let i = 1; i < rows.length; i++) {
+                        const row = rows[i];
+                        if (!row || row.length === 0) continue;
+
+                        const monthVal = String(row[0] || '').trim();
+                        if (!monthVal || monthVal === 'TỔNG CỘNG' || monthVal.toUpperCase().includes('TONG')) continue;
+
+                        const safeVal = (colIdx) => {
+                            if (colIdx < 0) return 0;
+                            let v = parseFloat(row[colIdx]) || 0;
+                            if (v < 0) { v = 0; warnings.push(`⚠️ ChiPhí dòng ${i + 1}: Giá trị âm → đặt = 0`); }
+                            return Math.round(v);
+                        };
+
+                        importedCosts.push({
+                            month: monthVal,
+                            teacherBonus: safeVal(colTeacher),
+                            materials: safeVal(colMaterials),
+                            marketing: safeVal(colMarketing),
+                            events: safeVal(colEvents),
+                            other: safeVal(colOther),
+                        });
+                    }
+                }
+            }
+
+            // ========================================
+            // KIỂM TRA LỖI CRITICAL
+            // ========================================
+            if (errors.length > 0) {
+                showImportReport(errors, warnings, false);
+                event.target.value = '';
+                return;
+            }
+
+            // ========================================
+            // ÁP DỤNG DỮ LIỆU
+            // ========================================
+            // T06: Backup trước khi import
+            saveBackup('before_import');
+
+            if (importedCenter) {
+                appState.centerInfo = importedCenter;
+            }
+
+            appState.revenue = importedRevenue;
+
+            // Đồng bộ costs theo revenue months
+            appState.costs = importedRevenue.map(rev => {
+                const match = importedCosts.find(c => c.month === rev.month);
+                return match || { month: rev.month, teacherBonus: 0, materials: 0, marketing: 0, events: 0, other: 0 };
+            });
+
+            // Đảm bảo mỗi tháng revenue có data cho tất cả subjects
+            appState.revenue.forEach(rev => {
+                SUBJECTS.forEach(s => {
+                    if (!rev[s.id]) {
+                        rev[s.id] = { students: 0, fee: 700000 };
+                    }
+                });
+            });
+
+            saveData();
+            renderInputForms();
+            renderDashboard();
+
+            // Hiện report
+            showImportReport(errors, warnings, true, importedRevenue.length);
+
+        } catch (err) {
+            showToast('❌ Lỗi đọc file Excel: ' + err.message, 'error');
+        }
+    };
+    reader.readAsArrayBuffer(file);
+    event.target.value = '';
+}
+
+/**
+ * Hiện báo cáo import chi tiết
+ */
+function showImportReport(errors, warnings, success, monthCount) {
+    let msg = '';
+
+    if (success) {
+        msg = `<div class="alert alert-success" style="margin-bottom:8px;">
+            <i class="fas fa-check-circle"></i>
+            <span><strong>✅ Import thành công!</strong> Đã nhập ${monthCount} tháng dữ liệu.</span>
+        </div>`;
+    } else {
+        msg = `<div class="alert alert-danger" style="margin-bottom:8px;">
+            <i class="fas fa-times-circle"></i>
+            <span><strong>❌ Import thất bại!</strong> Vui lòng sửa các lỗi bên dưới.</span>
+        </div>`;
+    }
+
+    if (errors.length > 0) {
+        msg += '<div style="margin-bottom:8px;"><strong style="color:var(--danger);">Lỗi (' + errors.length + '):</strong><ul style="margin:4px 0 0 16px;font-size:12px;color:var(--danger);">';
+        errors.forEach(e => { msg += '<li>' + e + '</li>'; });
+        msg += '</ul></div>';
+    }
+
+    if (warnings.length > 0) {
+        msg += '<div><strong style="color:var(--warning);">Cảnh báo (' + warnings.length + '):</strong><ul style="margin:4px 0 0 16px;font-size:12px;color:#92400e;">';
+        warnings.slice(0, 20).forEach(w => { msg += '<li>' + w + '</li>'; });
+        if (warnings.length > 20) msg += '<li>... và ' + (warnings.length - 20) + ' cảnh báo khác</li>';
+        msg += '</ul></div>';
+    }
+
+    // Hiện trong modal-like toast hoặc alert
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+
+    const card = document.createElement('div');
+    card.style.cssText = 'background:white;border-radius:14px;padding:24px;max-width:600px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);';
+    card.innerHTML = `
+        <div style="font-size:16px;font-weight:700;margin-bottom:14px;">📊 Báo cáo Import Excel</div>
+        ${msg}
+        <button class="btn btn-primary" style="margin-top:14px;width:100%;" onclick="this.closest('div[style*=fixed]').remove()">
+            <i class="fas fa-check"></i> Đã hiểu
+        </button>`;
+
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
 }
 
 // ============================================================
@@ -8906,52 +9332,93 @@ function buildKPIHTMLForExport() {
 }
 
 /* Build bảng tổng hợp theo tháng */
+// ============================================================
+// EXPORT HELPER FUNCTIONS (T08 — Cải thiện)
+// ============================================================
+
 function buildMonthlyTableHTML() {
-  if (appState.revenue.length === 0) return '<p>Chưa có dữ liệu</p>';
-  let html = `<table><thead><tr>
-    <th>Tháng</th><th class="text-right">Doanh thu</th>
-    <th class="text-right">Chi phí</th><th class="text-right">Lợi nhuận ròng</th>
-    <th class="text-right">Biên LN</th><th class="text-right">Học sinh</th>
-  </tr></thead><tbody>`;
-  appState.revenue.forEach((rev, i) => {
-    const r  = calcMonthRevenue(rev);
-    const c  = calcMonthCost(appState.costs[i] || {});
-    const pl = calcPLRows(r, c);
-    const s  = calcTotalStudents(rev);
-    html += `<tr>
-      <td>${fmtMonth(rev.month)}</td>
-      <td class="text-right positive">${fmtVNDFull(r.total)}</td>
-      <td class="text-right">${fmtVNDFull(c.total)}</td>
-      <td class="text-right ${pl.netProfit >= 0 ? 'positive' : 'negative'}">${fmtVNDFull(pl.netProfit)}</td>
-      <td class="text-right ${pl.netMargin >= 10 ? 'positive' : 'negative'}">${fmtPct(pl.netMargin)}</td>
-      <td class="text-right">${s} HS</td>
+    if (appState.revenue.length === 0) return '<p style="padding:16px;color:#9ca3af;">Chưa có dữ liệu</p>';
+
+    let html = '<table><thead><tr><th>Tháng</th><th class="text-right">Doanh thu</th><th class="text-right">Chi phí</th><th class="text-right">Lợi nhuận</th><th class="text-right">Biên LN</th><th class="text-right">Học sinh</th></tr></thead><tbody>';
+
+    let totalRev = 0, totalCost = 0, totalProfit = 0;
+
+    appState.revenue.forEach((rev, i) => {
+        const r = calcMonthRevenue(rev);
+        const c = calcMonthCost(appState.costs[i] || {});
+        const profit = r.total - c.total;
+        const margin = r.total > 0 ? (profit / r.total) * 100 : 0;
+        const stu = calcTotalStudents(rev);
+
+        totalRev += r.total; totalCost += c.total; totalProfit += profit;
+
+        html += `<tr>
+            <td><strong>${fmtMonth(rev.month)}</strong></td>
+            <td class="text-right positive">${fmtVNDFull(r.total)}</td>
+            <td class="text-right negative">${fmtVNDFull(c.total)}</td>
+            <td class="text-right ${profit >= 0 ? 'positive' : 'negative'} font-bold">${fmtVNDFull(profit)}</td>
+            <td class="text-right" style="color:${margin >= 15 ? '#10b981' : margin >= 5 ? '#f59e0b' : '#ef4444'};font-weight:600;">${fmtPct(margin)}</td>
+            <td class="text-right">${stu} em</td>
+        </tr>`;
+    });
+
+    const avgMargin = totalRev > 0 ? (totalProfit / totalRev) * 100 : 0;
+    html += `<tr style="background:#eff6ff;font-weight:700;">
+        <td><strong>TỔNG / TB</strong></td>
+        <td class="text-right positive">${fmtVNDFull(totalRev)}</td>
+        <td class="text-right negative">${fmtVNDFull(totalCost)}</td>
+        <td class="text-right ${totalProfit >= 0 ? 'positive' : 'negative'}">${fmtVNDFull(totalProfit)}</td>
+        <td class="text-right" style="color:${avgMargin >= 15 ? '#10b981' : avgMargin >= 5 ? '#f59e0b' : '#ef4444'};">${fmtPct(avgMargin)} TB</td>
+        <td class="text-right">—</td>
     </tr>`;
-  });
-  html += '</tbody></table>';
-  return html;
+
+    html += '</tbody></table>';
+    return html;
 }
 
 /* Build bảng học sinh từng môn tháng gần nhất */
 function buildSubjectTableHTML() {
-  if (appState.revenue.length === 0) return '';
-  const lastRev = appState.revenue[appState.revenue.length - 1];
-  let html = `<table><thead><tr>
-    <th>Môn học</th><th class="text-right">Số HS</th>
-    <th class="text-right">Học phí/em</th><th class="text-right">Doanh thu</th>
-  </tr></thead><tbody>`;
-  SUBJECTS.forEach(s => {
-    const d   = lastRev[s.id] || { students: 0, fee: 0 };
-    const rev = (d.students || 0) * (d.fee || 0);
-    html += `<tr>
-      <td>${s.icon} ${s.name}</td>
-      <td class="text-right">${d.students || 0} HS</td>
-      <td class="text-right">${fmtVNDFull(d.fee || 0)}</td>
-      <td class="text-right positive">${fmtVNDFull(rev)}</td>
+    if (appState.revenue.length === 0) return '<p style="padding:16px;color:#9ca3af;">Chưa có dữ liệu</p>';
+
+    const lastRev = appState.revenue[appState.revenue.length - 1];
+    const ci = appState.centerInfo;
+    const maxPerRoom = ci.maxPerRoom || 15;
+
+    let html = '<table><thead><tr><th>Môn học</th><th class="text-right">Học sinh</th><th class="text-right">Học phí/em</th><th class="text-right">Doanh thu</th><th class="text-right">Tỉ lệ lớp đầy</th></tr></thead><tbody>';
+
+    let totalStu = 0, totalRev = 0;
+
+    SUBJECTS.forEach(s => {
+        const d = lastRev[s.id] || { students: 0, fee: 0 };
+        const subRev = (d.students || 0) * (d.fee || 0);
+        const occupancy = maxPerRoom > 0 ? Math.min((d.students / maxPerRoom) * 100, 100) : 0;
+
+        totalStu += d.students || 0;
+        totalRev += subRev;
+
+        html += `<tr>
+            <td><span class="subject-tag" style="background:${s.color}15;color:${s.color};border:1px solid ${s.color}40;">${s.icon} ${s.name}</span></td>
+            <td class="text-right font-bold">${d.students || 0} em</td>
+            <td class="text-right">${fmtVNDFull(d.fee)}</td>
+            <td class="text-right positive font-bold">${fmtVNDFull(subRev)}</td>
+            <td class="text-right">
+                <span style="color:${occupancy >= 75 ? '#10b981' : occupancy >= 60 ? '#f59e0b' : '#ef4444'};font-weight:600;">${fmtPct(occupancy, 0)}</span>
+            </td>
+        </tr>`;
+    });
+
+    html += `<tr style="background:#eff6ff;font-weight:700;">
+        <td><strong>TỔNG CỘNG</strong></td>
+        <td class="text-right">${totalStu} em</td>
+        <td class="text-right">—</td>
+        <td class="text-right positive">${fmtVNDFull(totalRev)}</td>
+        <td class="text-right">—</td>
     </tr>`;
-  });
-  html += '</tbody></table>';
-  return html;
+
+    html += '</tbody></table>';
+    return html;
 }
+
 
 // ============================================================
 // PATCH: renderAIPage & setHatState — KHÔNG override, dùng
